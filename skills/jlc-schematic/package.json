@@ -1,0 +1,12 @@
+{
+  "name": "jlc-schematic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "通用标准原理图绘制技能：功能块外框、规范符号与连线、构建与校验",
+  "bin": {
+    "jlc-schematic": "scripts/schematic.js"
+  },
+  "scripts": {
+    "test": "node test/run.js"
+  }
+}
