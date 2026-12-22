@@ -1,0 +1,6850 @@
+{
+ "generatedAt": "2026-12-21T11:15:51.506Z",
+ "strategy": "chamfered signal routes (jlc-pcb-route) seeded around legacy 5V/3V3 trunks; legacy GND stitching/stub tracks; GND pour external",
+ "routes": [
+  {
+   "id": "dp_merge",
+   "net": "USB_DP",
+   "class": "high_speed",
+   "from": "J1.A6",
+   "to": "J1.B6",
+   "fromPoint": [
+    302.92,
+    797.24
+   ],
+   "toPoint": [
+    302.92,
+    757.87
+   ],
+   "relation": {
+    "dx": 0,
+    "dy": -39.37,
+    "dist": 39.37,
+    "axis": "vertical",
+    "relation": "same-column",
+    "quadrant": "S",
+    "delta": {
+     "x": 0,
+     "y": 39.37
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "E"
+    },
+    "facing": {
+     "from": 0,
+     "to": 0
+    },
+    "recommended": [
+     "straight"
+    ],
+    "direction": {
+     "x": 0,
+     "y": -1
+    }
+   },
+   "pattern": "C-VH",
+   "layer": 1,
+   "width": 12,
+   "length": 124.69,
+   "bends": {
+    "45": 2,
+    "90": 1,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 20
+    },
+    "to": {
+     "dir": "E",
+     "extra": 10
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       302.92,
+       797.24
+      ],
+      [
+       348.51,
+       797.24
+      ],
+      [
+       348.51,
+       767.87
+      ],
+      [
+       338.51,
+       757.87
+      ],
+      [
+       302.92,
+       757.87
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     302.92,
+     797.24
+    ],
+    [
+     348.51,
+     797.24
+    ],
+    [
+     348.51,
+     767.87
+    ],
+    [
+     338.51,
+     757.87
+    ],
+    [
+     302.92,
+     757.87
+    ]
+   ],
+   "cost": 134.69,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "dp_esd",
+   "net": "USB_DP",
+   "class": "high_speed",
+   "from": "J1.A6",
+   "to": "U4.6",
+   "fromPoint": [
+    302.92,
+    797.24
+   ],
+   "toPoint": [
+    415.36,
+    714.53
+   ],
+   "relation": {
+    "dx": 112.44,
+    "dy": -82.71,
+    "dist": 139.59,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 112.44,
+     "y": 82.71
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "NW"
+    },
+    "facing": {
+     "from": 0.81,
+     "to": 0.99
+    },
+    "recommended": [
+     "H45",
+     "H45V",
+     "V45",
+     "V45H",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-HH",
+   "layer": 1,
+   "width": 12,
+   "length": 151.45,
+   "bends": {
+    "45": 3,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 10
+    },
+    "to": {
+     "dir": "NW",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       302.92,
+       797.24
+      ],
+      [
+       340.75,
+       797.24
+      ],
+      [
+       365.75,
+       772.24
+      ],
+      [
+       365.75,
+       764.14
+      ],
+      [
+       415.36,
+       714.53
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     302.92,
+     797.24
+    ],
+    [
+     340.75,
+     797.24
+    ],
+    [
+     365.75,
+     772.24
+    ],
+    [
+     365.75,
+     764.14
+    ],
+    [
+     415.36,
+     714.53
+    ]
+   ],
+   "cost": 155.45,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "dp_tie",
+   "net": "USB_DP",
+   "class": "high_speed",
+   "from": "U4.1",
+   "to": "U4.6",
+   "fromPoint": [
+    415.36,
+    624.05
+   ],
+   "toPoint": [
+    415.36,
+    714.53
+   ],
+   "relation": {
+    "dx": 0,
+    "dy": 90.48,
+    "dist": 90.48,
+    "axis": "vertical",
+    "relation": "same-column",
+    "quadrant": "N",
+    "delta": {
+     "x": 0,
+     "y": 90.48
+    },
+    "is45": false,
+    "exits": {
+     "from": "NE",
+     "to": "SE"
+    },
+    "facing": {
+     "from": 0.71,
+     "to": 0.71
+    },
+    "recommended": [
+     "straight"
+    ],
+    "direction": {
+     "x": 0,
+     "y": 1
+    }
+   },
+   "pattern": "straight-V",
+   "layer": 1,
+   "width": 12,
+   "length": 99.16,
+   "bends": {
+    "45": 2,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "NE",
+     "extra": 0
+    },
+    "to": {
+     "dir": "SE",
+     "extra": 0
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       415.36,
+       624.05
+      ],
+      [
+       425.83,
+       634.52
+      ],
+      [
+       425.83,
+       704.06
+      ],
+      [
+       415.36,
+       714.53
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     415.36,
+     624.05
+    ],
+    [
+     425.83,
+     634.52
+    ],
+    [
+     425.83,
+     704.06
+    ],
+    [
+     415.36,
+     714.53
+    ]
+   ],
+   "cost": 101.16,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "dp_ser",
+   "net": "USB_DP",
+   "class": "high_speed",
+   "from": "U4.6",
+   "to": "R3.1",
+   "fromPoint": [
+    415.36,
+    714.53
+   ],
+   "toPoint": [
+    245.93,
+    1194.88
+   ],
+   "relation": {
+    "dx": -169.43,
+    "dy": 480.35,
+    "dist": 509.36,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "NW",
+    "delta": {
+     "x": 169.43,
+     "y": 480.35
+    },
+    "is45": false,
+    "exits": {
+     "from": "N",
+     "to": "S"
+    },
+    "facing": {
+     "from": 0.94,
+     "to": 0.94
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": -1,
+     "y": 1
+    }
+   },
+   "pattern": "waypoint",
+   "layer": 1,
+   "width": 12,
+   "length": 620.38,
+   "bends": {
+    "45": 4,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "N",
+     "extra": 20
+    },
+    "to": {
+     "dir": "S",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       415.36,
+       714.53
+      ],
+      [
+       415.36,
+       978.94
+      ],
+      [
+       390.36,
+       1003.94
+      ],
+      [
+       271.06,
+       1003.94
+      ],
+      [
+       246.04,
+       1028.94
+      ],
+      [
+       245.93,
+       1157.87
+      ],
+      [
+       245.93,
+       1194.88
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     415.36,
+     714.53
+    ],
+    [
+     415.36,
+     978.94
+    ],
+    [
+     390.36,
+     1003.94
+    ],
+    [
+     271.06,
+     1003.94
+    ],
+    [
+     246.04,
+     1028.94
+    ],
+    [
+     245.93,
+     1157.87
+    ],
+    [
+     245.93,
+     1194.88
+    ]
+   ],
+   "cost": 624.38,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "dn_merge",
+   "net": "USB_DN",
+   "class": "high_speed",
+   "from": "J1.A7",
+   "to": "J1.B7",
+   "fromPoint": [
+    302.92,
+    777.56
+   ],
+   "toPoint": [
+    302.92,
+    816.93
+   ],
+   "relation": {
+    "dx": 0,
+    "dy": 39.37,
+    "dist": 39.37,
+    "axis": "vertical",
+    "relation": "same-column",
+    "quadrant": "N",
+    "delta": {
+     "x": 0,
+     "y": 39.37
+    },
+    "is45": false,
+    "exits": {
+     "from": "W",
+     "to": "E"
+    },
+    "facing": {
+     "from": 0,
+     "to": 0
+    },
+    "recommended": [
+     "straight"
+    ],
+    "direction": {
+     "x": 0,
+     "y": 1
+    }
+   },
+   "pattern": "C-HH",
+   "layer": 2,
+   "width": 12,
+   "length": 238.67,
+   "bends": {
+    "45": 1,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 2,
+   "vias": [
+    [
+     257.32,
+     777.56
+    ],
+    [
+     368.51,
+     816.93
+    ]
+   ],
+   "escape": {
+    "from": {
+     "dir": "W",
+     "extra": 20
+    },
+    "to": {
+     "dir": "E",
+     "extra": 40
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       302.92,
+       777.56
+      ],
+      [
+       257.32,
+       777.56
+      ]
+     ]
+    },
+    {
+     "layer": 2,
+     "points": [
+      [
+       257.32,
+       777.56
+      ],
+      [
+       296.69,
+       816.93
+      ],
+      [
+       368.51,
+       816.93
+      ]
+     ]
+    },
+    {
+     "layer": 1,
+     "points": [
+      [
+       368.51,
+       816.93
+      ],
+      [
+       302.92,
+       816.93
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     302.92,
+     777.56
+    ],
+    [
+     257.32,
+     777.56
+    ],
+    [
+     257.32,
+     777.56
+    ],
+    [
+     296.69,
+     816.93
+    ],
+    [
+     368.51,
+     816.93
+    ],
+    [
+     368.51,
+     816.93
+    ],
+    [
+     302.92,
+     816.93
+    ]
+   ],
+   "cost": 439.67,
+   "style": "chamfered",
+   "exception": "USB-C D- short merge uses the bottom layer with 2 vias (rules.md §USB-C 16P)",
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "dn_esd",
+   "net": "USB_DN",
+   "class": "high_speed",
+   "from": "J1.B7",
+   "to": "U4.4",
+   "fromPoint": [
+    302.92,
+    816.93
+   ],
+   "toPoint": [
+    490.16,
+    714.53
+   ],
+   "relation": {
+    "dx": 187.25,
+    "dy": -102.4,
+    "dist": 213.42,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 187.25,
+     "y": 102.4
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "N"
+    },
+    "facing": {
+     "from": 0.88,
+     "to": 0.48
+    },
+    "recommended": [
+     "H45",
+     "H45V",
+     "V45",
+     "V45H",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-HH",
+   "layer": 2,
+   "width": 12,
+   "length": 260.36,
+   "bends": {
+    "45": 3,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 1,
+   "vias": [
+    [
+     368.51,
+     816.93
+    ],
+    [
+     490.16,
+     735.63
+    ]
+   ],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 40
+    },
+    "to": {
+     "dir": "N",
+     "extra": 0
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       302.92,
+       816.93
+      ],
+      [
+       368.51,
+       816.93
+      ]
+     ]
+    },
+    {
+     "layer": 2,
+     "points": [
+      [
+       368.51,
+       816.93
+      ],
+      [
+       393.51,
+       791.93
+      ],
+      [
+       393.51,
+       760.63
+      ],
+      [
+       418.51,
+       735.63
+      ],
+      [
+       490.16,
+       735.63
+      ]
+     ]
+    },
+    {
+     "layer": 1,
+     "points": [
+      [
+       490.16,
+       735.63
+      ],
+      [
+       490.16,
+       714.53
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     302.92,
+     816.93
+    ],
+    [
+     368.51,
+     816.93
+    ],
+    [
+     368.51,
+     816.93
+    ],
+    [
+     393.51,
+     791.93
+    ],
+    [
+     393.51,
+     760.63
+    ],
+    [
+     418.51,
+     735.63
+    ],
+    [
+     490.16,
+     735.63
+    ],
+    [
+     490.16,
+     735.63
+    ],
+    [
+     490.16,
+     714.53
+    ]
+   ],
+   "cost": 463.36,
+   "style": "chamfered",
+   "exception": "USB-C D- merge region runs on bottom with vias before U4 (rules.md §USB-C 16P)",
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "dn_tie",
+   "net": "USB_DN",
+   "class": "high_speed",
+   "from": "U4.3",
+   "to": "U4.4",
+   "fromPoint": [
+    490.16,
+    624.05
+   ],
+   "toPoint": [
+    490.16,
+    714.53
+   ],
+   "relation": {
+    "dx": 0,
+    "dy": 90.48,
+    "dist": 90.48,
+    "axis": "vertical",
+    "relation": "same-column",
+    "quadrant": "N",
+    "delta": {
+     "x": 0,
+     "y": 90.48
+    },
+    "is45": false,
+    "exits": {
+     "from": "NE",
+     "to": "SE"
+    },
+    "facing": {
+     "from": 0.71,
+     "to": 0.71
+    },
+    "recommended": [
+     "straight"
+    ],
+    "direction": {
+     "x": 0,
+     "y": 1
+    }
+   },
+   "pattern": "straight-V",
+   "layer": 1,
+   "width": 12,
+   "length": 99.16,
+   "bends": {
+    "45": 2,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "NE",
+     "extra": 0
+    },
+    "to": {
+     "dir": "SE",
+     "extra": 0
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       490.16,
+       624.05
+      ],
+      [
+       500.63,
+       634.52
+      ],
+      [
+       500.63,
+       704.06
+      ],
+      [
+       490.16,
+       714.53
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     490.16,
+     624.05
+    ],
+    [
+     500.63,
+     634.52
+    ],
+    [
+     500.63,
+     704.06
+    ],
+    [
+     490.16,
+     714.53
+    ]
+   ],
+   "cost": 101.16,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "dn_ser",
+   "net": "USB_DN",
+   "class": "high_speed",
+   "from": "U4.4",
+   "to": "R4.1",
+   "fromPoint": [
+    490.16,
+    714.53
+   ],
+   "toPoint": [
+    245.93,
+    1246.06
+   ],
+   "relation": {
+    "dx": -244.23,
+    "dy": 531.53,
+    "dist": 584.96,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "NW",
+    "delta": {
+     "x": 244.23,
+     "y": 531.53
+    },
+    "is45": false,
+    "exits": {
+     "from": "N",
+     "to": "E"
+    },
+    "facing": {
+     "from": 0.91,
+     "to": 0.42
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": -1,
+     "y": 1
+    }
+   },
+   "pattern": "waypoint",
+   "layer": 1,
+   "width": 12,
+   "length": 742.84,
+   "bends": {
+    "45": 6,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "N",
+     "extra": 20
+    },
+    "to": {
+     "dir": "E",
+     "extra": 0
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       490.16,
+       714.53
+      ],
+      [
+       490.16,
+       1002.56
+      ],
+      [
+       465.16,
+       1027.56
+      ],
+      [
+       300.59,
+       1027.56
+      ],
+      [
+       275.59,
+       1052.56
+      ],
+      [
+       275.59,
+       1239.86
+      ],
+      [
+       269.39,
+       1246.06
+      ],
+      [
+       245.93,
+       1246.06
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     490.16,
+     714.53
+    ],
+    [
+     490.16,
+     1002.56
+    ],
+    [
+     465.16,
+     1027.56
+    ],
+    [
+     300.59,
+     1027.56
+    ],
+    [
+     275.59,
+     1052.56
+    ],
+    [
+     275.59,
+     1239.86
+    ],
+    [
+     269.39,
+     1246.06
+    ],
+    [
+     245.93,
+     1246.06
+    ]
+   ],
+   "cost": 748.84,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "mcu_dp",
+   "net": "MCU_DP",
+   "class": "high_speed",
+   "from": "R3.2",
+   "to": "U1.14",
+   "fromPoint": [
+    305.25,
+    1194.88
+   ],
+   "toPoint": [
+    358.28,
+    1195.86
+   ],
+   "relation": {
+    "dx": 53.02,
+    "dy": 0.97,
+    "dist": 53.03,
+    "axis": "horizontal",
+    "relation": "same-row",
+    "quadrant": "E",
+    "delta": {
+     "x": 53.02,
+     "y": 0.97
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "W"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "straight"
+    ],
+    "direction": {
+     "x": 1,
+     "y": 1
+    }
+   },
+   "pattern": "C-VH",
+   "layer": 1,
+   "width": 10,
+   "length": 53.43,
+   "bends": {
+    "45": 2,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 0
+    },
+    "to": {
+     "dir": "W",
+     "extra": 0
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       305.25,
+       1194.88
+      ],
+      [
+       321.13,
+       1194.88
+      ],
+      [
+       322.1,
+       1195.86
+      ],
+      [
+       358.28,
+       1195.86
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     305.25,
+     1194.88
+    ],
+    [
+     321.13,
+     1194.88
+    ],
+    [
+     322.1,
+     1195.86
+    ],
+    [
+     358.28,
+     1195.86
+    ]
+   ],
+   "cost": 55.43,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "mcu_dn",
+   "net": "MCU_DN",
+   "class": "high_speed",
+   "from": "R4.2",
+   "to": "U1.13",
+   "fromPoint": [
+    305.25,
+    1246.06
+   ],
+   "toPoint": [
+    358.28,
+    1245.86
+   ],
+   "relation": {
+    "dx": 53.02,
+    "dy": -0.2,
+    "dist": 53.03,
+    "axis": "horizontal",
+    "relation": "same-row",
+    "quadrant": "E",
+    "delta": {
+     "x": 53.02,
+     "y": 0.2
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "W"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "straight"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "straight-H",
+   "layer": 1,
+   "width": 10,
+   "length": 53.03,
+   "bends": {
+    "45": 0,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 0
+    },
+    "to": {
+     "dir": "W",
+     "extra": 0
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       305.25,
+       1246.06
+      ],
+      [
+       321.13,
+       1246.06
+      ],
+      [
+       328.75,
+       1245.86
+      ],
+      [
+       358.28,
+       1245.86
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     305.25,
+     1246.06
+    ],
+    [
+     321.13,
+     1246.06
+    ],
+    [
+     328.75,
+     1245.86
+    ],
+    [
+     358.28,
+     1245.86
+    ]
+   ],
+   "cost": 53.03,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "high_speed",
+    "layerPolicy": "outer",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "led_sig0",
+   "net": "LED_SIG0",
+   "class": "signal",
+   "from": "R7.2",
+   "to": "D1.4",
+   "fromPoint": [
+    1210.76,
+    492.13
+   ],
+   "toPoint": [
+    1242.13,
+    289.37
+   ],
+   "relation": {
+    "dx": 31.37,
+    "dy": -202.76,
+    "dist": 205.17,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 31.37,
+     "y": 202.76
+    },
+    "is45": false,
+    "exits": {
+     "from": "W",
+     "to": "N"
+    },
+    "facing": {
+     "from": -0.15,
+     "to": 0.99
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 238.2,
+   "bends": {
+    "45": 2,
+    "90": 1,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "W",
+     "extra": 0
+    },
+    "to": {
+     "dir": "N",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       1210.76,
+       492.13
+      ],
+      [
+       1194.88,
+       492.13
+      ],
+      [
+       1194.88,
+       376.3
+      ],
+      [
+       1242.13,
+       329.06
+      ],
+      [
+       1242.13,
+       289.37
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     1210.76,
+     492.13
+    ],
+    [
+     1194.88,
+     492.13
+    ],
+    [
+     1194.88,
+     376.3
+    ],
+    [
+     1242.13,
+     329.06
+    ],
+    [
+     1242.13,
+     289.37
+    ]
+   ],
+   "cost": 254.2,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "led_sig1",
+   "net": "LED_SIG1",
+   "class": "signal",
+   "from": "D1.2",
+   "to": "D2.4",
+   "fromPoint": [
+    1435.04,
+    419.29
+   ],
+   "toPoint": [
+    1557.09,
+    289.37
+   ],
+   "relation": {
+    "dx": 122.05,
+    "dy": -129.92,
+    "dist": 178.26,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 122.05,
+     "y": 129.92
+    },
+    "is45": false,
+    "exits": {
+     "from": "SE",
+     "to": "NW"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 183.05,
+   "bends": {
+    "45": 4,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "SE",
+     "extra": 20
+    },
+    "to": {
+     "dir": "NW",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       1435.04,
+       419.29
+      ],
+      [
+       1468.86,
+       385.46
+      ],
+      [
+       1468.86,
+       373.2
+      ],
+      [
+       1493.86,
+       348.2
+      ],
+      [
+       1498.26,
+       348.2
+      ],
+      [
+       1557.09,
+       289.37
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     1435.04,
+     419.29
+    ],
+    [
+     1468.86,
+     385.46
+    ],
+    [
+     1468.86,
+     373.2
+    ],
+    [
+     1493.86,
+     348.2
+    ],
+    [
+     1498.26,
+     348.2
+    ],
+    [
+     1557.09,
+     289.37
+    ]
+   ],
+   "cost": 191.05,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "led_sig2",
+   "net": "LED_SIG2",
+   "class": "signal",
+   "from": "D2.2",
+   "to": "D3.4",
+   "fromPoint": [
+    1750,
+    419.29
+   ],
+   "toPoint": [
+    1872.06,
+    289.37
+   ],
+   "relation": {
+    "dx": 122.06,
+    "dy": -129.92,
+    "dist": 178.26,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 122.06,
+     "y": 129.92
+    },
+    "is45": false,
+    "exits": {
+     "from": "SE",
+     "to": "NW"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 183.06,
+   "bends": {
+    "45": 4,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "SE",
+     "extra": 20
+    },
+    "to": {
+     "dir": "NW",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       1750,
+       419.29
+      ],
+      [
+       1783.82,
+       385.46
+      ],
+      [
+       1783.82,
+       373.2
+      ],
+      [
+       1808.82,
+       348.2
+      ],
+      [
+       1813.23,
+       348.2
+      ],
+      [
+       1872.06,
+       289.37
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     1750,
+     419.29
+    ],
+    [
+     1783.82,
+     385.46
+    ],
+    [
+     1783.82,
+     373.2
+    ],
+    [
+     1808.82,
+     348.2
+    ],
+    [
+     1813.23,
+     348.2
+    ],
+    [
+     1872.06,
+     289.37
+    ]
+   ],
+   "cost": 191.06,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "led_sig3",
+   "net": "LED_SIG3",
+   "class": "signal",
+   "from": "D3.2",
+   "to": "D4.4",
+   "fromPoint": [
+    2064.97,
+    419.29
+   ],
+   "toPoint": [
+    2187.02,
+    289.37
+   ],
+   "relation": {
+    "dx": 122.05,
+    "dy": -129.92,
+    "dist": 178.26,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 122.05,
+     "y": 129.92
+    },
+    "is45": false,
+    "exits": {
+     "from": "SE",
+     "to": "NW"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 183.05,
+   "bends": {
+    "45": 4,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "SE",
+     "extra": 20
+    },
+    "to": {
+     "dir": "NW",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       2064.97,
+       419.29
+      ],
+      [
+       2098.79,
+       385.46
+      ],
+      [
+       2098.79,
+       373.2
+      ],
+      [
+       2123.79,
+       348.2
+      ],
+      [
+       2128.19,
+       348.2
+      ],
+      [
+       2187.02,
+       289.37
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     2064.97,
+     419.29
+    ],
+    [
+     2098.79,
+     385.46
+    ],
+    [
+     2098.79,
+     373.2
+    ],
+    [
+     2123.79,
+     348.2
+    ],
+    [
+     2128.19,
+     348.2
+    ],
+    [
+     2187.02,
+     289.37
+    ]
+   ],
+   "cost": 191.05,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "led_sig4",
+   "net": "LED_SIG4",
+   "class": "signal",
+   "from": "D4.2",
+   "to": "D5.4",
+   "fromPoint": [
+    2379.93,
+    419.29
+   ],
+   "toPoint": [
+    2501.98,
+    289.37
+   ],
+   "relation": {
+    "dx": 122.05,
+    "dy": -129.92,
+    "dist": 178.26,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 122.05,
+     "y": 129.92
+    },
+    "is45": false,
+    "exits": {
+     "from": "SE",
+     "to": "NW"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 183.05,
+   "bends": {
+    "45": 4,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "SE",
+     "extra": 20
+    },
+    "to": {
+     "dir": "NW",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       2379.93,
+       419.29
+      ],
+      [
+       2413.75,
+       385.46
+      ],
+      [
+       2413.75,
+       373.2
+      ],
+      [
+       2438.75,
+       348.2
+      ],
+      [
+       2443.15,
+       348.2
+      ],
+      [
+       2501.98,
+       289.37
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     2379.93,
+     419.29
+    ],
+    [
+     2413.75,
+     385.46
+    ],
+    [
+     2413.75,
+     373.2
+    ],
+    [
+     2438.75,
+     348.2
+    ],
+    [
+     2443.15,
+     348.2
+    ],
+    [
+     2501.98,
+     289.37
+    ]
+   ],
+   "cost": 191.05,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "led_sig5",
+   "net": "LED_SIG5",
+   "class": "signal",
+   "from": "D5.2",
+   "to": "D6.4",
+   "fromPoint": [
+    2694.89,
+    419.29
+   ],
+   "toPoint": [
+    2816.94,
+    289.37
+   ],
+   "relation": {
+    "dx": 122.05,
+    "dy": -129.92,
+    "dist": 178.26,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 122.05,
+     "y": 129.92
+    },
+    "is45": false,
+    "exits": {
+     "from": "SE",
+     "to": "NW"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 183.05,
+   "bends": {
+    "45": 4,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "SE",
+     "extra": 20
+    },
+    "to": {
+     "dir": "NW",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       2694.89,
+       419.29
+      ],
+      [
+       2728.71,
+       385.46
+      ],
+      [
+       2728.71,
+       373.2
+      ],
+      [
+       2753.71,
+       348.2
+      ],
+      [
+       2758.11,
+       348.2
+      ],
+      [
+       2816.94,
+       289.37
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     2694.89,
+     419.29
+    ],
+    [
+     2728.71,
+     385.46
+    ],
+    [
+     2728.71,
+     373.2
+    ],
+    [
+     2753.71,
+     348.2
+    ],
+    [
+     2758.11,
+     348.2
+    ],
+    [
+     2816.94,
+     289.37
+    ]
+   ],
+   "cost": 191.05,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "led_sig6",
+   "net": "LED_SIG6",
+   "class": "signal",
+   "from": "D6.2",
+   "to": "D7.4",
+   "fromPoint": [
+    3009.85,
+    419.29
+   ],
+   "toPoint": [
+    3131.9,
+    289.37
+   ],
+   "relation": {
+    "dx": 122.05,
+    "dy": -129.92,
+    "dist": 178.26,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 122.05,
+     "y": 129.92
+    },
+    "is45": false,
+    "exits": {
+     "from": "SE",
+     "to": "NW"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 183.05,
+   "bends": {
+    "45": 4,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "SE",
+     "extra": 20
+    },
+    "to": {
+     "dir": "NW",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       3009.85,
+       419.29
+      ],
+      [
+       3043.67,
+       385.46
+      ],
+      [
+       3043.67,
+       373.2
+      ],
+      [
+       3068.67,
+       348.2
+      ],
+      [
+       3073.07,
+       348.2
+      ],
+      [
+       3131.9,
+       289.37
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     3009.85,
+     419.29
+    ],
+    [
+     3043.67,
+     385.46
+    ],
+    [
+     3043.67,
+     373.2
+    ],
+    [
+     3068.67,
+     348.2
+    ],
+    [
+     3073.07,
+     348.2
+    ],
+    [
+     3131.9,
+     289.37
+    ]
+   ],
+   "cost": 191.05,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "led_sig7",
+   "net": "LED_SIG7",
+   "class": "signal",
+   "from": "D7.2",
+   "to": "D8.4",
+   "fromPoint": [
+    3324.81,
+    419.29
+   ],
+   "toPoint": [
+    3446.86,
+    289.37
+   ],
+   "relation": {
+    "dx": 122.05,
+    "dy": -129.92,
+    "dist": 178.26,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 122.05,
+     "y": 129.92
+    },
+    "is45": false,
+    "exits": {
+     "from": "SE",
+     "to": "NW"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 183.05,
+   "bends": {
+    "45": 4,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "SE",
+     "extra": 20
+    },
+    "to": {
+     "dir": "NW",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       3324.81,
+       419.29
+      ],
+      [
+       3358.63,
+       385.46
+      ],
+      [
+       3358.63,
+       373.2
+      ],
+      [
+       3383.63,
+       348.2
+      ],
+      [
+       3388.03,
+       348.2
+      ],
+      [
+       3446.86,
+       289.37
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     3324.81,
+     419.29
+    ],
+    [
+     3358.63,
+     385.46
+    ],
+    [
+     3358.63,
+     373.2
+    ],
+    [
+     3383.63,
+     348.2
+    ],
+    [
+     3388.03,
+     348.2
+    ],
+    [
+     3446.86,
+     289.37
+    ]
+   ],
+   "cost": 191.05,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "led_d5v",
+   "net": "LED_D5V",
+   "class": "signal",
+   "from": "U3.4",
+   "to": "R7.1",
+   "fromPoint": [
+    1120.08,
+    515.75
+   ],
+   "toPoint": [
+    1151.44,
+    492.13
+   ],
+   "relation": {
+    "dx": 31.36,
+    "dy": -23.62,
+    "dist": 39.26,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 31.36,
+     "y": 23.62
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "N"
+    },
+    "facing": {
+     "from": 0.8,
+     "to": 0.6
+    },
+    "recommended": [
+     "H45",
+     "H45V",
+     "V45",
+     "V45H",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-HV",
+   "layer": 1,
+   "width": 10,
+   "length": 51.11,
+   "bends": {
+    "45": 2,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 0
+    },
+    "to": {
+     "dir": "N",
+     "extra": 0
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       1120.08,
+       515.75
+      ],
+      [
+       1144.83,
+       515.75
+      ],
+      [
+       1151.44,
+       509.14
+      ],
+      [
+       1151.44,
+       492.13
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     1120.08,
+     515.75
+    ],
+    [
+     1144.83,
+     515.75
+    ],
+    [
+     1151.44,
+     509.14
+    ],
+    [
+     1151.44,
+     492.13
+    ]
+   ],
+   "cost": 56.11,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 0,
+    "allowedLayers": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "cc2",
+   "net": "CC2",
+   "class": "signal",
+   "from": "J1.B5",
+   "to": "R6.1",
+   "fromPoint": [
+    302.92,
+    718.5
+   ],
+   "toPoint": [
+    383.73,
+    448.82
+   ],
+   "relation": {
+    "dx": 80.81,
+    "dy": -269.68,
+    "dist": 281.53,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 80.81,
+     "y": 269.68
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "NW"
+    },
+    "facing": {
+     "from": 0.29,
+     "to": 0.88
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-HH",
+   "layer": 1,
+   "width": 10,
+   "length": 324,
+   "bends": {
+    "45": 3,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 10
+    },
+    "to": {
+     "dir": "NW",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       302.92,
+       718.5
+      ],
+      [
+       338.51,
+       718.5
+      ],
+      [
+       346.11,
+       710.9
+      ],
+      [
+       346.11,
+       486.44
+      ],
+      [
+       383.73,
+       448.82
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     302.92,
+     718.5
+    ],
+    [
+     338.51,
+     718.5
+    ],
+    [
+     346.11,
+     710.9
+    ],
+    [
+     346.11,
+     486.44
+    ],
+    [
+     383.73,
+     448.82
+    ]
+   ],
+   "cost": 330,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "cc1",
+   "net": "CC1",
+   "class": "signal",
+   "from": "J1.A5",
+   "to": "R5.1",
+   "fromPoint": [
+    302.92,
+    836.61
+   ],
+   "toPoint": [
+    383.73,
+    519.69
+   ],
+   "relation": {
+    "dx": 80.81,
+    "dy": -316.92,
+    "dist": 327.06,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 80.81,
+     "y": 316.92
+    },
+    "is45": false,
+    "exits": {
+     "from": "W",
+     "to": "N"
+    },
+    "facing": {
+     "from": -0.25,
+     "to": 0.97
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 2,
+   "width": 10,
+   "length": 539.63,
+   "bends": {
+    "45": 3,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 2,
+   "vias": [
+    [
+     217.32,
+     836.61
+    ],
+    [
+     383.73,
+     536.7
+    ]
+   ],
+   "escape": {
+    "from": {
+     "dir": "W",
+     "extra": 60
+    },
+    "to": {
+     "dir": "N",
+     "extra": 0
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       302.92,
+       836.61
+      ],
+      [
+       217.32,
+       836.61
+      ]
+     ]
+    },
+    {
+     "layer": 2,
+     "points": [
+      [
+       217.32,
+       836.61
+      ],
+      [
+       217.32,
+       586.7
+      ],
+      [
+       242.32,
+       561.7
+      ],
+      [
+       358.73,
+       561.7
+      ],
+      [
+       383.73,
+       536.7
+      ]
+     ]
+    },
+    {
+     "layer": 1,
+     "points": [
+      [
+       383.73,
+       536.7
+      ],
+      [
+       383.73,
+       519.69
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     302.92,
+     836.61
+    ],
+    [
+     217.32,
+     836.61
+    ],
+    [
+     217.32,
+     836.61
+    ],
+    [
+     217.32,
+     586.7
+    ],
+    [
+     242.32,
+     561.7
+    ],
+    [
+     358.73,
+     561.7
+    ],
+    [
+     383.73,
+     536.7
+    ],
+    [
+     383.73,
+     536.7
+    ],
+    [
+     383.73,
+     519.69
+    ]
+   ],
+   "cost": 669.63,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "led_din",
+   "net": "LED_DIN_3V3",
+   "class": "signal",
+   "from": "U1.4",
+   "to": "U3.2",
+   "fromPoint": [
+    358.28,
+    1695.86
+   ],
+   "toPoint": [
+    1082.68,
+    429.13
+   ],
+   "relation": {
+    "dx": 724.41,
+    "dy": -1266.72,
+    "dist": 1459.23,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 724.41,
+     "y": 1266.72
+    },
+    "is45": false,
+    "exits": {
+     "from": "W",
+     "to": "S"
+    },
+    "facing": {
+     "from": -0.5,
+     "to": -0.87
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 2,
+   "width": 10,
+   "length": 2060.27,
+   "bends": {
+    "45": 4,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 2,
+   "vias": [
+    [
+     328.75,
+     1695.86
+    ],
+    [
+     1082.68,
+     409.45
+    ]
+   ],
+   "escape": {
+    "from": {
+     "dir": "W",
+     "extra": 0
+    },
+    "to": {
+     "dir": "S",
+     "extra": 0
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       358.28,
+       1695.86
+      ],
+      [
+       328.75,
+       1695.86
+      ]
+     ]
+    },
+    {
+     "layer": 2,
+     "points": [
+      [
+       328.75,
+       1695.86
+      ],
+      [
+       328.75,
+       1077.65
+      ],
+      [
+       353.75,
+       1052.65
+      ],
+      [
+       1057.68,
+       1052.65
+      ],
+      [
+       1082.68,
+       1027.65
+      ],
+      [
+       1082.68,
+       409.45
+      ]
+     ]
+    },
+    {
+     "layer": 1,
+     "points": [
+      [
+       1082.68,
+       409.45
+      ],
+      [
+       1082.68,
+       429.13
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     358.28,
+     1695.86
+    ],
+    [
+     328.75,
+     1695.86
+    ],
+    [
+     328.75,
+     1695.86
+    ],
+    [
+     328.75,
+     1077.65
+    ],
+    [
+     353.75,
+     1052.65
+    ],
+    [
+     1057.68,
+     1052.65
+    ],
+    [
+     1082.68,
+     1027.65
+    ],
+    [
+     1082.68,
+     409.45
+    ],
+    [
+     1082.68,
+     409.45
+    ],
+    [
+     1082.68,
+     429.13
+    ]
+   ],
+   "cost": 2192.27,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "en_u1",
+   "net": "EN",
+   "class": "signal",
+   "from": "U1.3",
+   "to": "R1.2",
+   "fromPoint": [
+    358.28,
+    1745.86
+   ],
+   "toPoint": [
+    236.22,
+    1722.31
+   ],
+   "relation": {
+    "dx": -122.05,
+    "dy": -23.55,
+    "dist": 124.31,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SW",
+    "delta": {
+     "x": 122.05,
+     "y": 23.55
+    },
+    "is45": false,
+    "exits": {
+     "from": "W",
+     "to": "E"
+    },
+    "facing": {
+     "from": 0.98,
+     "to": 0.98
+    },
+    "recommended": [
+     "H45",
+     "H45V",
+     "V45",
+     "V45H",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": -1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VH",
+   "layer": 1,
+   "width": 10,
+   "length": 131.81,
+   "bends": {
+    "45": 2,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "W",
+     "extra": 20
+    },
+    "to": {
+     "dir": "E",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       358.28,
+       1745.86
+      ],
+      [
+       308.75,
+       1745.86
+      ],
+      [
+       285.2,
+       1722.31
+      ],
+      [
+       236.22,
+       1722.31
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     358.28,
+     1745.86
+    ],
+    [
+     308.75,
+     1745.86
+    ],
+    [
+     285.2,
+     1722.31
+    ],
+    [
+     236.22,
+     1722.31
+    ]
+   ],
+   "cost": 135.81,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "en_c8",
+   "net": "EN",
+   "class": "signal",
+   "from": "R1.2",
+   "to": "C8.2",
+   "fromPoint": [
+    236.22,
+    1722.31
+   ],
+   "toPoint": [
+    185.04,
+    1712.6
+   ],
+   "relation": {
+    "dx": -51.18,
+    "dy": -9.71,
+    "dist": 52.09,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SW",
+    "delta": {
+     "x": 51.18,
+     "y": 9.71
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "E"
+    },
+    "facing": {
+     "from": -0.98,
+     "to": 0.98
+    },
+    "recommended": [
+     "H45",
+     "H45V",
+     "V45",
+     "V45H",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": -1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VH",
+   "layer": 1,
+   "width": 10,
+   "length": 129.22,
+   "bends": {
+    "45": 1,
+    "90": 0,
+    "135": 1,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 20
+    },
+    "to": {
+     "dir": "E",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       236.22,
+       1722.31
+      ],
+      [
+       273.23,
+       1722.31
+      ],
+      [
+       263.52,
+       1712.6
+      ],
+      [
+       185.04,
+       1712.6
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     236.22,
+     1722.31
+    ],
+    [
+     273.23,
+     1722.31
+    ],
+    [
+     263.52,
+     1712.6
+    ],
+    [
+     185.04,
+     1712.6
+    ]
+   ],
+   "cost": 143.22,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "en_sw4",
+   "net": "EN",
+   "class": "signal",
+   "from": "R1.2",
+   "to": "SW2.4",
+   "fromPoint": [
+    236.22,
+    1722.31
+   ],
+   "toPoint": [
+    271.65,
+    1481.3
+   ],
+   "relation": {
+    "dx": 35.43,
+    "dy": -241.01,
+    "dist": 243.6,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 35.43,
+     "y": 241.01
+    },
+    "is45": false,
+    "exits": {
+     "from": "S",
+     "to": "N"
+    },
+    "facing": {
+     "from": 0.99,
+     "to": 0.99
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 255.69,
+   "bends": {
+    "45": 2,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "S",
+     "extra": 20
+    },
+    "to": {
+     "dir": "N",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       236.22,
+       1722.31
+      ],
+      [
+       236.22,
+       1551.5
+      ],
+      [
+       271.65,
+       1516.06
+      ],
+      [
+       271.65,
+       1481.3
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     236.22,
+     1722.31
+    ],
+    [
+     236.22,
+     1551.5
+    ],
+    [
+     271.65,
+     1516.06
+    ],
+    [
+     271.65,
+     1481.3
+    ]
+   ],
+   "cost": 259.69,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "en_sw3",
+   "net": "EN",
+   "class": "signal",
+   "from": "SW2.4",
+   "to": "SW2.3",
+   "fromPoint": [
+    271.65,
+    1481.3
+   ],
+   "toPoint": [
+    35.43,
+    1481.5
+   ],
+   "relation": {
+    "dx": -236.23,
+    "dy": 0.2,
+    "dist": 236.23,
+    "axis": "horizontal",
+    "relation": "same-row",
+    "quadrant": "W",
+    "delta": {
+     "x": 236.23,
+     "y": 0.2
+    },
+    "is45": false,
+    "exits": {
+     "from": "W",
+     "to": "E"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "straight"
+    ],
+    "direction": {
+     "x": -1,
+     "y": 1
+    }
+   },
+   "pattern": "straight-H",
+   "layer": 1,
+   "width": 10,
+   "length": 236.23,
+   "bends": {
+    "45": 0,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "W",
+     "extra": 20
+    },
+    "to": {
+     "dir": "E",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       271.65,
+       1481.3
+      ],
+      [
+       231.97,
+       1481.3
+      ],
+      [
+       75.11,
+       1481.5
+      ],
+      [
+       35.43,
+       1481.5
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     271.65,
+     1481.3
+    ],
+    [
+     231.97,
+     1481.3
+    ],
+    [
+     75.11,
+     1481.5
+    ],
+    [
+     35.43,
+     1481.5
+    ]
+   ],
+   "cost": 236.23,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "boot_u1",
+   "net": "BOOT",
+   "class": "signal",
+   "from": "U1.27",
+   "to": "R2.2",
+   "fromPoint": [
+    1059.05,
+    1195.86
+   ],
+   "toPoint": [
+    1368.24,
+    1240.16
+   ],
+   "relation": {
+    "dx": 309.19,
+    "dy": 44.31,
+    "dist": 312.35,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "NE",
+    "delta": {
+     "x": 309.19,
+     "y": 44.31
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "S"
+    },
+    "facing": {
+     "from": 0.99,
+     "to": 0.14
+    },
+    "recommended": [
+     "H45",
+     "H45V",
+     "V45",
+     "V45H",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": 1
+    }
+   },
+   "pattern": "C-VH",
+   "layer": 2,
+   "width": 10,
+   "length": 349.23,
+   "bends": {
+    "45": 1,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 2,
+   "vias": [
+    [
+     1108.57,
+     1195.86
+    ],
+    [
+     1368.24,
+     1203.15
+    ]
+   ],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 20
+    },
+    "to": {
+     "dir": "S",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       1059.05,
+       1195.86
+      ],
+      [
+       1108.57,
+       1195.86
+      ]
+     ]
+    },
+    {
+     "layer": 2,
+     "points": [
+      [
+       1108.57,
+       1195.86
+      ],
+      [
+       1115.87,
+       1203.15
+      ],
+      [
+       1368.24,
+       1203.15
+      ]
+     ]
+    },
+    {
+     "layer": 1,
+     "points": [
+      [
+       1368.24,
+       1203.15
+      ],
+      [
+       1368.24,
+       1240.16
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     1059.05,
+     1195.86
+    ],
+    [
+     1108.57,
+     1195.86
+    ],
+    [
+     1108.57,
+     1195.86
+    ],
+    [
+     1115.87,
+     1203.15
+    ],
+    [
+     1368.24,
+     1203.15
+    ],
+    [
+     1368.24,
+     1203.15
+    ],
+    [
+     1368.24,
+     1240.16
+    ]
+   ],
+   "cost": 475.23,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "boot_sw3",
+   "net": "BOOT",
+   "class": "signal",
+   "from": "R2.2",
+   "to": "SW1.3",
+   "fromPoint": [
+    1368.24,
+    1240.16
+   ],
+   "toPoint": [
+    1456.69,
+    989.37
+   ],
+   "relation": {
+    "dx": 88.45,
+    "dy": -250.79,
+    "dist": 265.93,
+    "axis": "diagonal",
+    "relation": "diagonal",
+    "quadrant": "SE",
+    "delta": {
+     "x": 88.45,
+     "y": 250.79
+    },
+    "is45": false,
+    "exits": {
+     "from": "S",
+     "to": "W"
+    },
+    "facing": {
+     "from": 0.94,
+     "to": 0.33
+    },
+    "recommended": [
+     "V45",
+     "V45H",
+     "H45",
+     "H45V",
+     "V45H45V",
+     "H45V45H",
+     "L_VH",
+     "L_HV"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "C-VV",
+   "layer": 1,
+   "width": 10,
+   "length": 310.67,
+   "bends": {
+    "45": 2,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "S",
+     "extra": 20
+    },
+    "to": {
+     "dir": "W",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       1368.24,
+       1240.16
+      ],
+      [
+       1368.24,
+       1038.13
+      ],
+      [
+       1417,
+       989.37
+      ],
+      [
+       1456.69,
+       989.37
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     1368.24,
+     1240.16
+    ],
+    [
+     1368.24,
+     1038.13
+    ],
+    [
+     1417,
+     989.37
+    ],
+    [
+     1456.69,
+     989.37
+    ]
+   ],
+   "cost": 314.67,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "boot_sw4",
+   "net": "BOOT",
+   "class": "signal",
+   "from": "SW1.3",
+   "to": "SW1.4",
+   "fromPoint": [
+    1456.69,
+    989.37
+   ],
+   "toPoint": [
+    1692.91,
+    989.17
+   ],
+   "relation": {
+    "dx": 236.23,
+    "dy": -0.2,
+    "dist": 236.23,
+    "axis": "horizontal",
+    "relation": "same-row",
+    "quadrant": "E",
+    "delta": {
+     "x": 236.23,
+     "y": 0.2
+    },
+    "is45": false,
+    "exits": {
+     "from": "E",
+     "to": "W"
+    },
+    "facing": {
+     "from": 1,
+     "to": 1
+    },
+    "recommended": [
+     "straight"
+    ],
+    "direction": {
+     "x": 1,
+     "y": -1
+    }
+   },
+   "pattern": "straight-H",
+   "layer": 1,
+   "width": 10,
+   "length": 236.23,
+   "bends": {
+    "45": 0,
+    "90": 0,
+    "135": 0,
+    "other": 0
+   },
+   "viaCount": 0,
+   "vias": [],
+   "escape": {
+    "from": {
+     "dir": "E",
+     "extra": 20
+    },
+    "to": {
+     "dir": "W",
+     "extra": 20
+    }
+   },
+   "layerPaths": [
+    {
+     "layer": 1,
+     "points": [
+      [
+       1456.69,
+       989.37
+      ],
+      [
+       1496.37,
+       989.37
+      ],
+      [
+       1653.23,
+       989.17
+      ],
+      [
+       1692.91,
+       989.17
+      ]
+     ]
+    }
+   ],
+   "points": [
+    [
+     1456.69,
+     989.37
+    ],
+    [
+     1496.37,
+     989.37
+    ],
+    [
+     1653.23,
+     989.17
+    ],
+    [
+     1692.91,
+     989.17
+    ]
+   ],
+   "cost": 236.23,
+   "style": "chamfered",
+   "exception": null,
+   "policy": {
+    "class": "signal",
+    "layerPolicy": "any",
+    "preferLayer": 1,
+    "maxVias": 2,
+    "allowedLayers": [
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 22,
+   "points": [
+    [
+     302.915,
+     881.89
+    ],
+    [
+     350.39,
+     881.89
+    ],
+    [
+     350.39,
+     921.26
+    ]
+   ],
+   "route": "legacy-power-5V-0"
+  },
+  {
+   "net": "5V",
+   "layer": 2,
+   "width": 22,
+   "points": [
+    [
+     350.39,
+     921.26
+    ],
+    [
+     543.31,
+     921.26
+    ],
+    [
+     543.31,
+     795.28
+    ],
+    [
+     637.8,
+     795.28
+    ]
+   ],
+   "route": "legacy-power-5V-1"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 22,
+   "points": [
+    [
+     637.8,
+     795.28
+    ],
+    [
+     637.8,
+     846.46
+    ]
+   ],
+   "route": "legacy-power-5V-2"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     637.8,
+     846.46
+    ],
+    [
+     637.8,
+     889.76
+    ],
+    [
+     736.22,
+     889.76
+    ],
+    [
+     736.22,
+     846.46
+    ]
+   ],
+   "route": "legacy-power-5V-3"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 22,
+   "points": [
+    [
+     302.915,
+     692.9
+    ],
+    [
+     267.72,
+     692.91
+    ]
+   ],
+   "route": "legacy-power-5V-4"
+  },
+  {
+   "net": "5V",
+   "layer": 2,
+   "width": 22,
+   "points": [
+    [
+     267.72,
+     692.91
+    ],
+    [
+     543.31,
+     692.91
+    ],
+    [
+     543.31,
+     795.28
+    ]
+   ],
+   "route": "legacy-power-5V-5"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     736.22,
+     846.46
+    ],
+    [
+     992.13,
+     846.46
+    ]
+   ],
+   "route": "legacy-power-5V-6"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 40,
+   "points": [
+    [
+     992.13,
+     846.46
+    ],
+    [
+     992.13,
+     33.46
+    ]
+   ],
+   "route": "legacy-power-5V-7"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 40,
+   "points": [
+    [
+     992.13,
+     33.46
+    ],
+    [
+     3639.77,
+     33.46
+    ]
+   ],
+   "route": "legacy-power-5V-8"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     992.13,
+     452.76
+    ],
+    [
+     892.513,
+     452.755
+    ]
+   ],
+   "route": "legacy-power-5V-9"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     992.13,
+     614.17
+    ],
+    [
+     1248.03,
+     614.17
+    ],
+    [
+     1248.03,
+     570.87
+    ]
+   ],
+   "route": "legacy-power-5V-10"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     1045.28,
+     614.17
+    ],
+    [
+     1045.28,
+     515.75
+    ]
+   ],
+   "route": "legacy-power-5V-11"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     1385.83,
+     33.46
+    ],
+    [
+     1385.83,
+     196.85
+    ]
+   ],
+   "route": "legacy-power-5V-12"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     1435.04,
+     33.46
+    ],
+    [
+     1435.035,
+     289.37
+    ]
+   ],
+   "route": "legacy-power-5V-13"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     1700.79,
+     33.46
+    ],
+    [
+     1700.79,
+     196.85
+    ]
+   ],
+   "route": "legacy-power-5V-14"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     1750,
+     33.46
+    ],
+    [
+     1749.995,
+     289.37
+    ]
+   ],
+   "route": "legacy-power-5V-15"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     2015.75,
+     33.46
+    ],
+    [
+     2015.75,
+     196.85
+    ]
+   ],
+   "route": "legacy-power-5V-16"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     2064.96,
+     33.46
+    ],
+    [
+     2064.965,
+     289.37
+    ]
+   ],
+   "route": "legacy-power-5V-17"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     2330.71,
+     33.46
+    ],
+    [
+     2330.71,
+     196.85
+    ]
+   ],
+   "route": "legacy-power-5V-18"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     2379.92,
+     33.46
+    ],
+    [
+     2379.925,
+     289.37
+    ]
+   ],
+   "route": "legacy-power-5V-19"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     2645.67,
+     33.46
+    ],
+    [
+     2645.67,
+     196.85
+    ]
+   ],
+   "route": "legacy-power-5V-20"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     2694.88,
+     33.46
+    ],
+    [
+     2694.885,
+     289.37
+    ]
+   ],
+   "route": "legacy-power-5V-21"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     2960.63,
+     33.46
+    ],
+    [
+     2960.63,
+     196.85
+    ]
+   ],
+   "route": "legacy-power-5V-22"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     3009.84,
+     33.46
+    ],
+    [
+     3009.845,
+     289.37
+    ]
+   ],
+   "route": "legacy-power-5V-23"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     3275.59,
+     33.46
+    ],
+    [
+     3275.59,
+     196.85
+    ]
+   ],
+   "route": "legacy-power-5V-24"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     3324.8,
+     33.46
+    ],
+    [
+     3324.805,
+     289.37
+    ]
+   ],
+   "route": "legacy-power-5V-25"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     3590.55,
+     33.46
+    ],
+    [
+     3590.55,
+     196.85
+    ]
+   ],
+   "route": "legacy-power-5V-26"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     3639.77,
+     33.46
+    ],
+    [
+     3639.765,
+     289.37
+    ]
+   ],
+   "route": "legacy-power-5V-27"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     992.13,
+     846.46
+    ],
+    [
+     992.13,
+     1047.24
+    ],
+    [
+     1259.84,
+     1047.24
+    ],
+    [
+     1259.84,
+     2047.25
+    ],
+    [
+     1622.05,
+     2047.25
+    ],
+    [
+     1622.05,
+     2000
+    ]
+   ],
+   "route": "legacy-power-5V-28"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 32,
+   "points": [
+    [
+     1622.05,
+     2000
+    ],
+    [
+     1573.617,
+     1901.57
+    ]
+   ],
+   "route": "legacy-power-5V-29"
+  },
+  {
+   "net": "5V",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     452.76,
+     714.53
+    ],
+    [
+     452.76,
+     759.84
+    ]
+   ],
+   "route": "legacy-power-5V-30"
+  },
+  {
+   "net": "5V",
+   "layer": 2,
+   "width": 22,
+   "points": [
+    [
+     452.76,
+     759.84
+    ],
+    [
+     452.76,
+     795.28
+    ],
+    [
+     543.31,
+     795.28
+    ]
+   ],
+   "route": "legacy-power-5V-31"
+  },
+  {
+   "net": "3V3",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     358.275,
+     1795.855
+    ],
+    [
+     283.46,
+     1795.87
+    ]
+   ],
+   "route": "legacy-power-3V3-32"
+  },
+  {
+   "net": "3V3",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     283.46,
+     1795.87
+    ],
+    [
+     283.46,
+     1822.83
+    ]
+   ],
+   "route": "legacy-power-3V3-33"
+  },
+  {
+   "net": "3V3",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     283.46,
+     1822.83
+    ],
+    [
+     204.72,
+     1822.83
+    ]
+   ],
+   "route": "legacy-power-3V3-34"
+  },
+  {
+   "net": "3V3",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     236.22,
+     1822.83
+    ],
+    [
+     236.22,
+     1781.63
+    ]
+   ],
+   "route": "legacy-power-3V3-35"
+  },
+  {
+   "net": "3V3",
+   "layer": 2,
+   "width": 24,
+   "points": [
+    [
+     283.46,
+     1795.87
+    ],
+    [
+     393.7,
+     1795.87
+    ],
+    [
+     393.7,
+     1417.32
+    ],
+    [
+     1309.06,
+     1417.32
+    ],
+    [
+     1309.06,
+     1307.09
+    ]
+   ],
+   "route": "legacy-power-3V3-36"
+  },
+  {
+   "net": "3V3",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     1309.06,
+     1307.09
+    ],
+    [
+     1308.92,
+     1240.16
+    ]
+   ],
+   "route": "legacy-power-3V3-37"
+  },
+  {
+   "net": "3V3",
+   "layer": 2,
+   "width": 24,
+   "points": [
+    [
+     1309.06,
+     1307.09
+    ],
+    [
+     1339.76,
+     1307.09
+    ],
+    [
+     1339.76,
+     1724.41
+    ]
+   ],
+   "route": "legacy-power-3V3-38"
+  },
+  {
+   "net": "3V3",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     1339.762,
+     1811.02
+    ],
+    [
+     1339.76,
+     1724.41
+    ]
+   ],
+   "route": "legacy-power-3V3-39"
+  },
+  {
+   "net": "3V3",
+   "layer": 2,
+   "width": 24,
+   "points": [
+    [
+     1339.76,
+     1724.41
+    ],
+    [
+     1339.76,
+     1574.8
+    ],
+    [
+     1755.91,
+     1574.8
+    ],
+    [
+     1755.91,
+     1830.71
+    ]
+   ],
+   "route": "legacy-power-3V3-40"
+  },
+  {
+   "net": "3V3",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     1755.91,
+     1830.71
+    ],
+    [
+     1755.91,
+     1779.53
+    ],
+    [
+     1712.6,
+     1779.53
+    ]
+   ],
+   "route": "legacy-power-3V3-41"
+  },
+  {
+   "net": "3V3",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     1755.91,
+     1830.71
+    ],
+    [
+     1755.91,
+     1885.83
+    ],
+    [
+     1712.6,
+     1885.83
+    ]
+   ],
+   "route": "legacy-power-3V3-42"
+  },
+  {
+   "net": "3V3",
+   "layer": 1,
+   "width": 24,
+   "points": [
+    [
+     1573.617,
+     1811.02
+    ],
+    [
+     1339.762,
+     1811.02
+    ]
+   ],
+   "route": "legacy-power-3V3-43"
+  },
+  {
+   "net": "USB_DP",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     302.92,
+     797.24
+    ],
+    [
+     348.51,
+     797.24
+    ],
+    [
+     348.51,
+     767.87
+    ],
+    [
+     338.51,
+     757.87
+    ],
+    [
+     302.92,
+     757.87
+    ]
+   ],
+   "route": "dp_merge"
+  },
+  {
+   "net": "USB_DP",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     302.92,
+     797.24
+    ],
+    [
+     340.75,
+     797.24
+    ],
+    [
+     365.75,
+     772.24
+    ],
+    [
+     365.75,
+     764.14
+    ],
+    [
+     415.36,
+     714.53
+    ]
+   ],
+   "route": "dp_esd"
+  },
+  {
+   "net": "USB_DP",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     415.36,
+     624.05
+    ],
+    [
+     425.83,
+     634.52
+    ],
+    [
+     425.83,
+     704.06
+    ],
+    [
+     415.36,
+     714.53
+    ]
+   ],
+   "route": "dp_tie"
+  },
+  {
+   "net": "USB_DP",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     415.36,
+     714.53
+    ],
+    [
+     415.36,
+     978.94
+    ],
+    [
+     390.36,
+     1003.94
+    ],
+    [
+     271.06,
+     1003.94
+    ],
+    [
+     246.04,
+     1028.94
+    ],
+    [
+     245.93,
+     1157.87
+    ],
+    [
+     245.93,
+     1194.88
+    ]
+   ],
+   "route": "dp_ser"
+  },
+  {
+   "net": "USB_DN",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     302.92,
+     777.56
+    ],
+    [
+     257.32,
+     777.56
+    ]
+   ],
+   "route": "dn_merge"
+  },
+  {
+   "net": "USB_DN",
+   "layer": 2,
+   "width": 12,
+   "points": [
+    [
+     257.32,
+     777.56
+    ],
+    [
+     296.69,
+     816.93
+    ],
+    [
+     368.51,
+     816.93
+    ]
+   ],
+   "route": "dn_merge"
+  },
+  {
+   "net": "USB_DN",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     368.51,
+     816.93
+    ],
+    [
+     302.92,
+     816.93
+    ]
+   ],
+   "route": "dn_merge"
+  },
+  {
+   "net": "USB_DN",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     302.92,
+     816.93
+    ],
+    [
+     368.51,
+     816.93
+    ]
+   ],
+   "route": "dn_esd"
+  },
+  {
+   "net": "USB_DN",
+   "layer": 2,
+   "width": 12,
+   "points": [
+    [
+     368.51,
+     816.93
+    ],
+    [
+     393.51,
+     791.93
+    ],
+    [
+     393.51,
+     760.63
+    ],
+    [
+     418.51,
+     735.63
+    ],
+    [
+     490.16,
+     735.63
+    ]
+   ],
+   "route": "dn_esd"
+  },
+  {
+   "net": "USB_DN",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     490.16,
+     735.63
+    ],
+    [
+     490.16,
+     714.53
+    ]
+   ],
+   "route": "dn_esd"
+  },
+  {
+   "net": "USB_DN",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     490.16,
+     624.05
+    ],
+    [
+     500.63,
+     634.52
+    ],
+    [
+     500.63,
+     704.06
+    ],
+    [
+     490.16,
+     714.53
+    ]
+   ],
+   "route": "dn_tie"
+  },
+  {
+   "net": "USB_DN",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     490.16,
+     714.53
+    ],
+    [
+     490.16,
+     1002.56
+    ],
+    [
+     465.16,
+     1027.56
+    ],
+    [
+     300.59,
+     1027.56
+    ],
+    [
+     275.59,
+     1052.56
+    ],
+    [
+     275.59,
+     1239.86
+    ],
+    [
+     269.39,
+     1246.06
+    ],
+    [
+     245.93,
+     1246.06
+    ]
+   ],
+   "route": "dn_ser"
+  },
+  {
+   "net": "MCU_DP",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     305.25,
+     1194.88
+    ],
+    [
+     321.13,
+     1194.88
+    ],
+    [
+     322.1,
+     1195.86
+    ],
+    [
+     358.28,
+     1195.86
+    ]
+   ],
+   "route": "mcu_dp"
+  },
+  {
+   "net": "MCU_DN",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     305.25,
+     1246.06
+    ],
+    [
+     321.13,
+     1246.06
+    ],
+    [
+     328.75,
+     1245.86
+    ],
+    [
+     358.28,
+     1245.86
+    ]
+   ],
+   "route": "mcu_dn"
+  },
+  {
+   "net": "LED_SIG0",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     1210.76,
+     492.13
+    ],
+    [
+     1194.88,
+     492.13
+    ],
+    [
+     1194.88,
+     376.3
+    ],
+    [
+     1242.13,
+     329.06
+    ],
+    [
+     1242.13,
+     289.37
+    ]
+   ],
+   "route": "led_sig0"
+  },
+  {
+   "net": "LED_SIG1",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     1435.04,
+     419.29
+    ],
+    [
+     1468.86,
+     385.46
+    ],
+    [
+     1468.86,
+     373.2
+    ],
+    [
+     1493.86,
+     348.2
+    ],
+    [
+     1498.26,
+     348.2
+    ],
+    [
+     1557.09,
+     289.37
+    ]
+   ],
+   "route": "led_sig1"
+  },
+  {
+   "net": "LED_SIG2",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     1750,
+     419.29
+    ],
+    [
+     1783.82,
+     385.46
+    ],
+    [
+     1783.82,
+     373.2
+    ],
+    [
+     1808.82,
+     348.2
+    ],
+    [
+     1813.23,
+     348.2
+    ],
+    [
+     1872.06,
+     289.37
+    ]
+   ],
+   "route": "led_sig2"
+  },
+  {
+   "net": "LED_SIG3",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     2064.97,
+     419.29
+    ],
+    [
+     2098.79,
+     385.46
+    ],
+    [
+     2098.79,
+     373.2
+    ],
+    [
+     2123.79,
+     348.2
+    ],
+    [
+     2128.19,
+     348.2
+    ],
+    [
+     2187.02,
+     289.37
+    ]
+   ],
+   "route": "led_sig3"
+  },
+  {
+   "net": "LED_SIG4",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     2379.93,
+     419.29
+    ],
+    [
+     2413.75,
+     385.46
+    ],
+    [
+     2413.75,
+     373.2
+    ],
+    [
+     2438.75,
+     348.2
+    ],
+    [
+     2443.15,
+     348.2
+    ],
+    [
+     2501.98,
+     289.37
+    ]
+   ],
+   "route": "led_sig4"
+  },
+  {
+   "net": "LED_SIG5",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     2694.89,
+     419.29
+    ],
+    [
+     2728.71,
+     385.46
+    ],
+    [
+     2728.71,
+     373.2
+    ],
+    [
+     2753.71,
+     348.2
+    ],
+    [
+     2758.11,
+     348.2
+    ],
+    [
+     2816.94,
+     289.37
+    ]
+   ],
+   "route": "led_sig5"
+  },
+  {
+   "net": "LED_SIG6",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     3009.85,
+     419.29
+    ],
+    [
+     3043.67,
+     385.46
+    ],
+    [
+     3043.67,
+     373.2
+    ],
+    [
+     3068.67,
+     348.2
+    ],
+    [
+     3073.07,
+     348.2
+    ],
+    [
+     3131.9,
+     289.37
+    ]
+   ],
+   "route": "led_sig6"
+  },
+  {
+   "net": "LED_SIG7",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     3324.81,
+     419.29
+    ],
+    [
+     3358.63,
+     385.46
+    ],
+    [
+     3358.63,
+     373.2
+    ],
+    [
+     3383.63,
+     348.2
+    ],
+    [
+     3388.03,
+     348.2
+    ],
+    [
+     3446.86,
+     289.37
+    ]
+   ],
+   "route": "led_sig7"
+  },
+  {
+   "net": "LED_D5V",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     1120.08,
+     515.75
+    ],
+    [
+     1144.83,
+     515.75
+    ],
+    [
+     1151.44,
+     509.14
+    ],
+    [
+     1151.44,
+     492.13
+    ]
+   ],
+   "route": "led_d5v"
+  },
+  {
+   "net": "CC2",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     302.92,
+     718.5
+    ],
+    [
+     338.51,
+     718.5
+    ],
+    [
+     346.11,
+     710.9
+    ],
+    [
+     346.11,
+     486.44
+    ],
+    [
+     383.73,
+     448.82
+    ]
+   ],
+   "route": "cc2"
+  },
+  {
+   "net": "CC1",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     302.92,
+     836.61
+    ],
+    [
+     217.32,
+     836.61
+    ]
+   ],
+   "route": "cc1"
+  },
+  {
+   "net": "CC1",
+   "layer": 2,
+   "width": 10,
+   "points": [
+    [
+     217.32,
+     836.61
+    ],
+    [
+     217.32,
+     586.7
+    ],
+    [
+     242.32,
+     561.7
+    ],
+    [
+     358.73,
+     561.7
+    ],
+    [
+     383.73,
+     536.7
+    ]
+   ],
+   "route": "cc1"
+  },
+  {
+   "net": "CC1",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     383.73,
+     536.7
+    ],
+    [
+     383.73,
+     519.69
+    ]
+   ],
+   "route": "cc1"
+  },
+  {
+   "net": "LED_DIN_3V3",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     358.28,
+     1695.86
+    ],
+    [
+     328.75,
+     1695.86
+    ]
+   ],
+   "route": "led_din"
+  },
+  {
+   "net": "LED_DIN_3V3",
+   "layer": 2,
+   "width": 10,
+   "points": [
+    [
+     328.75,
+     1695.86
+    ],
+    [
+     328.75,
+     1077.65
+    ],
+    [
+     353.75,
+     1052.65
+    ],
+    [
+     1057.68,
+     1052.65
+    ],
+    [
+     1082.68,
+     1027.65
+    ],
+    [
+     1082.68,
+     409.45
+    ]
+   ],
+   "route": "led_din"
+  },
+  {
+   "net": "LED_DIN_3V3",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     1082.68,
+     409.45
+    ],
+    [
+     1082.68,
+     429.13
+    ]
+   ],
+   "route": "led_din"
+  },
+  {
+   "net": "EN",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     358.28,
+     1745.86
+    ],
+    [
+     308.75,
+     1745.86
+    ],
+    [
+     285.2,
+     1722.31
+    ],
+    [
+     236.22,
+     1722.31
+    ]
+   ],
+   "route": "en_u1"
+  },
+  {
+   "net": "EN",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     236.22,
+     1722.31
+    ],
+    [
+     273.23,
+     1722.31
+    ],
+    [
+     263.52,
+     1712.6
+    ],
+    [
+     185.04,
+     1712.6
+    ]
+   ],
+   "route": "en_c8"
+  },
+  {
+   "net": "EN",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     236.22,
+     1722.31
+    ],
+    [
+     236.22,
+     1551.5
+    ],
+    [
+     271.65,
+     1516.06
+    ],
+    [
+     271.65,
+     1481.3
+    ]
+   ],
+   "route": "en_sw4"
+  },
+  {
+   "net": "EN",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     271.65,
+     1481.3
+    ],
+    [
+     231.97,
+     1481.3
+    ],
+    [
+     75.11,
+     1481.5
+    ],
+    [
+     35.43,
+     1481.5
+    ]
+   ],
+   "route": "en_sw3"
+  },
+  {
+   "net": "BOOT",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     1059.05,
+     1195.86
+    ],
+    [
+     1108.57,
+     1195.86
+    ]
+   ],
+   "route": "boot_u1"
+  },
+  {
+   "net": "BOOT",
+   "layer": 2,
+   "width": 10,
+   "points": [
+    [
+     1108.57,
+     1195.86
+    ],
+    [
+     1115.87,
+     1203.15
+    ],
+    [
+     1368.24,
+     1203.15
+    ]
+   ],
+   "route": "boot_u1"
+  },
+  {
+   "net": "BOOT",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     1368.24,
+     1203.15
+    ],
+    [
+     1368.24,
+     1240.16
+    ]
+   ],
+   "route": "boot_u1"
+  },
+  {
+   "net": "BOOT",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     1368.24,
+     1240.16
+    ],
+    [
+     1368.24,
+     1038.13
+    ],
+    [
+     1417,
+     989.37
+    ],
+    [
+     1456.69,
+     989.37
+    ]
+   ],
+   "route": "boot_sw3"
+  },
+  {
+   "net": "BOOT",
+   "layer": 1,
+   "width": 10,
+   "points": [
+    [
+     1456.69,
+     989.37
+    ],
+    [
+     1496.37,
+     989.37
+    ],
+    [
+     1653.23,
+     989.17
+    ],
+    [
+     1692.91,
+     989.17
+    ]
+   ],
+   "route": "boot_sw4"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     358.275,
+     1845.855
+    ],
+    [
+     311.02,
+     1845.87
+    ]
+   ],
+   "route": "legacy-gnd-0"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     1059.045,
+     1845.855
+    ],
+    [
+     1125.98,
+     1845.87
+    ]
+   ],
+   "route": "legacy-gnd-1"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     108.105,
+     617.12
+    ],
+    [
+     272.665,
+     617.12
+    ]
+   ],
+   "route": "legacy-gnd-2"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     108.105,
+     957.68
+    ],
+    [
+     272.665,
+     957.68
+    ]
+   ],
+   "route": "legacy-gnd-3"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     35.427,
+     1628.742
+    ],
+    [
+     35.43,
+     1751.97
+    ],
+    [
+     157.48,
+     1751.97
+    ],
+    [
+     157.48,
+     1845
+    ]
+   ],
+   "route": "legacy-gnd-4",
+   "note": "SW2.1 -> left-top GND pour"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     1573.617,
+     1720.47
+    ],
+    [
+     1496.06,
+     1720.47
+    ],
+    [
+     1496.06,
+     1653.54
+    ]
+   ],
+   "route": "legacy-gnd-5"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     1712.6,
+     1724.41
+    ],
+    [
+     1830.71,
+     1724.41
+    ],
+    [
+     1830.71,
+     1653.54
+    ]
+   ],
+   "route": "legacy-gnd-6"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     1712.6,
+     1830.71
+    ],
+    [
+     1641.73,
+     1830.71
+    ],
+    [
+     1641.73,
+     1692.91
+    ]
+   ],
+   "route": "legacy-gnd-7"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     570,
+     1486.8
+    ],
+    [
+     704.7,
+     1486.8
+    ]
+   ],
+   "route": "gnd-ep-grid"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     570,
+     1541.9
+    ],
+    [
+     704.7,
+     1541.9
+    ]
+   ],
+   "route": "gnd-ep-grid"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     570,
+     1597.1
+    ],
+    [
+     704.7,
+     1597.1
+    ]
+   ],
+   "route": "gnd-ep-grid"
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "width": 12,
+   "points": [
+    [
+     570,
+     1486.8
+    ],
+    [
+     570,
+     1597.1
+    ]
+   ],
+   "route": "gnd-ep-grid"
+  }
+ ],
+ "vias": [
+  {
+   "net": "5V",
+   "at": [
+    350.39,
+    921.26
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-power-5V-0"
+  },
+  {
+   "net": "5V",
+   "at": [
+    637.8,
+    795.28
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-power-5V-1"
+  },
+  {
+   "net": "5V",
+   "at": [
+    267.72,
+    692.91
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-power-5V-2"
+  },
+  {
+   "net": "5V",
+   "at": [
+    452.76,
+    759.84
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-power-5V-3"
+  },
+  {
+   "net": "3V3",
+   "at": [
+    283.46,
+    1795.87
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-power-3V3-4"
+  },
+  {
+   "net": "3V3",
+   "at": [
+    1309.06,
+    1307.09
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-power-3V3-5"
+  },
+  {
+   "net": "3V3",
+   "at": [
+    1339.76,
+    1724.41
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-power-3V3-6"
+  },
+  {
+   "net": "3V3",
+   "at": [
+    1755.91,
+    1830.71
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-power-3V3-7"
+  },
+  {
+   "net": "USB_DN",
+   "at": [
+    257.32,
+    777.56
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "dn_merge"
+  },
+  {
+   "net": "USB_DN",
+   "at": [
+    368.51,
+    816.93
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "dn_merge"
+  },
+  {
+   "net": "USB_DN",
+   "at": [
+    490.16,
+    735.63
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "dn_esd"
+  },
+  {
+   "net": "CC1",
+   "at": [
+    217.32,
+    836.61
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "cc1"
+  },
+  {
+   "net": "CC1",
+   "at": [
+    383.73,
+    536.7
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "cc1"
+  },
+  {
+   "net": "LED_DIN_3V3",
+   "at": [
+    328.75,
+    1695.86
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "led_din"
+  },
+  {
+   "net": "LED_DIN_3V3",
+   "at": [
+    1082.68,
+    409.45
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "led_din"
+  },
+  {
+   "net": "BOOT",
+   "at": [
+    1108.57,
+    1195.86
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "boot_u1"
+  },
+  {
+   "net": "BOOT",
+   "at": [
+    1368.24,
+    1203.15
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "boot_u1"
+  },
+  {
+   "net": "GND",
+   "at": [
+    531.5,
+    1299.21
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-0"
+  },
+  {
+   "net": "GND",
+   "at": [
+    885.83,
+    1299.21
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-1"
+  },
+  {
+   "net": "GND",
+   "at": [
+    531.5,
+    1673.23
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-2"
+  },
+  {
+   "net": "GND",
+   "at": [
+    885.83,
+    1673.23
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-3"
+  },
+  {
+   "net": "GND",
+   "at": [
+    1496.06,
+    137.8
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-4"
+  },
+  {
+   "net": "GND",
+   "at": [
+    1811.02,
+    137.8
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-5"
+  },
+  {
+   "net": "GND",
+   "at": [
+    2125.99,
+    137.8
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-6"
+  },
+  {
+   "net": "GND",
+   "at": [
+    2440.95,
+    137.8
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-7"
+  },
+  {
+   "net": "GND",
+   "at": [
+    2755.91,
+    137.8
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-8"
+  },
+  {
+   "net": "GND",
+   "at": [
+    3070.87,
+    137.8
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-9"
+  },
+  {
+   "net": "GND",
+   "at": [
+    3385.83,
+    137.8
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-10"
+  },
+  {
+   "net": "GND",
+   "at": [
+    98.43,
+    1043.31
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-11"
+  },
+  {
+   "net": "GND",
+   "at": [
+    1039.37,
+    688.98
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-12"
+  },
+  {
+   "net": "GND",
+   "at": [
+    570.87,
+    417.32
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-13"
+  },
+  {
+   "net": "GND",
+   "at": [
+    1830.71,
+    1338.58
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-14"
+  },
+  {
+   "net": "GND",
+   "at": [
+    1181.1,
+    1948.82
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-15"
+  },
+  {
+   "net": "GND",
+   "at": [
+    1870.08,
+    1976.38
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-16"
+  },
+  {
+   "net": "GND",
+   "at": [
+    1870.08,
+    1732.28
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-17"
+  },
+  {
+   "net": "GND",
+   "at": [
+    1496.06,
+    1653.54
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-18"
+  },
+  {
+   "net": "GND",
+   "at": [
+    1830.71,
+    1653.54
+   ],
+   "diameter": 24,
+   "drill": 12,
+   "route": "legacy-gnd-19"
+  }
+ ],
+ "verification": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   {
+    "code": "POLICY_EXCEPTION",
+    "net": "USB_DN",
+    "msg": "accepted exception on route dn_merge: USB-C D- short merge uses the bottom layer with 2 vias (rules.md §USB-C 16P)"
+   },
+   {
+    "code": "POLICY_EXCEPTION",
+    "net": "USB_DN",
+    "msg": "accepted exception on route dn_esd: USB-C D- merge region runs on bottom with vias before U4 (rules.md §USB-C 16P)"
+   }
+  ],
+  "exceptions": [
+   {
+    "route": "dn_merge",
+    "net": "USB_DN",
+    "kind": "via",
+    "msg": "USB-C D- short merge uses the bottom layer with 2 vias (rules.md §USB-C 16P)"
+   },
+   {
+    "route": "dn_esd",
+    "net": "USB_DN",
+    "kind": "via",
+    "msg": "USB-C D- merge region runs on bottom with vias before U4 (rules.md §USB-C 16P)"
+   }
+  ],
+  "connectivity": {
+   "3V3": {
+    "status": "connected",
+    "pads": 9,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "C4.2",
+      "C5.2",
+      "C6.2",
+      "C7.2",
+      "R1.1",
+      "R2.1",
+      "U1.2",
+      "U2.2",
+      "U2.4"
+     ]
+    ],
+    "tracks": 12,
+    "vias": 4,
+    "exempt": false
+   },
+   "5V": {
+    "status": "connected",
+    "pads": 26,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "C1.2",
+      "C2.2",
+      "C3.2",
+      "C9.2",
+      "C10.2",
+      "C11.2",
+      "C12.2",
+      "C13.2",
+      "C14.2",
+      "C15.2",
+      "C16.2",
+      "C17.2",
+      "C18.2",
+      "D1.1",
+      "D2.1",
+      "D3.1",
+      "D4.1",
+      "D5.1",
+      "D6.1",
+      "D7.1",
+      "D8.1",
+      "J1.B4A9",
+      "J1.A4B9",
+      "U2.3",
+      "U3.5",
+      "U4.5"
+     ]
+    ],
+    "tracks": 32,
+    "vias": 4,
+    "exempt": false
+   },
+   "BOOT": {
+    "status": "connected",
+    "pads": 4,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "R2.2",
+      "SW1.3",
+      "SW1.4",
+      "U1.27"
+     ]
+    ],
+    "tracks": 5,
+    "vias": 2,
+    "exempt": false
+   },
+   "CC1": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "J1.A5",
+      "R5.1"
+     ]
+    ],
+    "tracks": 3,
+    "vias": 2,
+    "exempt": false
+   },
+   "CC2": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "J1.B5",
+      "R6.1"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "EN": {
+    "status": "connected",
+    "pads": 5,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "C8.2",
+      "R1.2",
+      "SW2.3",
+      "SW2.4",
+      "U1.3"
+     ]
+    ],
+    "tracks": 4,
+    "vias": 0,
+    "exempt": false
+   },
+   "GND": {
+    "status": "external-pour",
+    "pads": 53
+   },
+   "LED_D5V": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "R7.1",
+      "U3.4"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "LED_DIN_3V3": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "U1.4",
+      "U3.2"
+     ]
+    ],
+    "tracks": 3,
+    "vias": 2,
+    "exempt": false
+   },
+   "LED_SIG0": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "D1.4",
+      "R7.2"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "LED_SIG1": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "D1.2",
+      "D2.4"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "LED_SIG2": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "D2.2",
+      "D3.4"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "LED_SIG3": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "D3.2",
+      "D4.4"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "LED_SIG4": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "D4.2",
+      "D5.4"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "LED_SIG5": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "D5.2",
+      "D6.4"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "LED_SIG6": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "D6.2",
+      "D7.4"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "LED_SIG7": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "D7.2",
+      "D8.4"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "MCU_DN": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "R4.2",
+      "U1.13"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "MCU_DP": {
+    "status": "connected",
+    "pads": 2,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "R3.2",
+      "U1.14"
+     ]
+    ],
+    "tracks": 1,
+    "vias": 0,
+    "exempt": false
+   },
+   "USB_DN": {
+    "status": "connected",
+    "pads": 5,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "J1.B7",
+      "J1.A7",
+      "R4.1",
+      "U4.3",
+      "U4.4"
+     ]
+    ],
+    "tracks": 8,
+    "vias": 3,
+    "exempt": false
+   },
+   "USB_DP": {
+    "status": "connected",
+    "pads": 5,
+    "groups": 1,
+    "groupDetail": [
+     [
+      "J1.A6",
+      "J1.B6",
+      "R3.1",
+      "U4.1",
+      "U4.6"
+     ]
+    ],
+    "tracks": 4,
+    "vias": 0,
+    "exempt": false
+   }
+  },
+  "policy": {
+   "highSpeedOuter": true,
+   "powerOuter": true,
+   "exceptions": [
+    {
+     "route": "dn_merge",
+     "net": "USB_DN",
+     "kind": "via",
+     "msg": "USB-C D- short merge uses the bottom layer with 2 vias (rules.md §USB-C 16P)"
+    },
+    {
+     "route": "dn_esd",
+     "net": "USB_DN",
+     "kind": "via",
+     "msg": "USB-C D- merge region runs on bottom with vias before U4 (rules.md §USB-C 16P)"
+    }
+   ],
+   "byClass": {
+    "power": 3,
+    "high_speed": 4,
+    "signal": 14
+   },
+   "layers": {}
+  },
+  "requiredNets": [
+   "5V",
+   "3V3",
+   "USB_DP",
+   "USB_DN",
+   "MCU_DP",
+   "MCU_DN",
+   "CC1",
+   "CC2",
+   "EN",
+   "BOOT",
+   "LED_DIN_3V3",
+   "LED_D5V",
+   "LED_SIG0",
+   "LED_SIG1",
+   "LED_SIG2",
+   "LED_SIG3",
+   "LED_SIG4",
+   "LED_SIG5",
+   "LED_SIG6",
+   "LED_SIG7"
+  ],
+  "incompleteNets": [
+   "GND"
+  ]
+ },
+ "summary": {
+  "routes": 29,
+  "failed": 0,
+  "tracks": 95,
+  "vias": 37,
+  "length": 24887.79,
+  "bends": {
+   "45": 75,
+   "90": 2,
+   "135": 1
+  },
+  "byClass": {
+   "high_speed": {
+    "routes": 10,
+    "length": 2443.17,
+    "vias": 3,
+    "b90": 1,
+    "b45": 25
+   },
+   "signal": {
+    "routes": 19,
+    "length": 6143.65,
+    "vias": 6,
+    "b90": 1,
+    "b45": 50
+   }
+  },
+  "byPattern": {
+   "C-VH": 5,
+   "C-HH": 4,
+   "straight-V": 2,
+   "waypoint": 2,
+   "straight-H": 3,
+   "C-VV": 12,
+   "C-HV": 1
+  },
+  "byRelation": {
+   "same-column": 4,
+   "diagonal": 21,
+   "same-row": 4
+  },
+  "byLayer": {
+   "1": 18174.456793533434,
+   "2": 6713.336312667363
+  },
+  "verification": {
+   "ok": true,
+   "errors": 0,
+   "warnings": 2,
+   "exceptions": 2
+  }
+ }
+}

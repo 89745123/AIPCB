@@ -1,0 +1,12 @@
+{
+  "name": "高速线放顶层（0 过孔，45° 直斜）",
+  "style": "chamfered",
+  "routes": [
+    {
+      "id": "pair1",
+      "net": "HS",
+      "from": "A.1",
+      "to": "B.1"
+    }
+  ]
+}

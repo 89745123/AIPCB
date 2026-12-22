@@ -1,0 +1,249 @@
+{
+  "tool": "jlc-pcb-route",
+  "format": "jlc-pcb-route/report/1",
+  "generatedAt": "2026-12-21T04:57:55.661Z",
+  "title": "挡住就拉出打过孔：SIG 走底层直穿",
+  "input": {
+    "name": "05-via-jump-signal",
+    "file": null,
+    "width": 1400,
+    "height": 900,
+    "layers": 2
+  },
+  "plan": {
+    "name": "挡住就拉出打过孔：SIG 走底层直穿",
+    "file": null,
+    "style": "chamfered",
+    "incompleteNets": []
+  },
+  "ok": true,
+  "summary": {
+    "routes": 1,
+    "failed": 0,
+    "tracks": 3,
+    "vias": 2,
+    "length": 800,
+    "bends": {
+      "45": 0,
+      "90": 0,
+      "135": 0
+    },
+    "byClass": {
+      "signal": {
+        "routes": 1,
+        "length": 800,
+        "vias": 2,
+        "b90": 0,
+        "b45": 0
+      }
+    },
+    "byPattern": {
+      "straight-H": 1
+    },
+    "byRelation": {
+      "same-row": 1
+    },
+    "byLayer": {
+      "1": 100,
+      "2": 700
+    },
+    "verification": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "exceptions": 0
+    }
+  },
+  "verification": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "exceptions": [],
+    "connectivity": {
+      "SIG": {
+        "status": "connected",
+        "pads": 2,
+        "groups": 1,
+        "groupDetail": [
+          [
+            "A.1",
+            "B.1"
+          ]
+        ],
+        "tracks": 3,
+        "vias": 2,
+        "exempt": false
+      }
+    },
+    "policy": {
+      "highSpeedOuter": true,
+      "powerOuter": true,
+      "exceptions": [],
+      "byClass": {
+        "signal": 1
+      },
+      "layers": {}
+    },
+    "requiredNets": [
+      "SIG"
+    ],
+    "incompleteNets": []
+  },
+  "routes": [
+    {
+      "id": "pair1",
+      "net": "SIG",
+      "class": "signal",
+      "from": "A.1",
+      "to": "B.1",
+      "fromPoint": [
+        250,
+        450
+      ],
+      "toPoint": [
+        1050,
+        450
+      ],
+      "relation": {
+        "dx": 800,
+        "dy": 0,
+        "dist": 800,
+        "axis": "horizontal",
+        "relation": "same-row",
+        "quadrant": "E",
+        "delta": {
+          "x": 800,
+          "y": 0
+        },
+        "is45": false,
+        "exits": {
+          "from": "E",
+          "to": "W"
+        },
+        "facing": {
+          "from": 1,
+          "to": 1
+        },
+        "recommended": [
+          "straight"
+        ],
+        "direction": {
+          "x": 1,
+          "y": 0
+        }
+      },
+      "pattern": "straight-H",
+      "layer": 2,
+      "width": 10,
+      "length": 800,
+      "bends": {
+        "45": 0,
+        "90": 0,
+        "135": 0,
+        "other": 0
+      },
+      "viaCount": 2,
+      "vias": [
+        [
+          300,
+          450
+        ],
+        [
+          1000,
+          450
+        ]
+      ],
+      "escape": {
+        "from": {
+          "dir": "E",
+          "extra": 20
+        },
+        "to": {
+          "dir": "W",
+          "extra": 20
+        }
+      },
+      "layerPaths": [
+        {
+          "layer": 1,
+          "points": [
+            [
+              250,
+              450
+            ],
+            [
+              300,
+              450
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "points": [
+            [
+              300,
+              450
+            ],
+            [
+              1000,
+              450
+            ]
+          ]
+        },
+        {
+          "layer": 1,
+          "points": [
+            [
+              1000,
+              450
+            ],
+            [
+              1050,
+              450
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          250,
+          450
+        ],
+        [
+          300,
+          450
+        ],
+        [
+          300,
+          450
+        ],
+        [
+          1000,
+          450
+        ],
+        [
+          1000,
+          450
+        ],
+        [
+          1050,
+          450
+        ]
+      ],
+      "cost": 924,
+      "style": "chamfered",
+      "exception": null,
+      "policy": {
+        "class": "signal",
+        "layerPolicy": "any",
+        "preferLayer": 1,
+        "maxVias": 4,
+        "allowedLayers": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,89 @@
+{
+  "name": "08-power-wide",
+  "desc": "电源线加宽（40 mil，顶层优先，45° 过渡）",
+  "board": {
+    "width": 1400,
+    "height": 900,
+    "layers": 2,
+    "keepouts": []
+  },
+  "rules": {
+    "clearance": 6,
+    "trackWidth": 6,
+    "edgeClearance": 12,
+    "minDrill": 12,
+    "minRing": 6,
+    "minAngle": 45,
+    "viaDiameter": 24,
+    "viaDrill": 12,
+    "escapeExtra": 20
+  },
+  "netClasses": {
+    "power": {
+      "width": 24,
+      "minWidth": 20,
+      "layerPolicy": "outer",
+      "preferLayer": 1,
+      "maxVias": 4,
+      "bend90": 12,
+      "bend45": 2,
+      "viaCost": 60,
+      "stylePenalty": 2
+    },
+    "high_speed": {
+      "width": 12,
+      "minWidth": 12,
+      "layerPolicy": "outer",
+      "preferLayer": 1,
+      "maxVias": 0,
+      "bend90": 8,
+      "bend45": 1,
+      "viaCost": 100,
+      "stylePenalty": 2
+    },
+    "signal": {
+      "width": 10,
+      "minWidth": 8,
+      "layerPolicy": "any",
+      "preferLayer": 1,
+      "maxVias": 4,
+      "bend90": 12,
+      "bend45": 2,
+      "viaCost": 60,
+      "stylePenalty": 2
+    }
+  },
+  "nets": {
+    "5V": {
+      "class": "power",
+      "width": 40,
+      "minWidth": 20
+    }
+  },
+  "pads": [
+    {
+      "id": "A.1",
+      "ref": "A",
+      "num": "1",
+      "net": "5V",
+      "x": 250,
+      "y": 280,
+      "w": 90,
+      "h": 70,
+      "layer": 1,
+      "exit": "E"
+    },
+    {
+      "id": "B.1",
+      "ref": "B",
+      "num": "1",
+      "net": "5V",
+      "x": 1000,
+      "y": 560,
+      "w": 90,
+      "h": 70,
+      "layer": 1,
+      "exit": "W"
+    }
+  ]
+}

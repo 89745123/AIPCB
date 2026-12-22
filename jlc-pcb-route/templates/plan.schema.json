@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "jlc-pcb-route/templates/plan.schema.json",
+  "title": "jlc-pcb-route routing plan",
+  "description": "A plan is a list of two-point connections. Multi-pad nets are decomposed by the engineer/agent into pair routes; a coordinate endpoint [x,y] is a junction/trunk waypoint on the connector layer (no pad, no escape stub).",
+  "type": "object",
+  "required": ["routes"],
+  "properties": {
+    "name": { "type": "string" },
+    "desc": { "type": "string" },
+    "style": {
+      "type": "string",
+      "enum": ["chamfered", "diagonal", "vertical-first", "shortest", "strict-vertical-first"],
+      "default": "chamfered",
+      "description": "chamfered (default): orthogonal runs joined by short 45° corner cuts (C-VH/C-HV/C-VV/C-HH; the reference 'vertical drop -> 45° -> horizontal' shape). diagonal: max-diagonal 45°/90° templates (V45/45H/H45/45V/V45H45V/H45V45H). vertical-first/shortest/strict-vertical-first: legacy diagonal styles with different style penalties."
+    },
+    "chamfer": {
+      "type": "number",
+      "minimum": 0,
+      "description": "45° corner-cut size in mil for style=chamfered (default rules.chamfer = 25)."
+    },
+    "incompleteNets": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Nets intentionally left partially/un-routed in this iteration. Connectivity of these nets is only a warning; all other routed nets must have all pads connected."
+    },
+    "routes": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/route" }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "point": {
+      "description": "Pad id (e.g. U1.14) or coordinate [x,y] in mil (PCB y up).",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        }
+      ]
+    },
+    "escape": {
+      "type": "object",
+      "properties": {
+        "dir": { "type": "string", "enum": ["E", "W", "N", "S", "NE", "NW", "SE", "SW"], "description": "Pull-out direction from the pad centre: cardinal or 45° diagonal (e.g. SW for a 45° fan-out)." },
+        "extra": { "type": "number", "minimum": 0, "description": "Pull-out distance beyond the pad edge (mil). Default: rules.escapeExtra (20)." }
+      },
+      "additionalProperties": false
+    },
+    "route": {
+      "type": "object",
+      "required": ["net", "from", "to"],
+      "properties": {
+        "id": { "type": "string", "description": "Optional route id; defaults to r1, r2, ... in plan order." },
+        "net": { "type": "string", "description": "Net name (must exist in input.nets or input.netClasses via class)." },
+        "from": { "$ref": "#/definitions/point" },
+        "to": { "$ref": "#/definitions/point" },
+        "width": { "type": "number", "exclusiveMinimum": 0, "description": "Track width in mil; default = net width." },
+        "layer": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Force the connector layer (1 = top, 2 = bottom). If omitted the net policy picks (high_speed/power: outer, top preferred; signal: top then bottom with vias)."
+        },
+        "maxVias": { "type": "integer", "minimum": 0, "description": "Per-route via budget; defaults to the net policy maxVias." },
+        "pattern": {
+          "type": "string",
+          "description": "Force/limit the connector pattern. Chamfered (default style): C-VH, C-HV, C-VV, C-HH, L_HV, L_VH, straight-V, straight-H. Diagonal style: V45, 45H, H45, 45V, V45H45V, H45V45H, L_HV, L_VH, straight-V/H. Fallbacks: detour-H/V, detour-H90/V90. Aliases: straight -> straight-V/H, V45H -> V45/45H, H45V -> H45/45V. 'auto' (default) lets the cost model choose."
+        },
+        "chamfer": { "type": "number", "minimum": 0, "description": "Per-route 45° corner-cut size for style=chamfered." },
+        "exception": {
+          "type": "string",
+          "description": "Documented policy exception (e.g. USB-C D- merge on bottom with 2 vias). Accepted by verify as a warning instead of an error; recorded in report.verification.exceptions."
+        },
+        "escape": {
+          "type": "object",
+          "properties": {
+            "from": { "$ref": "#/definitions/escape" },
+            "to": { "$ref": "#/definitions/escape" }
+          },
+          "additionalProperties": false,
+          "description": "Override the pad pull-out ('拉出来一点'). Default direction = outward from the component bbox centre; default extra = rules.escapeExtra."
+        },
+        "waypoints": {
+          "type": "array",
+          "description": "Optional hand-planned trunk skeleton: H/V coordinate waypoints between the two escape points. Every 90° corner is cut with a 45° chamfer (size rules.chamfer or route chamfer); non-90° corners are kept and checked by DRC. Use this for V-H-V / V-H-V-H trunk routes whose corners must be 45° chamfered instead of sharp 90°.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
