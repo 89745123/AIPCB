@@ -1,0 +1,39 @@
+{
+  "ports": [
+    {
+      "net": "MCU_DP",
+      "kind": "IN",
+      "pin": "U1.14",
+      "side": "left",
+      "gap": 75
+    },
+    {
+      "net": "MCU_DN",
+      "kind": "IN",
+      "pin": "U1.13",
+      "side": "left",
+      "gap": 75
+    },
+    {
+      "net": "LED_DIN_3V3",
+      "kind": "OUT",
+      "pin": "U1.4",
+      "side": "left",
+      "gap": 75
+    }
+  ],
+  "portGap": 75,
+  "maxPortGap": 120,
+  "componentLabels": {
+    "R1": "10k",
+    "R2": "10k",
+    "C6": "10uF",
+    "C7": "100nF",
+    "C8": "1uF"
+  },
+  "busNets": [],
+  "flagPins": {
+    "1|GND": "U1.40",
+    "1|3V3": "R1.1"
+  }
+}

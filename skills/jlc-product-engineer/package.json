@@ -1,0 +1,40 @@
+{
+  "name": "jlc-product-engineer",
+  "version": "1.4.0",
+  "description": "Agent skill and deterministic tooling for idea-to-manufacturing PCB product engineering on JLCEDA Pro / EasyEDA Pro .eprj3 projects, including a team-collaboration/division gate, clean label-style schematic wiring (short stubs/tie wires, per-chain label placement, audit), SHORT net-tie interface maps, schematic occlusion/label postprocessing, and locked-constraint incremental revisions.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "pke": "scripts/pke.js"
+  },
+  "scripts": {
+    "test": "node test/run.js",
+    "doctor": "node scripts/pke.js doctor",
+    "check": "node scripts/pke.js --help",
+    "blockdiagram": "node scripts/render-blockdiagram.js --help",
+    "wire": "node scripts/pke.js wire --help",
+    "clean": "node scripts/pke.js clean --help",
+    "audit": "node scripts/pke.js audit --help",
+    "postprocess": "node scripts/pke.js postprocess --help",
+    "interface-map": "node scripts/interface-map.js --help"
+  },
+  "keywords": [
+    "agent-skill",
+    "easyeda",
+    "lceda",
+    "eprj3",
+    "eda",
+    "pcb",
+    "bom",
+    "gerber",
+    "incremental-design",
+    "net-tie",
+    "schematic-postprocess",
+    "schematic-wiring",
+    "net-label-audit",
+    "team-collaboration"
+  ]
+}

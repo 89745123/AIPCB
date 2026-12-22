@@ -1,0 +1,25 @@
+{
+  "schematic": "Schematic1",
+  "sheet": "MCU",
+  "placeholderPattern": "^NT\\d+$",
+  "shortSymbol": "SHORT",
+  "componentLabels": {
+    "C1": "10uF",
+    "C2": "100nF",
+    "C3": "1uF",
+    "R1": "2.2k",
+    "R2": "2.2k",
+    "R3": "10k",
+    "U1": "ESP32-S3-WROOM-1-N32R8"
+  },
+  "interfaceMap": {
+    "layoutFile": "port-layout.json",
+    "labelColumnX": 108,
+    "leftThresholdX": 350,
+    "alwaysHide": ["GND"],
+    "rail": { "net": "MCU_3V3", "x": 610, "y": 451, "thresholdX": 500 },
+    "drawFrames": true,
+    "frame": { "x1": 20, "x2": 380, "yPad": 6, "strokeWidth": 1.2, "strokeColor": "#000000" },
+    "title": { "x": 28, "fontSize": 12, "color": "#000000" }
+  }
+}

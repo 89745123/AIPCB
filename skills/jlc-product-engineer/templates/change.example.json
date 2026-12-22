@@ -1,0 +1,25 @@
+{
+  "schema": "jlc-change/1",
+  "id": "CR-1",
+  "title": "待填写变更标题",
+  "reason": "待填写变更原因及来源",
+  "requestedBy": "user",
+  "revision": "B",
+  "ops": [
+    {
+      "op": "modify_constraint",
+      "id": "CON-1",
+      "set": {
+        "locked": false
+      },
+      "reason": "先确认要解锁的约束"
+    }
+  ],
+  "touch": {
+    "parts": [],
+    "nets": [],
+    "sheets": [],
+    "metrics": []
+  },
+  "notes": "变更前必须确认锁定约束和影响范围"
+}

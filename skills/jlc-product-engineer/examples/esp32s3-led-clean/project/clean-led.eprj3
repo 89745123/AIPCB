@@ -1,0 +1,98 @@
+{
+  "name": "clean-led",
+  "owner_uuid": "5f7745af62c4221e7b5bde10e02db3c2",
+  "creator_uuid": "5f7745af62c4221e7b5bde10e02db3c2",
+  "created_at": "2026-12-20 18:24:46",
+  "updated_at": "2026-12-20 18:24:46",
+  "modifier_uuid": "5f7745af62c4221e7b5bde10e02db3c2",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "f3aa8e78f5bdacff": {
+        "uuid": "f3aa8e78f5bdacff",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "ecafbebf3402b3dc": {
+        "uuid": "ecafbebf3402b3dc",
+        "name": "Schematic1",
+        "board": "f3aa8e78f5bdacff",
+        "source": "",
+        "version": "1797762540649",
+        "updateTime": 1797762540649
+      }
+    },
+    "sheets": {
+      "7cabc7aa815de1f7": {
+        "uuid": "7cabc7aa815de1f7",
+        "title": "1_USB_IN",
+        "schematic_uuid": "ecafbebf3402b3dc",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797762538666",
+        "updateTime": 1797762538666
+      },
+      "aa61dcbb95e26923": {
+        "uuid": "aa61dcbb95e26923",
+        "title": "2_LDO_3V3",
+        "schematic_uuid": "ecafbebf3402b3dc",
+        "zIndex": 1.2,
+        "source": "",
+        "version": "1797762539363",
+        "updateTime": 1797762539363
+      },
+      "1faa200c503c83cd": {
+        "uuid": "1faa200c503c83cd",
+        "title": "3_MCU",
+        "schematic_uuid": "ecafbebf3402b3dc",
+        "zIndex": 1.4,
+        "source": "",
+        "version": "1797762314785",
+        "updateTime": 1797762314785
+      },
+      "5e01746936ba6baf": {
+        "uuid": "5e01746936ba6baf",
+        "title": "4_LED_SHIFT",
+        "schematic_uuid": "ecafbebf3402b3dc",
+        "zIndex": 1.6,
+        "source": "",
+        "version": "1797762539998",
+        "updateTime": 1797762539998
+      },
+      "b3d4637a9046155d": {
+        "uuid": "b3d4637a9046155d",
+        "title": "5_LED_CHAIN",
+        "schematic_uuid": "ecafbebf3402b3dc",
+        "zIndex": 1.8,
+        "source": "",
+        "version": "1797762540649",
+        "updateTime": 1797762540649
+      }
+    },
+    "pcbs": {},
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "5f7745af62c4221e7b5bde10e02db3c2"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

@@ -1,0 +1,275 @@
+[
+  {
+    "group": "BUT",
+    "sourceNet": "GPIO0",
+    "targetNet": "ESP_BOOT",
+    "tied": true,
+    "y": 660
+  },
+  {
+    "group": "CTRL",
+    "sourceNet": "GPIO9",
+    "targetNet": "POWER_CTRL",
+    "tied": true,
+    "y": 638
+  },
+  {
+    "group": "CTRL",
+    "sourceNet": "U0TXD",
+    "targetNet": "LED_G",
+    "tied": true,
+    "y": 624
+  },
+  {
+    "group": "INT",
+    "sourceNet": "GPIO21",
+    "targetNet": "ICM_INT1",
+    "tied": true,
+    "y": 602
+  },
+  {
+    "group": "I2C",
+    "sourceNet": "GPIO1",
+    "targetNet": "ES_I2C_SCL",
+    "tied": true,
+    "y": 580
+  },
+  {
+    "group": "I2C",
+    "sourceNet": "GPIO1",
+    "targetNet": "BAT_SCL",
+    "tied": true,
+    "y": 566
+  },
+  {
+    "group": "I2C",
+    "sourceNet": "GPIO1",
+    "targetNet": "ICM_SCL",
+    "tied": true,
+    "y": 552
+  },
+  {
+    "group": "I2C",
+    "sourceNet": "GPIO1",
+    "targetNet": "TP_SCL",
+    "tied": true,
+    "y": 538
+  },
+  {
+    "group": "I2C",
+    "sourceNet": "GPIO2",
+    "targetNet": "ES_I2C_SDA",
+    "tied": true,
+    "y": 524
+  },
+  {
+    "group": "I2C",
+    "sourceNet": "GPIO2",
+    "targetNet": "TP_SDA",
+    "tied": true,
+    "y": 510
+  },
+  {
+    "group": "I2C",
+    "sourceNet": "GPIO2",
+    "targetNet": "ICM_SDA",
+    "tied": true,
+    "y": 496
+  },
+  {
+    "group": "I2C",
+    "sourceNet": "GPIO2",
+    "targetNet": "BAT_SDA",
+    "tied": true,
+    "y": 482
+  },
+  {
+    "group": "USB",
+    "sourceNet": "GPIO19",
+    "targetNet": "USB_DN",
+    "tied": true,
+    "y": 460
+  },
+  {
+    "group": "USB",
+    "sourceNet": "GPIO20",
+    "targetNet": "USB_DP",
+    "tied": true,
+    "y": 446
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO12",
+    "targetNet": "LCD_SDA3",
+    "tied": true,
+    "y": 424
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO11",
+    "targetNet": "LCD_SDA2",
+    "tied": true,
+    "y": 410
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO13",
+    "targetNet": "LCD_SDA1",
+    "tied": true,
+    "y": 396
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO46",
+    "targetNet": "LCD_SDA0",
+    "tied": true,
+    "y": 382
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO18",
+    "targetNet": "LCD_SCL",
+    "tied": true,
+    "y": 368
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO45",
+    "targetNet": "LCD_DC",
+    "tied": true,
+    "y": 354
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "U0RXD",
+    "targetNet": "LCD_BLK",
+    "tied": true,
+    "y": 340
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO10",
+    "targetNet": "TP_INT",
+    "tied": true,
+    "y": 326
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO14",
+    "targetNet": "LCD_CS",
+    "tied": true,
+    "y": 312
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO3",
+    "targetNet": "LCD_RST",
+    "tied": true,
+    "y": 298
+  },
+  {
+    "group": "LCD",
+    "sourceNet": "GPIO8",
+    "targetNet": "LCD_TE",
+    "tied": true,
+    "y": 284
+  },
+  {
+    "group": "I2S",
+    "sourceNet": "GPIO42",
+    "targetNet": "I2S_MCLK",
+    "tied": true,
+    "y": 262
+  },
+  {
+    "group": "I2S",
+    "sourceNet": "GPIO15",
+    "targetNet": "I2S_DI",
+    "tied": true,
+    "y": 248
+  },
+  {
+    "group": "I2S",
+    "sourceNet": "GPIO39",
+    "targetNet": "I2S_WS",
+    "tied": true,
+    "y": 234
+  },
+  {
+    "group": "I2S",
+    "sourceNet": "GPIO40",
+    "targetNet": "I2S_BCK",
+    "tied": true,
+    "y": 220
+  },
+  {
+    "group": "I2S",
+    "sourceNet": "GPIO41",
+    "targetNet": "I2S_DO",
+    "tied": true,
+    "y": 206
+  },
+  {
+    "group": "I2S",
+    "sourceNet": "GPIO4",
+    "targetNet": "PA_CTRL",
+    "tied": true,
+    "y": 192
+  },
+  {
+    "group": "SD",
+    "sourceNet": "GPIO17",
+    "targetNet": "SD_DA0",
+    "tied": true,
+    "y": 170
+  },
+  {
+    "group": "SD",
+    "sourceNet": "GPIO16",
+    "targetNet": "SD_CLK",
+    "tied": true,
+    "y": 156
+  },
+  {
+    "group": "SD",
+    "sourceNet": "GPIO38",
+    "targetNet": "SD_CMD",
+    "tied": true,
+    "y": 142
+  },
+  {
+    "group": "UART",
+    "sourceNet": "GPIO5",
+    "targetNet": "U1RXD",
+    "tied": true,
+    "y": 120
+  },
+  {
+    "group": "UART",
+    "sourceNet": "GPIO6",
+    "targetNet": "U1TXD",
+    "tied": true,
+    "y": 106
+  },
+  {
+    "group": "UART",
+    "sourceNet": "GPIO7",
+    "targetNet": "TOUCH",
+    "tied": true,
+    "y": 92
+  },
+  {
+    "group": "RSV",
+    "sourceNet": "GPIO47",
+    "targetNet": "GPIO47",
+    "tied": false,
+    "y": 70
+  },
+  {
+    "group": "RSV",
+    "sourceNet": "GPIO48",
+    "targetNet": "GPIO48",
+    "tied": false,
+    "y": 56
+  }
+]
