@@ -2,30 +2,58 @@
 
 **参赛话题：#嘉立创EDA AI生态热身赛**
 
-许愿式画板：自然语言驱动的多 Agent PCB 设计 Skill 工作流，接入嘉立创 EDA CLI / `.eprj3`，目标覆盖需求解析、系统框图、选型、BOM、布局布线建议与 AI 纠错闭环。
+许愿式画板：自然语言驱动的多 Agent PCB 设计 Skill 工作流，接入嘉立创 EDA CLI / `.eprj3`，覆盖需求解析、系统框图、选型、BOM、布局布线建议与 AI 纠错闭环。
 
-> **当前真实进度**：已经落地并可复现的是「通用标准原理图绘制」Skill——`skills/jlc-schematic/`。从自然语言许愿到选型、BOM、PCB 布局布线和制造文件的后续阶段仍在路线图中。详见下文和[目标验收表](docs/acceptance.md)。
-
-![LDO 3.3V 示例：功能框、真实器件、规范连线与 A4 标题栏](skills/jlc-schematic/examples/ldo-3v3/screenshot.png)
+> **当前真实进度**：三个 Skill——`skills/jlc-product-engineer/`（v1.4.0，完整产品工程工作流 + “短桩 + 标签”干净走线引擎 + 系统框图原生合并）、`skills/jlc-pcb-route/`（v1.0.0，两点关系驱动的 chamfered PCB 布线：45° 扇出 / waypoints / via / 校验与渲染）、`skills/jlc-schematic/`（v1.0.0，轻量标准原理图）。仓库已提供需求/选型/协作账本、阶段门禁、框图原生合并（框图页作为第 1 页并入原理图/PCB 同一工程，`build --force` 保留额外页）、纯标签防重叠、旧 SHORT 接口映射和增量改版流程；真实 `.eprj3` 构建、PCB/BOM/制造与客户端复核复用外部 `easyeda-eprj3` / `easyeda-cli` 与嘉立创 EDA 专业版。已验证整板案例：[`docs/case-esp32s3-led/`](docs/case-esp32s3-led/README.md)（框图+原理图+PCB 同工程）。详细分工与限制见[目标验收表](docs/acceptance.md)。
 
 ## 目标用户与使用场景
 
-- **硬件 / 嵌入式工程师**：把供电、传感器、控制等电路需求快速整理为带功能块、规范连线和真实符号的标准原理图。
-- **电子相关学生与创客**：用低门槛方式完成“从需求到原理图”的练习，并查看可核验的校验结果。
-- **需要评审硬件方案的团队**：统一功能框、网络名、标题栏和验证口径，降低人工绘图差错和沟通成本。
+- **硬件 / 嵌入式工程师**：从需求、选型、系统框图一路推进到原理图、PCB 和制造文件；需要修复 AI 原理图中的端口绕远、同名标签叠放、满页长线等问题。
+- **电子相关学生与创客**：用低门槛方式完成“从需求到原理图/PCB”的练习，并查看可核验的阶段结果。
+- **需要评审硬件方案的团队**：统一功能框、网络名、标题栏、走线/标签和验证口径；多人协作时可按阶段门禁确认角色、工作包与写入范围。
 
-项目要解决的问题：手工绘制和整理标准原理图耗时、风格和检查口径不统一；同时希望把“自然语言许愿 → 需求确认 → 方案与选型 → 原理图 → PCB → 制造文件”的过程做成可验证、可追溯的 Skill 工作流。当前仓库先交付这条链路中已经验证过的原理图阶段。
+项目要解决的问题：手工绘制和整理标准原理图耗时、风格和检查口径不统一；从需求、选型到原理图、PCB 和制造文件的链路容易出现信息断层；AI 生成的原理图也容易出现端口 U 形远路、标签堆叠、连线过多等版式问题。AIPCB 希望把这条链路做成可验证、可追溯、按阶段确认的 Skill 工作流。
+
+## 仓库中的 Skill
+
+| Skill | 版本 | 定位 | 主要入口 |
+|---|---|---|---|
+| `skills/jlc-product-engineer/` | 1.4.0 | **完整产品工程 Skill（推荐）**：阶段门禁的完整流程 + “短桩 + 标签”干净走线/标签引擎 | `scripts/pke.js`、`scripts/render-blockdiagram.js`、`scripts/interface-map.js` |
+| `skills/jlc-pcb-route/` | 1.0.0 | **两点 PCB 布线 Skill**：两点关系 → 短 escape / 45° 扇出 → chamfered 长竖/长横+短 45° 倒角 / waypoints 自动倒角 → 必要时焊盘出口 via；校验、报告与审核/EDA 风格渲染 | `scripts/route.js` |
+| `skills/jlc-schematic/` | 1.0.0 | **轻量标准原理图 Skill**：只做通用标准原理图绘制 | `scripts/schematic.js` |
+
+## 干净走线 + 干净标签
+
+针对 AI 原理图常见问题，完整产品工程 Skill 默认采用以下画法：
+
+- **端口**：紧贴引脚外侧，直线短桩（默认 75，≤120）；导线不带可见标签，由端口承担名字。
+- **2 脚短网络**：最短直线/L 线直连。
+- **多脚信号网络**：相邻同网脚短 tie；其余每脚短 stub + 同名标签。
+- **电源网络**：每页至少 1 个电源符号，其余 stub 用同名标签；只有明确选择 `busNets` 的电源网络才走物理总线。
+- **标签**：同网多标签允许分散摆放，禁止同坐标堆叠、文字重叠、压器件、压位号/值文字或压端口名字；纯标签采用保守标签框（16 高）并硬性不重叠，10 单位引脚间距也不叠字。
+
+| 旧画法（端口 U 形远路、标签叠放、长线多红点） | 新画法（端口贴脚直连、短桩 + 标签） |
+| --- | --- |
+| ![旧画法示例](skills/jlc-product-engineer/examples/clean-mcu/before/3_MCU-old.png) | ![新画法示例](skills/jlc-product-engineer/examples/clean-mcu/3_MCU.png) |
+
+规则和客户端实测行为见 [`skills/jlc-product-engineer/references/clean-wiring-and-labels.md`](skills/jlc-product-engineer/references/clean-wiring-and-labels.md)。
 
 ## 当前进度
 
 | 能力 | 状态 | 位置与说明 |
 |---|---|---|
-| 通用标准原理图绘制 | 已实现 | `skills/jlc-schematic/`：功能块外框、真实符号/引脚/参数、电源符号、端口、导线、网络名与 A4 标题栏 |
-| 离线规则测试 | 已实现，8 项全部通过 | `skills/jlc-schematic/test/run.js` |
-| `.eprj3` 构建与 validate / ERC / lint / 客户端原理图检查 | 已实现（需要外部 EDA 环境） | `skills/jlc-schematic/scripts/schematic.js`；依赖见“环境要求” |
-| 自然语言需求理解与确认 | 部分 | 由 Agent 按 `SKILL.md` 将需求整理为 `design.json`；仓库中没有独立的需求解析模块 |
-| 系统框图、选型、BOM、PCB 布局布线建议 | 规划中 | 当前仓库未包含 |
-| AI 纠错闭环 | 部分 | 当前包含原理图阶段的规则检查、重复网络名整理与标签收尾；跨阶段自动纠错闭环未包含 |
+| 完整产品工程工作流与阶段门禁 | 已实现为 Skill 流程 | `skills/jlc-product-engineer/SKILL.md`：需求确认、团队协作确认、选型、系统框图、详细工程、验证与增量改版 |
+| 需求 / 选型 / 协作账本与模板 | 已实现 | `skills/jlc-product-engineer/schemas/`、`templates/`、`references/team-collaboration.md` |
+| 干净走线 + 短桩/标签 + 成品标签审计 | 已实现 | `scripts/pke.js` 的 `wire / clean / audit`；保守标签框 + 硬性不重叠，纯标签在 10 单位引脚间距也不叠字；`examples/clean-mcu/`、`examples/esp32s3-led-clean/` |
+| 系统框图渲染与原生合并 | 已实现 | `scripts/render-blockdiagram.js`：A3 可编辑图形；`--merge --into`、`pke merge-block`、`pke build --merge-block` 把框图页作为第 1 页并入原理图/PCB 工程；`pke build --force` 保留额外页 |
+| PCB 两点布线（chamfered / 45° 扇出 / waypoint / via） | 已实现 | `skills/jlc-pcb-route/`：`route.js relation/run/pair/verify` + `report.json` + `routed.json` + 审核/EDA 渲染；327 项离线测试；整板 29 路信号案例 |
+| GND 铺铜脚本与客户端 DRC 规则调优 | 已实现（脚本） | 整板案例 `plan/finalize-board.js`：三块搭接大面积 GND 铺铜、直连/散热 via 规则；铺铜与 DRC 以 EasyEDA 客户端为准 |
+| 通用标准原理图（轻量技能） | 已实现 | `skills/jlc-schematic/`：功能块外框、真实符号/引脚/参数、电源符号、端口、导线、网络名与 A4 标题栏 |
+| 接口映射、SHORT 短接、遮挡/压字后处理 | 已实现（兼容旧工程） | `scripts/interface-map.js`、`scripts/lib/project-postprocess.js`、`scripts/net-tie-preload.cjs` |
+| 真实 `.eprj3` 工程构建与客户端校验 | 复用外部工具链 | 调用已安装的 `easyeda-eprj3`；真实工程/PCB/制造与客户端检查需要嘉立创 EDA 专业版环境 |
+| PCB 布局布线、BOM、Gerber/STEP 等制造文件 | 信号布线已实现为 `jlc-pcb-route`；GND 铺铜/DRC/制造导出复用客户端与外部工具链，整板案例已产出制造文件 | `skills/jlc-pcb-route/`、`docs/case-esp32s3-led/`、`skills/jlc-pcb-route/examples/esp32s3-led-board/pcb/` |
+| AI 纠错闭环 | 部分 | 已有规则检查、构建后处理、标签审计、阶段门禁与增量改版约束；跨阶段自动纠错闭环尚未完成 |
+| 测试 | 已实现 | 完整产品工程 20 项、轻量原理图 8 项、PCB 布线 327 项；覆盖原生框图合并/页面保留、纯标签防重叠、chamfer/45°/via/waypoint/真实板 29 路，可离线复现 |
 
 ## 仓库结构
 
@@ -35,26 +63,22 @@ AIPCB/
 ├── LICENSE
 ├── .gitignore
 ├── docs/
-│   └── acceptance.md
+│   ├── acceptance.md
+│   └── case-esp32s3-led/      # 整板案例：框图 + 原理图 + PCB 同工程
 └── skills/
-    └── jlc-schematic/
-        ├── SKILL.md
-        ├── README.md
-        ├── package.json
-        ├── scripts/
-        ├── references/
-        ├── examples/
-        └── test/
+    ├── jlc-product-engineer/      # 完整产品工程 + 干净走线/标签引擎
+    ├── jlc-pcb-route/             # 两点 PCB 布线（chamfered/45° 扇出/waypoint/via）
+    └── jlc-schematic/             # 轻量通用标准原理图技能
 ```
 
 ## 环境要求
 
-- Node.js 18 或更高版本（最近一次离线测试环境为 Node.js v24.21.0）；
-- 进行离线单元测试不需要 `npm install`，也不需要嘉立创 EDA 客户端；
-- 端到端生成 `.eprj3` 原理图还需要：
-  - 已安装 `easyeda-eprj3` 技能（本仓库不包含它的源码）；
-  - 本机运行嘉立创 EDA 专业版，或存在可用的 `lceda-pro` 会话；
-- 目前离线测试在 Windows 环境验证，其他操作系统尚未验证。
+- Node.js 18 或更高版本（已验证环境为 Node.js v24.21.0）；
+- 已有 `easyeda-eprj3`（默认 `~/.dsh/skills/easyeda-eprj3`，也可用 `--eprj3 <dir>` 或环境变量 `JLC_EPRJ3_SKILL` 指定）；
+- 完整产品工程的 20 项自动测试使用内置 RES 示意设计与本地工程副本；轻量 `jlc-schematic` 的 8 项测试与 PCB 布线的 327 项测试同样离线（渲染可选 Python + Pillow）；
+- 运行示例工程（含系统库 `ic` 器件）的 `wire` / `check` / `build` / `fix-nc`，或进行真实工程构建、客户端复核、网表检查、截图时，需要启动嘉立创 EDA 专业版（CLI 4.1.94+；已验证 4.1.128）；
+- 离线测试不需要 `npm install`；
+- 当前离线测试在 Windows 环境验证，其他操作系统尚未验证。
 
 ## 安装步骤
 
@@ -71,43 +95,64 @@ AIPCB/
    cd AIPCB
    ```
 
-3. 离线测试不需要安装 npm 依赖。
-4. 端到端运行前，按 `easyeda-eprj3` 的说明安装该技能，并启动嘉立创 EDA 专业版；若技能未在默认位置，可在运行时通过 `--eprj3 <目录>` 指定。
+3. 离线测试不需要安装 npm 依赖，也不需要编译。
+4. 端到端运行前，按 `easyeda-eprj3` 的说明安装该技能，并启动嘉立创 EDA 专业版；若未在默认位置，可在运行时通过 `--eprj3 <目录>` 指定。
+5. 把需要的 Skill 目录配置到 Agent 的 Skill 路径即可使用；完整工程建议从 `skills/jlc-product-engineer/` 进入，只需明确电路的标准原理图时使用 `skills/jlc-schematic/`。
 
 ## 运行命令与复现说明
 
-### 离线单元测试（无需 EDA，可直接复现）
-
-在仓库根目录执行：
+### 轻量原理图技能：离线测试（无需 EDA，可直接复现）
 
 ```bash
 cd skills/jlc-schematic
 node test/run.js
 ```
 
-预期退出码为 0，逐项打印 `通过  <案例名>`，最后一行：
+8 项规则测试逐项打印 `通过  <案例名>`，最后一行应为：
 
 ```text
 全部通过：8 项
 ```
 
-### 查看入口帮助
+### 完整产品工程技能：离线测试（无需 EDA 客户端）
 
 ```bash
-node scripts/schematic.js --help
+cd skills/jlc-product-engineer
+node test/run.js
 ```
 
-预期退出码为 0，显示用法、选项以及“本命令不生成 PCB”的范围说明。
+完整测试共 20 项，使用内置 RES 示意设计与本地工程副本；预期逐项打印 `ok - <案例名>` 并以如下内容结束：
 
-### 端到端 LDO 示例（需要 EasyEDA 环境）
+```text
+20 test(s) passed
+```
+
+### 干净走线示例的最小复现
+
+在 `skills/jlc-product-engineer/` 目录执行（需要 EDA 客户端）：
 
 ```bash
+node scripts/pke.js wire --design examples/clean-mcu/design.json --spec examples/clean-mcu/wiring.json
+node scripts/pke.js build --design examples/clean-mcu/design.json --dir examples/clean-mcu/project --schematic-only --force
+node scripts/pke.js clean --project examples/clean-mcu/project --spec examples/clean-mcu/label-anchors.json
+node scripts/pke.js audit --project examples/clean-mcu/project
+```
+
+预期 `audit` 结束为 `audit: OK`（17 个打印标签、3 个端口、2 个电源符号、0 error）。5 页完整板的完整命令与已验证数据见 [`examples/esp32s3-led-clean/README.md`](skills/jlc-product-engineer/examples/esp32s3-led-clean/README.md)。
+
+### 整板案例：框图 + 原理图 + PCB 同一工程
+
+- 交付工程与验证：[`docs/case-esp32s3-led/`](docs/case-esp32s3-led/README.md) — `clean-led/` 同一 `.eprj3` 内含第 1 页 `SYSTEM` 框图、5 页新画法干净原理图（55 标签 0 重叠）、最终 PCB（95 tracks / 37 vias、三块搭接 GND 铺铜）；`pke audit` OK、`netcheck` OK（127 pins ↔ 170 pads）、`build --force` 保留 SYSTEM 页；客户端 DRC 余 16 条封装类 Safe Spacing（No Connection/Netlist/Via Size/Physical=0）。
+- 布线过程与制造文件：[`skills/jlc-pcb-route/examples/esp32s3-led-board/`](skills/jlc-pcb-route/examples/esp32s3-led-board/README.md) — 29 路信号（90°×2、45°×75、135°×1）、5V/3V3 干线、GND 铺铜脚本、Gerber 15 文件/BOM/CPL/2D-3D 截图/`drc.json`。客户端实拍见案例 `screenshots/`。
+
+### 轻量原理图示例：端到端 LDO（需要 EasyEDA 环境）
+
+```bash
+cd skills/jlc-schematic
 node scripts/schematic.js --design examples/ldo-3v3/design.json --dir <工程目录>
 ```
 
-目标工程已存在时加 `--force` 重建。示例电路的设计与说明见 [`examples/ldo-3v3/README.md`](skills/jlc-schematic/examples/ldo-3v3/README.md)。
-
-已在技能文档中记录的预期结果：
+技能文档记录的预期结果：
 
 ```text
 器件 5 个；功能块/外框 1 个；网络 3 个；导线 19 段
@@ -120,20 +165,57 @@ lint：100/100（0 错误 / 0 警告）
 
 ## 可运行的测试案例与预期结果
 
-`skills/jlc-schematic/test/run.js` 包含 8 个可运行的测试案例，已达到并超过“至少 3 个”的要求。在 `skills/jlc-schematic/` 目录执行 `node test/run.js`，各案例及预期结果如下：
+### A. 完整产品工程：20 项测试
+
+在 `skills/jlc-product-engineer/` 目录执行 `node test/run.js`。预期每项打印 `ok - ...`，最后输出 `20 test(s) passed`。
 
 | 编号 | 测试案例 | 预期结果 |
 |---|---|---|
-| 1 | `功能框自动包围所有器件，且设计检查通过` | 通过 |
-| 2 | `缺少功能块或缺少外框会报错（F000/F001）` | 通过 |
-| 3 | `未归入任何功能块的器件会报错（F003）` | 通过 |
-| 4 | `同一网络重复显示名字会报错（L001）` | 通过 |
-| 5 | `明显绕远的导线会报错（W001）` | 通过 |
-| 6 | `多个功能块共享网络时，外框不会互相撑大` | 通过 |
-| 7 | `路径长度与中点计算正确` | 通过 |
-| 8 | `唯一入口的帮助信息可用` | 通过 |
+| A1 | `geometry resolves schematic parts and pins` | ok |
+| A2 | `pre-polish design reports missing frame and duplicate net names` | ok |
+| A3 | `polish encloses every part and keeps one clean label per chain` | ok |
+| A4 | `wire detour threshold is enforced` | ok |
+| A5 | `CLI help is available` | ok |
+| A6 | `block diagram spec maps completely inside the A3 page` | ok |
+| A7 | `block diagram renderer help is available` | ok |
+| A8 | `interface-map label planning collapses shared-bus labels and clears the rail/GND` | ok |
+| A9 | `interface-map groups preserve order and MCU example files are present` | ok |
+| A10 | `postprocess CLI help is available` | ok |
+| A11 | `generic label rules work on arbitrary nets and collapse duplicated bus labels` | ok |
+| A12 | `interface-map helper is board-agnostic and adds buses/direct rows` | ok |
+| A13 | `interface-map CLI accepts a generic map template` | ok |
+| A14 | `team-collaboration gate assets and workflow step are present` | ok |
+| A15 | `uniqueWireLength counts retraced segments once; bends are counted` | ok |
+| A16 | `clean wiring: port stubs adjacent, same-net labels, W002/W003` | ok |
+| A17 | `build -> audit catches PORT-ORIENT; clean passes; stacked/overlapping labels are caught` | ok |
+| A18 | `clean wiring docs, examples and contest topic are present` | ok |
+| A19 | `pure labels: conservative box catches 10-unit stacking; clean spreads them without overlap` | ok |
+| A20 | `native block-diagram merge: --merge/--into makes SYSTEM page first, idempotent; build preservation restores it` | ok |
 
-以上案例均为离线测试，不依赖 EDA 客户端；最后一行应为 `全部通过：8 项`。
+### B. 轻量原理图技能：8 项离线测试
+
+在 `skills/jlc-schematic/` 目录执行 `node test/run.js`。预期每项打印 `通过  <案例名>`，最后输出 `全部通过：8 项`。
+
+| 编号 | 测试案例 | 预期结果 |
+|---|---|---|
+| B1 | `功能框自动包围所有器件，且设计检查通过` | 通过 |
+| B2 | `缺少功能块或缺少外框会报错（F000/F001）` | 通过 |
+| B3 | `未归入任何功能块的器件会报错（F003）` | 通过 |
+| B4 | `同一网络重复显示名字会报错（L001）` | 通过 |
+| B5 | `明显绕远的导线会报错（W001）` | 通过 |
+| B6 | `多个功能块共享网络时，外框不会互相撑大` | 通过 |
+| B7 | `路径长度与中点计算正确` | 通过 |
+| B8 | `唯一入口的帮助信息可用` | 通过 |
+
+### C. PCB 布线技能：327 项离线测试
+
+在 `skills/jlc-pcb-route/` 目录执行 `node tests/run.js`。预期逐项打印 `ok - ...`，最后输出 `327 passed, 0 failed`。覆盖：几何/两点关系、chamfer 模板与倒角、waypoints、45° 扇出、旧 diagonal 风格、via/网络预算、高速 detour、escape、校验反例、真实板 29 路信号、pair-cases 与 CLI。
+
+```text
+===== 327 passed, 0 failed =====
+```
+
+仓库同时包含 20 项完整工程测试、8 项轻量离线测试和 327 项 PCB 布线离线测试，超过“至少 3 个可运行测试案例”的要求。
 
 ## 目标验收表
 
@@ -141,33 +223,55 @@ lint：100/100（0 错误 / 0 警告）
 
 | 立项目标 | 当前验收结果 | 证据 |
 |---|---|---|
-| 通用标准原理图绘制 | 已实现 | 8 项离线测试、LDO 示例、`examples/ldo-3v3/screenshot.png` |
-| 至少 3 个可运行测试案例 | 已实现（8 项） | `test/run.js` 与上文预期结果 |
-| 自然语言许愿到选型、BOM、PCB 与制造的完整流程 | 未完成，仅原理图阶段落地 | 见“当前限制”和“路线图” |
+| 完整产品工程工作流与阶段门禁 | 已实现为 Skill 流程；真实构建/PCB/制造依赖外部工具链 | `jlc-product-engineer/SKILL.md` |
+| 干净走线、标签审计与系统框图原生合并 | 已实现 | 20 项测试、`examples/clean-mcu/`、`examples/esp32s3-led-clean/`、`scripts/lib/blockdiagram-merge.js` |
+| PCB 两点布线（chamfered/45°/waypoint/via）与整板案例 | 已实现 | `skills/jlc-pcb-route/`（327 项测试）、`docs/case-esp32s3-led/` |
+| 通用标准原理图（轻量技能） | 已实现 | 8 项离线测试、LDO 示例 |
+| 至少 3 个可运行测试案例 | 满足：完整工程 20 项；轻量原理图 8 项；PCB 布线 327 项 | 各 `run.js` 与上文预期结果 |
+| PCB 布局布线、BOM、制造文件 | PCB 布线/GND 铺铜/规则已有 Skill 与脚本；BOM/Gerber/STEP 导出与客户端 DRC 仍复用外部 EDA 工具链，另提供整板案例导出文件 | `jlc-pcb-route/`、`docs/case-esp32s3-led/` |
 
 ## 当前限制
 
-- 当前仓库只包含原理图绘制阶段；还没有实现选型、BOM、系统框图、PCB 布局布线和制造文件生成。
-- 8 个离线测试验证的是本 Skill 的规则与入口，不能替代嘉立创 EDA 客户端中的真实渲染、ERC 和 DRC 检查。
-- 端到端构建依赖仓库外的 `easyeda-eprj3` 技能和嘉立创 EDA 专业版环境，不是完全自包含的离线流程。
+- PCB 信号布线已实现为 `jlc-pcb-route`（两点/计划驱动，不是全自动 A* 布线器）；GND 铺铜、规则调优与 DRC 依赖 EasyEDA 客户端/API，BOM/CPL/Gerber/STEP 导出仍复用外部 `easyeda-eprj3` / `easyeda-cli` 工具链与客户端。整板案例的 16 条客户端 DRC 为 U1 官方封装散热 via 与 J1 槽孔区域的局部 Safe Spacing（网表/连通为 0）；天线侧向净空、AMS1117 散热、5V 峰值等工程风险需在下一版/投板前处理。
+- 需求确认、团队协作与选型通过 Skill 流程、账本模板和 Agent 交互完成；仓库没有独立的需求解析 UI 或自动多 Agent 调度器。
+- 标签 + 短桩画法会产生 **L010**（stub 端点悬空，warning）；门禁要求 lint 0 error，但必须如实报告 L010 数量，不能宣称 0 warnings。
+- 单页样例中只在一页出现的端口会产生客户端 `SHOWDANDLING $1N*` warning；多页成对端口的完整板为 0 warnings。
+- 客户端自动 NC 会漏掉部分输出型引脚；需要按实际项目使用 `pke fix-nc` 补齐后重新跑 DRC。
+- 旧 `SHORT` 接口映射仍需两阶段构建和后处理，最终以客户端 DRC/网表为准。
+- 本地检查不能替代客户端 DRC、铺铜、叠层/阻抗、SI/PI、3D 装配与生产公差验证；未执行的检查必须如实说明。
 - AI 生成的器件、引脚连接和网络命名需要工程师复核；本工具不能替代电气安全与可制造性评审。
+- 当前离线测试在 Windows 环境验证，其他操作系统尚未验证。
 
 ## 路线图
 
-- [x] 通用标准原理图绘制 Skill（`jlc-schematic`）
-- [x] 离线规则测试与 LDO 示例
-- [ ] 需求澄清、确认与验收关口
-- [ ] 系统框图
-- [ ] 器件选型与 BOM
-- [ ] PCB 布局、布线与规则检查
-- [ ] 跨阶段验证与 AI 纠错闭环
-- [ ] Gerber、BOM、贴片坐标、STEP 等制造文件
+- [x] 通用标准原理图（`jlc-schematic`）
+- [x] 完整产品工程工作流与阶段门禁
+- [x] 需求 / 选型 / 协作账本与模板
+- [x] 系统框图渲染
+- [x] 系统框图原生合并（框图页第 1 页，`build --force` 保留页面）
+- [x] PCB 两点布线（chamfered / 45° 扇出 / waypoints / via）与整板案例
+- [x] “短桩 + 标签”干净走线、标签审计与已知警告说明
+- [x] 旧 SHORT 接口映射与遮挡调整（兼容）
+- [x] 保留锁定约束的增量改版流程
+- [~] PCB 布局布线已本地实现（`jlc-pcb-route`）；BOM/Gerber/STEP 制造文件导出仍复用外部工具链
+- [ ] 自动化的跨阶段 AI 纠错闭环
+- [ ] 多 Agent 自动调度与执行（当前协作分工为 Skill 流程与模板）
 
-路线图中的项目是后续目标，不代表当前已经实现。
+路线图中的未勾选项是后续目标，不代表当前已经实现。
 
 ## 开发记录
 
 项目按真实开发进度持续提交，提交历史见 [GitHub Commits](https://github.com/89745123/AIPCB/commits/main)。新增阶段、修复问题和补充文档按功能分别提交。
+
+## 演示视频发布简介
+
+录制演示视频时，请在发布话题或简介中完整保留以下参赛话题：
+
+#嘉立创EDA AI生态热身赛
+
+可直接使用下面这句简介：
+
+> 用 AI 在嘉立创EDA专业版完成从需求到标准原理图/PCB 的完整流程：功能块加框、真实器件、短桩+标签干净走线、选型/框图/接口映射/审计与团队协作，并在每一步如实校验。 #嘉立创EDA AI生态热身赛
 
 ## 许可证
 
