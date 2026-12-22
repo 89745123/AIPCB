@@ -1,0 +1,3854 @@
+{
+  "tool": "research/export/export.js",
+  "startedAt": "2026-12-21T11:20:23.029Z",
+  "client": {
+    "bin": "D:/rg/lceda-pro/lceda-pro.exe",
+    "version": "4.1.128.eafc08c8",
+    "connected": true,
+    "endpoint": "JLCEDAProa312eb10"
+  },
+  "project": {
+    "dir": "<build>/project-v3",
+    "manifest": "<build>/project-v3/clean-led.eprj3",
+    "name": "clean-led",
+    "base": "clean-led"
+  },
+  "what": [
+    "drc",
+    "pnp",
+    "gerber",
+    "bom",
+    "info",
+    "png",
+    "png-bottom",
+    "preview",
+    "3d"
+  ],
+  "steps": [
+    {
+      "name": "drc",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 18428,
+      "value": {
+        "errors": [],
+        "checkBool": false,
+        "verbose": [
+          {
+            "name": "Clearance Error",
+            "list": [
+              {
+                "name": "Track to Via",
+                "list": [
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Track to Via",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e203"
+                    },
+                    "obj2": {
+                      "typeName": "Via",
+                      "suffix": ": e36e115"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err16",
+                        "position": {
+                          "x": 67.7175,
+                          "y": 159.70999999999998
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "ebc755b3bea42637",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e115",
+                        "obj2Type": "Via",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1
+                        ],
+                        "obj1Suffix": "(GND): e203",
+                        "obj2Suffix": ": e36e115"
+                      }
+                    },
+                    "objs": [
+                      "ebc755b3bea42637",
+                      "93d0a91c616775f1e115"
+                    ],
+                    "globalIndex": "err16",
+                    "pos": {
+                      "x": 67.7175,
+                      "y": 159.70999999999998
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Via"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Track to Via",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e202"
+                    },
+                    "obj2": {
+                      "typeName": "Via",
+                      "suffix": ": e36e116"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err18",
+                        "position": {
+                          "x": 67.7175,
+                          "y": 154.19
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "e0c8b24c25933051",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e116",
+                        "obj2Type": "Via",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1
+                        ],
+                        "obj1Suffix": "(GND): e202",
+                        "obj2Suffix": ": e36e116"
+                      }
+                    },
+                    "objs": [
+                      "e0c8b24c25933051",
+                      "93d0a91c616775f1e116"
+                    ],
+                    "globalIndex": "err18",
+                    "pos": {
+                      "x": 67.7175,
+                      "y": 154.19
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Via"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Track to Via",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e201"
+                    },
+                    "obj2": {
+                      "typeName": "Via",
+                      "suffix": ": e36e117"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err20",
+                        "position": {
+                          "x": 67.7175,
+                          "y": 148.68
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "8e5cd39a53857020",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e117",
+                        "obj2Type": "Via",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1
+                        ],
+                        "obj1Suffix": "(GND): e201",
+                        "obj2Suffix": ": e36e117"
+                      }
+                    },
+                    "objs": [
+                      "8e5cd39a53857020",
+                      "93d0a91c616775f1e117"
+                    ],
+                    "globalIndex": "err20",
+                    "pos": {
+                      "x": 67.7175,
+                      "y": 148.68
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Via"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Track to Via",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e203"
+                    },
+                    "obj2": {
+                      "typeName": "Via",
+                      "suffix": ": e36e120"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err22",
+                        "position": {
+                          "x": 62.2055,
+                          "y": 159.70999999999998
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "ebc755b3bea42637",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e120",
+                        "obj2Type": "Via",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1
+                        ],
+                        "obj1Suffix": "(GND): e203",
+                        "obj2Suffix": ": e36e120"
+                      }
+                    },
+                    "objs": [
+                      "ebc755b3bea42637",
+                      "93d0a91c616775f1e120"
+                    ],
+                    "globalIndex": "err22",
+                    "pos": {
+                      "x": 62.2055,
+                      "y": 159.70999999999998
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Via"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Track to Via",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e202"
+                    },
+                    "obj2": {
+                      "typeName": "Via",
+                      "suffix": ": e36e121"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err24",
+                        "position": {
+                          "x": 62.2055,
+                          "y": 154.19
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "e0c8b24c25933051",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e121",
+                        "obj2Type": "Via",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1
+                        ],
+                        "obj1Suffix": "(GND): e202",
+                        "obj2Suffix": ": e36e121"
+                      }
+                    },
+                    "objs": [
+                      "e0c8b24c25933051",
+                      "93d0a91c616775f1e121"
+                    ],
+                    "globalIndex": "err24",
+                    "pos": {
+                      "x": 62.2055,
+                      "y": 154.19
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Via"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Track to Via",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e201"
+                    },
+                    "obj2": {
+                      "typeName": "Via",
+                      "suffix": ": e36e122"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err26",
+                        "position": {
+                          "x": 62.2055,
+                          "y": 148.68
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "8e5cd39a53857020",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e122",
+                        "obj2Type": "Via",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1
+                        ],
+                        "obj1Suffix": "(GND): e201",
+                        "obj2Suffix": ": e36e122"
+                      }
+                    },
+                    "objs": [
+                      "8e5cd39a53857020",
+                      "93d0a91c616775f1e122"
+                    ],
+                    "globalIndex": "err26",
+                    "pos": {
+                      "x": 62.2055,
+                      "y": 148.68
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Track to Via"
+                  }
+                ],
+                "count": 6,
+                "title": [
+                  "Track",
+                  "to",
+                  "Via",
+                  "(6)"
+                ],
+                "visible": true
+              },
+              {
+                "name": "Hole to Track",
+                "list": [
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Hole to Track",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e203"
+                    },
+                    "obj2": {
+                      "typeName": "Hole",
+                      "suffix": ": e36e115"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err17",
+                        "position": {
+                          "x": 67.7175,
+                          "y": 159.70999999999998
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "ebc755b3bea42637",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e115",
+                        "obj2Type": "Hole",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1,
+                          12
+                        ],
+                        "obj1Suffix": "(GND): e203",
+                        "obj2Suffix": ": e36e115"
+                      }
+                    },
+                    "objs": [
+                      "ebc755b3bea42637",
+                      "93d0a91c616775f1e115"
+                    ],
+                    "globalIndex": "err17",
+                    "pos": {
+                      "x": 67.7175,
+                      "y": 159.70999999999998
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Hole to Track",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e202"
+                    },
+                    "obj2": {
+                      "typeName": "Hole",
+                      "suffix": ": e36e116"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err19",
+                        "position": {
+                          "x": 67.7175,
+                          "y": 154.19
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "e0c8b24c25933051",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e116",
+                        "obj2Type": "Hole",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1,
+                          12
+                        ],
+                        "obj1Suffix": "(GND): e202",
+                        "obj2Suffix": ": e36e116"
+                      }
+                    },
+                    "objs": [
+                      "e0c8b24c25933051",
+                      "93d0a91c616775f1e116"
+                    ],
+                    "globalIndex": "err19",
+                    "pos": {
+                      "x": 67.7175,
+                      "y": 154.19
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Hole to Track",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e201"
+                    },
+                    "obj2": {
+                      "typeName": "Hole",
+                      "suffix": ": e36e117"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err21",
+                        "position": {
+                          "x": 67.7175,
+                          "y": 148.68
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "8e5cd39a53857020",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e117",
+                        "obj2Type": "Hole",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1,
+                          12
+                        ],
+                        "obj1Suffix": "(GND): e201",
+                        "obj2Suffix": ": e36e117"
+                      }
+                    },
+                    "objs": [
+                      "8e5cd39a53857020",
+                      "93d0a91c616775f1e117"
+                    ],
+                    "globalIndex": "err21",
+                    "pos": {
+                      "x": 67.7175,
+                      "y": 148.68
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Hole to Track",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e203"
+                    },
+                    "obj2": {
+                      "typeName": "Hole",
+                      "suffix": ": e36e120"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err23",
+                        "position": {
+                          "x": 62.2055,
+                          "y": 159.70999999999998
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "ebc755b3bea42637",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e120",
+                        "obj2Type": "Hole",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1,
+                          12
+                        ],
+                        "obj1Suffix": "(GND): e203",
+                        "obj2Suffix": ": e36e120"
+                      }
+                    },
+                    "objs": [
+                      "ebc755b3bea42637",
+                      "93d0a91c616775f1e120"
+                    ],
+                    "globalIndex": "err23",
+                    "pos": {
+                      "x": 62.2055,
+                      "y": 159.70999999999998
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Hole to Track",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e202"
+                    },
+                    "obj2": {
+                      "typeName": "Hole",
+                      "suffix": ": e36e121"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err25",
+                        "position": {
+                          "x": 62.2055,
+                          "y": 154.19
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "e0c8b24c25933051",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e121",
+                        "obj2Type": "Hole",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1,
+                          12
+                        ],
+                        "obj1Suffix": "(GND): e202",
+                        "obj2Suffix": ": e36e121"
+                      }
+                    },
+                    "objs": [
+                      "e0c8b24c25933051",
+                      "93d0a91c616775f1e121"
+                    ],
+                    "globalIndex": "err25",
+                    "pos": {
+                      "x": 62.2055,
+                      "y": 154.19
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Hole to Track",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(GND): e201"
+                    },
+                    "obj2": {
+                      "typeName": "Hole",
+                      "suffix": ": e36e122"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0mil",
+                        "shouldBe": ">= 1.6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err27",
+                        "position": {
+                          "x": 62.2055,
+                          "y": 148.68
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "8e5cd39a53857020",
+                        "obj1Type": "Track",
+                        "obj2": "93d0a91c616775f1e122",
+                        "obj2Type": "Hole",
+                        "minDistance": 0,
+                        "clearance": 0.15748,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1,
+                          12
+                        ],
+                        "obj1Suffix": "(GND): e201",
+                        "obj2Suffix": ": e36e122"
+                      }
+                    },
+                    "objs": [
+                      "8e5cd39a53857020",
+                      "93d0a91c616775f1e122"
+                    ],
+                    "globalIndex": "err27",
+                    "pos": {
+                      "x": 62.2055,
+                      "y": 148.68
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Track"
+                  }
+                ],
+                "count": 6,
+                "title": [
+                  "Hole",
+                  "to",
+                  "Track",
+                  "(6)"
+                ],
+                "visible": true
+              },
+              {
+                "name": "Slot Region to Track",
+                "list": [
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Slot Region to Track",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(5V): e9"
+                    },
+                    "obj2": {
+                      "typeName": "Slot Region",
+                      "suffix": ": e26e56"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "1.8mil",
+                        "shouldBe": ">= 11.8mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err28",
+                        "position": {
+                          "x": 26.388849414958003,
+                          "y": 68.77961285089003
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "38e6492b4a63aadf",
+                        "obj1Type": "Track",
+                        "obj2": "6766310e2a785510e56",
+                        "obj2Type": "Slot Region",
+                        "minDistance": 0.17800029279003216,
+                        "clearance": 1.1811,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1,
+                          12
+                        ],
+                        "obj1Suffix": "(5V): e9",
+                        "obj2Suffix": ": e26e56"
+                      }
+                    },
+                    "objs": [
+                      "38e6492b4a63aadf",
+                      "6766310e2a785510e56"
+                    ],
+                    "globalIndex": "err28",
+                    "pos": {
+                      "x": 26.388849414958003,
+                      "y": 68.77961285089003
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Slot Region to Track"
+                  },
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Slot Region to Track",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Track",
+                      "suffix": "(5V): e10"
+                    },
+                    "obj2": {
+                      "typeName": "Slot Region",
+                      "suffix": ": e26e56"
+                    },
+                    "layer": "Bottom Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "1.8mil",
+                        "shouldBe": ">= 11.8mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err29",
+                        "position": {
+                          "x": 26.388849414958003,
+                          "y": 68.77961285089003
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "3153aae56c9f712c",
+                        "obj1Type": "Track",
+                        "obj2": "6766310e2a785510e56",
+                        "obj2Type": "Slot Region",
+                        "minDistance": 0.17800029279003216,
+                        "clearance": 1.1811,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          2,
+                          12
+                        ],
+                        "obj1Suffix": "(5V): e10",
+                        "obj2Suffix": ": e26e56"
+                      }
+                    },
+                    "objs": [
+                      "3153aae56c9f712c",
+                      "6766310e2a785510e56"
+                    ],
+                    "globalIndex": "err29",
+                    "pos": {
+                      "x": 26.388849414958003,
+                      "y": 68.77961285089003
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Slot Region to Track"
+                  }
+                ],
+                "count": 2,
+                "title": [
+                  "Slot Region",
+                  "to",
+                  "Track",
+                  "(2)"
+                ],
+                "visible": true
+              },
+              {
+                "name": "Slot Region to Via",
+                "list": [
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Slot Region to Via",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Via",
+                      "suffix": "(5V): e2"
+                    },
+                    "obj2": {
+                      "typeName": "Slot Region",
+                      "suffix": ": e26e56"
+                    },
+                    "layer": "Top Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "0.8mil",
+                        "shouldBe": ">= 6mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err30",
+                        "position": {
+                          "x": 26.02908368982922,
+                          "y": 68.29943723403451
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "ebf1f692cc3a7510",
+                        "obj1Type": "Via",
+                        "obj2": "6766310e2a785510e56",
+                        "obj2Type": "Slot Region",
+                        "minDistance": 0.07800029279002872,
+                        "clearance": 0.6,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          1,
+                          12
+                        ],
+                        "obj1Suffix": "(5V): e2",
+                        "obj2Suffix": ": e26e56"
+                      }
+                    },
+                    "objs": [
+                      "ebf1f692cc3a7510",
+                      "6766310e2a785510e56"
+                    ],
+                    "globalIndex": "err30",
+                    "pos": {
+                      "x": 26.02908368982922,
+                      "y": 68.29943723403451
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Slot Region to Via"
+                  }
+                ],
+                "count": 1,
+                "title": [
+                  "Slot Region",
+                  "to",
+                  "Via",
+                  "(1)"
+                ],
+                "visible": true
+              },
+              {
+                "name": "Hole to Slot Region",
+                "list": [
+                  {
+                    "visible": true,
+                    "errorType": "Clearance Error",
+                    "errorObjType": "Hole to Slot Region",
+                    "ruleName": "copperThickness1oz",
+                    "ruleTypeName": "Safe Spacing",
+                    "obj1": {
+                      "typeName": "Hole",
+                      "suffix": "(5V): e2"
+                    },
+                    "obj2": {
+                      "typeName": "Slot Region",
+                      "suffix": ": e26e56"
+                    },
+                    "layer": "Multi-Layer",
+                    "explanation": {
+                      "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                      "param": {
+                        "minDistance": "6.8mil",
+                        "shouldBe": ">= 6.9mil",
+                        "obj1": "Object 1",
+                        "obj2": "object 2",
+                        "type": "ClearanceError"
+                      },
+                      "errData": {
+                        "globalIndex": "err31",
+                        "position": {
+                          "x": 26.208966552393612,
+                          "y": 68.53952504246227
+                        },
+                        "name": "copperThickness1oz",
+                        "obj1": "ebf1f692cc3a7510",
+                        "obj1Type": "Hole",
+                        "obj2": "6766310e2a785510e56",
+                        "obj2Type": "Slot Region",
+                        "minDistance": 0.6780002927900305,
+                        "clearance": 0.6929000000000001,
+                        "errorType": "Safe Spacing",
+                        "isInSameComponent": false,
+                        "layerIds": [
+                          12
+                        ],
+                        "obj1Suffix": "(5V): e2",
+                        "obj2Suffix": ": e26e56"
+                      }
+                    },
+                    "objs": [
+                      "ebf1f692cc3a7510",
+                      "6766310e2a785510e56"
+                    ],
+                    "globalIndex": "err31",
+                    "pos": {
+                      "x": 26.208966552393612,
+                      "y": 68.53952504246227
+                    },
+                    "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Hole to Slot Region"
+                  }
+                ],
+                "count": 1,
+                "title": [
+                  "Hole",
+                  "to",
+                  "Slot Region",
+                  "(1)"
+                ],
+                "visible": true
+              }
+            ],
+            "visible": true,
+            "count": 16,
+            "title": [
+              "Clearance Error",
+              "(16)"
+            ]
+          }
+        ],
+        "detailed": {
+          "state": "failed",
+          "totalCount": 16,
+          "failedItems": 0,
+          "violations": [
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1597.1
+              },
+              "obj1": "ebc755b3bea42637",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e115",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err32"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1597.1
+              },
+              "obj1": "ebc755b3bea42637",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e115",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err33"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1541.9
+              },
+              "obj1": "e0c8b24c25933051",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e116",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err34"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1541.9
+              },
+              "obj1": "e0c8b24c25933051",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e116",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err35"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1486.8000000000002
+              },
+              "obj1": "8e5cd39a53857020",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e117",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err36"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1486.8000000000002
+              },
+              "obj1": "8e5cd39a53857020",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e117",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err37"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1597.1
+              },
+              "obj1": "ebc755b3bea42637",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e120",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err38"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1597.1
+              },
+              "obj1": "ebc755b3bea42637",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e120",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err39"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1541.9
+              },
+              "obj1": "e0c8b24c25933051",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e121",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err40"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1541.9
+              },
+              "obj1": "e0c8b24c25933051",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e121",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err41"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1486.8000000000002
+              },
+              "obj1": "8e5cd39a53857020",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e122",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err42"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1486.8000000000002
+              },
+              "obj1": "8e5cd39a53857020",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e122",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err43"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 263.88849414958,
+                "y": 687.7961285089003
+              },
+              "obj1": "38e6492b4a63aadf",
+              "obj1Type": "Track",
+              "obj2": "6766310e2a785510e56",
+              "obj2Type": "Slot Region",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0.17800029279003216,
+              "clearance": 1.1811,
+              "globalIndex": "err44"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                2,
+                12
+              ],
+              "position": {
+                "x": 263.88849414958,
+                "y": 687.7961285089003
+              },
+              "obj1": "3153aae56c9f712c",
+              "obj1Type": "Track",
+              "obj2": "6766310e2a785510e56",
+              "obj2Type": "Slot Region",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0.17800029279003216,
+              "clearance": 1.1811,
+              "globalIndex": "err45"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 260.29083689829224,
+                "y": 682.9943723403451
+              },
+              "obj1": "ebf1f692cc3a7510",
+              "obj1Type": "Via",
+              "obj2": "6766310e2a785510e56",
+              "obj2Type": "Slot Region",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0.07800029279002872,
+              "clearance": 0.6,
+              "globalIndex": "err46"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                12
+              ],
+              "position": {
+                "x": 262.0896655239361,
+                "y": 685.3952504246228
+              },
+              "obj1": "ebf1f692cc3a7510",
+              "obj1Type": "Hole",
+              "obj2": "6766310e2a785510e56",
+              "obj2Type": "Slot Region",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0.6780002927900305,
+              "clearance": 0.6929000000000001,
+              "globalIndex": "err47"
+            }
+          ],
+          "checkedAt": 1797852041369,
+          "groups": [
+            {
+              "name": "Clearance Error",
+              "count": 5
+            },
+            {
+              "name": "Clearance Error in the same footprint",
+              "count": 0
+            },
+            {
+              "name": "Physical Error",
+              "count": 0
+            },
+            {
+              "name": "Differential Pair Error",
+              "count": 0
+            },
+            {
+              "name": "Connection Error",
+              "count": 0
+            },
+            {
+              "name": "Netlist Error",
+              "count": 0
+            },
+            {
+              "name": "Panel Interference",
+              "count": 0
+            },
+            {
+              "name": "Creepage Error",
+              "count": 0
+            }
+          ]
+        },
+        "lastResult": {
+          "state": "failed",
+          "totalCount": 16,
+          "failedItems": 0,
+          "violations": [
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1597.1
+              },
+              "obj1": "ebc755b3bea42637",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e115",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err32"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1597.1
+              },
+              "obj1": "ebc755b3bea42637",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e115",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err33"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1541.9
+              },
+              "obj1": "e0c8b24c25933051",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e116",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err34"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1541.9
+              },
+              "obj1": "e0c8b24c25933051",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e116",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err35"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1486.8000000000002
+              },
+              "obj1": "8e5cd39a53857020",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e117",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err36"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 677.175,
+                "y": 1486.8000000000002
+              },
+              "obj1": "8e5cd39a53857020",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e117",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err37"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1597.1
+              },
+              "obj1": "ebc755b3bea42637",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e120",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err38"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1597.1
+              },
+              "obj1": "ebc755b3bea42637",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e120",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err39"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1541.9
+              },
+              "obj1": "e0c8b24c25933051",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e121",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err40"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1541.9
+              },
+              "obj1": "e0c8b24c25933051",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e121",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err41"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1486.8000000000002
+              },
+              "obj1": "8e5cd39a53857020",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e122",
+              "obj2Type": "Via",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err42"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 622.0550000000001,
+                "y": 1486.8000000000002
+              },
+              "obj1": "8e5cd39a53857020",
+              "obj1Type": "Track",
+              "obj2": "93d0a91c616775f1e122",
+              "obj2Type": "Hole",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0,
+              "clearance": 0.15748,
+              "globalIndex": "err43"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 263.88849414958,
+                "y": 687.7961285089003
+              },
+              "obj1": "38e6492b4a63aadf",
+              "obj1Type": "Track",
+              "obj2": "6766310e2a785510e56",
+              "obj2Type": "Slot Region",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0.17800029279003216,
+              "clearance": 1.1811,
+              "globalIndex": "err44"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                2,
+                12
+              ],
+              "position": {
+                "x": 263.88849414958,
+                "y": 687.7961285089003
+              },
+              "obj1": "3153aae56c9f712c",
+              "obj1Type": "Track",
+              "obj2": "6766310e2a785510e56",
+              "obj2Type": "Slot Region",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0.17800029279003216,
+              "clearance": 1.1811,
+              "globalIndex": "err45"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                1,
+                12
+              ],
+              "position": {
+                "x": 260.29083689829224,
+                "y": 682.9943723403451
+              },
+              "obj1": "ebf1f692cc3a7510",
+              "obj1Type": "Via",
+              "obj2": "6766310e2a785510e56",
+              "obj2Type": "Slot Region",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0.07800029279002872,
+              "clearance": 0.6,
+              "globalIndex": "err46"
+            },
+            {
+              "ruleName": "copperThickness1oz",
+              "errorType": "Safe Spacing",
+              "layerIds": [
+                12
+              ],
+              "position": {
+                "x": 262.0896655239361,
+                "y": 685.3952504246228
+              },
+              "obj1": "ebf1f692cc3a7510",
+              "obj1Type": "Hole",
+              "obj2": "6766310e2a785510e56",
+              "obj2Type": "Slot Region",
+              "explanation": "copperThickness1oz",
+              "minDistance": 0.6780002927900305,
+              "clearance": 0.6929000000000001,
+              "globalIndex": "err47"
+            }
+          ],
+          "checkedAt": 1797852041369
+        },
+        "elapsedMs": 1385,
+        "pcb": {
+          "name": "PCB1",
+          "uuid": "c19471bb9e8d245b"
+        }
+      }
+    },
+    {
+      "name": "pnp",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 2268,
+      "value": {
+        "errors": [],
+        "csvText": "Designator\tDevice\tFootprint\tMid X\tMid Y\tRef X\tRef Y\tPad X\tPad Y\tPins\tLayer\tRotation\tSMD\tComment\tValue\tType\tSupplier\tDatasheet\r\n\"C1\"\t\"CAP\"\t\"C0603\"\t\"15.5mm\"\t\"21.5mm\"\t\"15.5mm\"\t\"21.5mm\"\t\"14.8mm\"\t\"21.5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C2\"\t\"CAP\"\t\"C0603\"\t\"40.5mm\"\t\"50.8mm\"\t\"40.5mm\"\t\"50.8mm\"\t\"39.8mm\"\t\"50.8mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C3\"\t\"CAP\"\t\"C0603\"\t\"18mm\"\t\"21.5mm\"\t\"18mm\"\t\"21.5mm\"\t\"17.3mm\"\t\"21.5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C4\"\t\"CAP\"\t\"C0603\"\t\"43.5mm\"\t\"44.5mm\"\t\"43.5mm\"\t\"44.5mm\"\t\"43.5mm\"\t\"43.8mm\"\t\"2\"\t\"T\"\t\"90\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C5\"\t\"CAP\"\t\"C0603\"\t\"43.5mm\"\t\"47.2mm\"\t\"43.5mm\"\t\"47.2mm\"\t\"43.5mm\"\t\"46.5mm\"\t\"2\"\t\"T\"\t\"90\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C6\"\t\"CAP\"\t\"C0603\"\t\"5.2mm\"\t\"47mm\"\t\"5.2mm\"\t\"47mm\"\t\"5.2mm\"\t\"47.7mm\"\t\"2\"\t\"T\"\t\"270\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C7\"\t\"CAP\"\t\"C0603\"\t\"7.2mm\"\t\"47mm\"\t\"7.2mm\"\t\"47mm\"\t\"7.2mm\"\t\"47.7mm\"\t\"2\"\t\"T\"\t\"270\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C8\"\t\"CAP\"\t\"C0603\"\t\"4mm\"\t\"43.5mm\"\t\"4mm\"\t\"43.5mm\"\t\"3.3mm\"\t\"43.5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C9\"\t\"CAP\"\t\"CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD_3\"\t\"20mm\"\t\"11.5mm\"\t\"20mm\"\t\"11.5mm\"\t\"17.33mm\"\t\"11.5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C10\"\t\"CAP\"\t\"C0603\"\t\"34.5mm\"\t\"5mm\"\t\"34.5mm\"\t\"5mm\"\t\"33.8mm\"\t\"5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C11\"\t\"CAP\"\t\"C0603\"\t\"42.5mm\"\t\"5mm\"\t\"42.5mm\"\t\"5mm\"\t\"41.8mm\"\t\"5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C12\"\t\"CAP\"\t\"C0603\"\t\"50.5mm\"\t\"5mm\"\t\"50.5mm\"\t\"5mm\"\t\"49.8mm\"\t\"5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C13\"\t\"CAP\"\t\"C0603\"\t\"58.5mm\"\t\"5mm\"\t\"58.5mm\"\t\"5mm\"\t\"57.8mm\"\t\"5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C14\"\t\"CAP\"\t\"C0603\"\t\"66.5mm\"\t\"5mm\"\t\"66.5mm\"\t\"5mm\"\t\"65.8mm\"\t\"5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C15\"\t\"CAP\"\t\"C0603\"\t\"74.5mm\"\t\"5mm\"\t\"74.5mm\"\t\"5mm\"\t\"73.8mm\"\t\"5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C16\"\t\"CAP\"\t\"C0603\"\t\"82.5mm\"\t\"5mm\"\t\"82.5mm\"\t\"5mm\"\t\"81.8mm\"\t\"5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C17\"\t\"CAP\"\t\"C0603\"\t\"90.5mm\"\t\"5mm\"\t\"90.5mm\"\t\"5mm\"\t\"89.8mm\"\t\"5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"C18\"\t\"CAP\"\t\"C0603\"\t\"31mm\"\t\"14.5mm\"\t\"31mm\"\t\"14.5mm\"\t\"30.3mm\"\t\"14.5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"CAP\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"D1\"\t\"WS2812B-V5\"\t\"LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\"\t\"34mm\"\t\"9mm\"\t\"34mm\"\t\"9mm\"\t\"36.45mm\"\t\"7.35mm\"\t\"4\"\t\"T\"\t\"180\"\t\"Yes\"\t\"WS2812B-V5\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"D2\"\t\"WS2812B-V5\"\t\"LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\"\t\"42mm\"\t\"9mm\"\t\"42mm\"\t\"9mm\"\t\"44.45mm\"\t\"7.35mm\"\t\"4\"\t\"T\"\t\"180\"\t\"Yes\"\t\"WS2812B-V5\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"D3\"\t\"WS2812B-V5\"\t\"LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\"\t\"50mm\"\t\"9mm\"\t\"50mm\"\t\"9mm\"\t\"52.45mm\"\t\"7.35mm\"\t\"4\"\t\"T\"\t\"180\"\t\"Yes\"\t\"WS2812B-V5\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"D4\"\t\"WS2812B-V5\"\t\"LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\"\t\"58mm\"\t\"9mm\"\t\"58mm\"\t\"9mm\"\t\"60.45mm\"\t\"7.35mm\"\t\"4\"\t\"T\"\t\"180\"\t\"Yes\"\t\"WS2812B-V5\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"D5\"\t\"WS2812B-V5\"\t\"LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\"\t\"66mm\"\t\"9mm\"\t\"66mm\"\t\"9mm\"\t\"68.45mm\"\t\"7.35mm\"\t\"4\"\t\"T\"\t\"180\"\t\"Yes\"\t\"WS2812B-V5\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"D6\"\t\"WS2812B-V5\"\t\"LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\"\t\"74mm\"\t\"9mm\"\t\"74mm\"\t\"9mm\"\t\"76.45mm\"\t\"7.35mm\"\t\"4\"\t\"T\"\t\"180\"\t\"Yes\"\t\"WS2812B-V5\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"D7\"\t\"WS2812B-V5\"\t\"LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\"\t\"82mm\"\t\"9mm\"\t\"82mm\"\t\"9mm\"\t\"84.45mm\"\t\"7.35mm\"\t\"4\"\t\"T\"\t\"180\"\t\"Yes\"\t\"WS2812B-V5\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"D8\"\t\"WS2812B-V5\"\t\"LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\"\t\"90mm\"\t\"9mm\"\t\"90mm\"\t\"9mm\"\t\"92.45mm\"\t\"7.35mm\"\t\"4\"\t\"T\"\t\"180\"\t\"Yes\"\t\"WS2812B-V5\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"J1\"\t\"TYPE-C-31-M-12\"\t\"USB-C_SMD-TYPE-C-31-M-12_1\"\t\"5.22mm\"\t\"20mm\"\t\"5.22mm\"\t\"20mm\"\t\"6.926mm\"\t\"15.675mm\"\t\"16\"\t\"T\"\t\"270\"\t\"No\"\t\"TYPE-C-31-M-12\"\t\"\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html\"\r\n\"R1\"\t\"RES\"\t\"R0603\"\t\"6mm\"\t\"44.5mm\"\t\"6mm\"\t\"44.5mm\"\t\"6mm\"\t\"45.253mm\"\t\"2\"\t\"T\"\t\"270\"\t\"Yes\"\t\"RES\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"R2\"\t\"RES\"\t\"R0603\"\t\"34mm\"\t\"31.5mm\"\t\"34mm\"\t\"31.5mm\"\t\"33.247mm\"\t\"31.5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"RES\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"R3\"\t\"RES\"\t\"R0603\"\t\"7mm\"\t\"30.35mm\"\t\"7mm\"\t\"30.35mm\"\t\"6.247mm\"\t\"30.35mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"RES\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"R4\"\t\"RES\"\t\"R0603\"\t\"7mm\"\t\"31.65mm\"\t\"7mm\"\t\"31.65mm\"\t\"6.247mm\"\t\"31.65mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"RES\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"R5\"\t\"RES\"\t\"R0603\"\t\"10.5mm\"\t\"13.2mm\"\t\"10.5mm\"\t\"13.2mm\"\t\"9.747mm\"\t\"13.2mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"RES\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"R6\"\t\"RES\"\t\"R0603\"\t\"10.5mm\"\t\"11.4mm\"\t\"10.5mm\"\t\"11.4mm\"\t\"9.747mm\"\t\"11.4mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"RES\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"R7\"\t\"RES\"\t\"R0603\"\t\"30mm\"\t\"12.5mm\"\t\"30mm\"\t\"12.5mm\"\t\"29.247mm\"\t\"12.5mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"RES\"\t\"\"\t\"\"\t\"\"\t\"\"\r\n\"SW1\"\t\"TS-1187A-B-E-B\"\t\"SW-SMD_TS-1187A-B-E-B\"\t\"40mm\"\t\"27mm\"\t\"40mm\"\t\"27mm\"\t\"37mm\"\t\"28.87mm\"\t\"4\"\t\"T\"\t\"0\"\t\"Yes\"\t\"TS-1187A-B-E-B\"\t\"\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/TS-1187A-B-E-B/3095672.html\"\r\n\"SW2\"\t\"TS-1187A-B-E-B\"\t\"SW-SMD_TS-1187A-B-E-B\"\t\"3.9mm\"\t\"39.5mm\"\t\"3.9mm\"\t\"39.5mm\"\t\"0.9mm\"\t\"41.37mm\"\t\"4\"\t\"T\"\t\"0\"\t\"Yes\"\t\"TS-1187A-B-E-B\"\t\"\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/TS-1187A-B-E-B/3095672.html\"\r\n\"U1\"\t\"ESP32-S3-WROOM-1-N8\"\t\"WIFIM-SMD_ESP32-S3-WROOM-1-N8\"\t\"18mm\"\t\"37.93mm\"\t\"18mm\"\t\"37.93mm\"\t\"9.1mm\"\t\"46.885mm\"\t\"49\"\t\"T\"\t\"0\"\t\"Yes\"\t\"2.4GHz\"\t\"2.4GHz\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/ESP32-S3-WROOM-1-N8/3198296.html\"\r\n\"U2\"\t\"AMS1117-3.3\"\t\"SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR\"\t\"37mm\"\t\"46mm\"\t\"37mm\"\t\"46mm\"\t\"39.97mm\"\t\"43.7mm\"\t\"4\"\t\"T\"\t\"0\"\t\"Yes\"\t\"AMS1117-3.3\"\t\"\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/AMS1117-3.3/3119758.html\"\r\n\"U3\"\t\"74AHCT1G125DBVRG4\"\t\"SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL\"\t\"27.5mm\"\t\"12mm\"\t\"27.5mm\"\t\"12mm\"\t\"26.55mm\"\t\"10.9mm\"\t\"5\"\t\"T\"\t\"0\"\t\"Yes\"\t\"74AHCT1G125DBVRG4\"\t\"\"\t\"\"\t\"LCSC\"\t\"https://www.ti.com/cn/lit/ds/symlink/sn74ahct1g125.pdf\"\r\n\"U4\"\t\"USBLC6-2SC6\"\t\"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL\"\t\"11.5mm\"\t\"17mm\"\t\"11.5mm\"\t\"17mm\"\t\"10.55mm\"\t\"15.851mm\"\t\"6\"\t\"T\"\t\"0\"\t\"Yes\"\t\"USBLC6-2SC6\"\t\"\"\t\"ESD\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/USBLC6-2SC6/2790619.html\"\r\n",
+        "csv": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\pnp\\clean-led_pnp.csv",
+          "size": 11024,
+          "type": "text/csv",
+          "name": "clean-led_pnp"
+        },
+        "xlsx": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\pnp\\clean-led_pnp.xlsx",
+          "size": 10087,
+          "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+          "name": "clean-led_pnp"
+        }
+      }
+    },
+    {
+      "name": "gerber",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 2603,
+      "value": {
+        "errors": [],
+        "save": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\gerber\\clean-led_gerber.zip",
+          "size": 80128,
+          "type": "application/zip",
+          "name": "clean-led_gerber"
+        },
+        "name": "clean-led_gerber",
+        "size": 80128,
+        "type": "application/zip"
+      }
+    },
+    {
+      "name": "bom-pcb",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 2360,
+      "value": {
+        "errors": [],
+        "warmedUp": true,
+        "xlsx": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\bom\\clean-led_bom_pcb.xlsx",
+          "size": 7603,
+          "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+          "name": "clean-led_bom_pcb.xlsx"
+        },
+        "csvText": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t17\tCAP\tC1,C2,C3,C4,C5,C6,C7,C8,C10,C11,C12,C13,C14,C15,C16,C17,C18\tC0603\t\t\t\t\t\n2\t1\tCAP\tC9\tCAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD_3\t\t\t\t\t\n3\t8\tWS2812B-V5\tD1,D2,D3,D4,D5,D6,D7,D8\tLED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\t\tWS2812B-V5\t\tC691873\tLCSC\n4\t1\tTYPE-C-31-M-12\tJ1\tUSB-C_SMD-TYPE-C-31-M-12_1\t\tTYPE-C-31-M-12\t韩国韩荣\tC165948\tLCSC\n5\t7\tRES\tR1,R2,R3,R4,R5,R6,R7\tR0603\t\t\t\t\t\n6\t2\tTS-1187A-B-E-B\tSW1,SW2\tSW-SMD_TS-1187A-B-E-B\t\tTS-1187A-B-E-B\tXKB Connection(中国星坤)\tC2885180\tLCSC\n7\t1\t2.4GHz\tU1\tWIFIM-SMD_ESP32-S3-WROOM-1-N8\t2.4GHz\tESP32-S3-WROOM-1-N8\tESPRESSIF(乐鑫)\tC2913198\tLCSC\n8\t1\tAMS1117-3.3\tU2\tSOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR\t\tAMS1117-3.3\tYONGYUTAI(永裕泰)\tC2891839\tLCSC\n9\t1\t74AHCT1G125DBVRG4\tU3\tSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL\t\t74AHCT1G125DBVRG4\tTI(德州仪器)\tC2676173\tLCSC\n10\t1\tUSBLC6-2SC6\tU4\tSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL\t\tUSBLC6-2SC6\tUMW(友台半导体)\tC2687116\tLCSC\n",
+        "csv": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\bom\\clean-led_bom_pcb.csv",
+          "size": 1888,
+          "type": "text/csv",
+          "name": "clean-led_bom_pcb.csv"
+        }
+      }
+    },
+    {
+      "name": "bom-sch",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 3794,
+      "value": {
+        "errors": [],
+        "xlsx": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\bom\\clean-led_bom_sch.xlsx",
+          "size": 7597,
+          "type": null,
+          "name": "clean-led_bom_sch.xlsx"
+        },
+        "csvText": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t17\tCAP\tC1,C2,C3,C4,C5,C6,C7,C8,C10,C11,C12,C13,C14,C15,C16,C17,C18\tC0603\t\t\t\t\t\n2\t1\tCAP\tC9\tCAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD_3\t\t\t\t\t\n3\t8\tWS2812B-V5\tD1,D2,D3,D4,D5,D6,D7,D8\tLED-SMD_4P-L5.0-W5.0-TL_WS2812B-B\t\tWS2812B-V5\t\tC691873\tLCSC\n4\t1\tTYPE-C-31-M-12\tJ1\tUSB-C_SMD-TYPE-C-31-M-12_1\t\tTYPE-C-31-M-12\t韩国韩荣\tC165948\tLCSC\n5\t7\tRES\tR1,R2,R3,R4,R5,R6,R7\tR0603\t\t\t\t\t\n6\t2\tTS-1187A-B-E-B\tSW1,SW2\tSW-SMD_TS-1187A-B-E-B\t\tTS-1187A-B-E-B\tXKB Connection(中国星坤)\tC2885180\tLCSC\n7\t1\t2.4GHz\tU1\tWIFIM-SMD_ESP32-S3-WROOM-1-N8\t2.4GHz\tESP32-S3-WROOM-1-N8\tESPRESSIF(乐鑫)\tC2913198\tLCSC\n8\t1\tAMS1117-3.3\tU2\tSOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR\t\tAMS1117-3.3\tYONGYUTAI(永裕泰)\tC2891839\tLCSC\n9\t1\t74AHCT1G125DBVRG4\tU3\tSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL\t\t74AHCT1G125DBVRG4\tTI(德州仪器)\tC2676173\tLCSC\n10\t1\tUSBLC6-2SC6\tU4\tSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL\t\tUSBLC6-2SC6\tUMW(友台半导体)\tC2687116\tLCSC\n",
+        "csv": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\bom\\clean-led_bom_sch.csv",
+          "size": 1888,
+          "type": null,
+          "name": "clean-led_bom_sch.csv"
+        }
+      }
+    },
+    {
+      "name": "info",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 2338,
+      "value": {
+        "errors": [],
+        "text": "工程标题: \t\tclean-led\r\n板子标题: \t\tBoard1\r\nPCB 标题: \t\tPCB1\r\n时间: \t\t2026-12-21 19:20:54\r\n\r\n板子尺寸: \t\t3937mil x 2165mil\r\n板子面积: \t\t...\r\n铜箔面积: \t\t顶层 ... 利用率 ...\r\n露铜面积: \t\t总计 ... 利用率 ...\r\n层: \t\t总计 22, 铜箔层 2\r\n\r\n器件: \t\t9\r\n封装: \t\t10\r\n元件: \t\t总计 40,顶层 40,底层 0\r\n焊盘: \t\t总计 170, 顶面表贴 166,底面表贴 0,金属化孔 4, 非金属化孔 0\r\n网络: \t\t总计 21, 未布线 0\r\n测试点: \t\t网络总数 21, 有测试点的网络 0, 测试点覆盖率 0%\r\n \t\t总计 0, 顶面测试点 0, 底面测试点 0\r\n\r\n挖槽区域: \t\t2\r\n过孔: \t\t总计 49, 通孔 49, 盲埋孔 0\r\n铺铜区域: \t\t6\r\n导线长度: \t\t24887.8mil\r\n\r\n",
+        "save": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\pcb-info.txt",
+          "size": 711,
+          "type": "text/plain",
+          "name": "clean-led_info"
+        }
+      }
+    },
+    {
+      "name": "png",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 4788,
+      "value": {
+        "errors": [],
+        "save": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\screenshots\\pcb-top.png",
+          "size": 144076,
+          "type": "image/png",
+          "name": null
+        },
+        "size": 144076,
+        "type": "image/png"
+      }
+    },
+    {
+      "name": "png-bottom",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 5997,
+      "value": {
+        "errors": [],
+        "hidden": true,
+        "restored": true,
+        "save": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\screenshots\\pcb-bottom-layers-topdown.png",
+          "size": 72877,
+          "type": "image/png",
+          "name": null
+        },
+        "size": 72877,
+        "type": "image/png"
+      }
+    },
+    {
+      "name": "preview",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 12419,
+      "value": {
+        "errors": [],
+        "previewTab": "3d-c19471bb9e8d245b@30c8921c4bf12a68d8e3e2d82e5673a8c9191ffe5dd077268ae1da0e42091cd6",
+        "ready": true,
+        "save": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\screenshots\\pcb-2d-preview.png",
+          "size": 247722,
+          "type": "image/png",
+          "name": null
+        },
+        "size": 247722,
+        "type": "image/png"
+      }
+    },
+    {
+      "name": "3d",
+      "ok": true,
+      "attempt": 1,
+      "durationMs": 29180,
+      "value": {
+        "errors": [],
+        "previewTab": "2d-c19471bb9e8d245b@30c8921c4bf12a68d8e3e2d82e5673a8c9191ffe5dd077268ae1da0e42091cd6",
+        "ready": true,
+        "engine": {
+          "engine": "webgpu",
+          "fps": 1,
+          "ptNum": 10065
+        },
+        "top": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\screenshots\\pcb-3d-top.png",
+          "size": 356786,
+          "type": "image/png",
+          "name": null
+        },
+        "topSize": 356786,
+        "cameraBefore": {
+          "position": {
+            "x": 1968.5,
+            "y": -5275.646938215365,
+            "z": 6389.638078840364
+          },
+          "target": {
+            "x": 1968.5,
+            "y": 1082.5,
+            "z": 31.491140624999996
+          },
+          "up": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": 0.7071067811865476
+          },
+          "scale": 0.24522816418258894,
+          "isOrth": false
+        },
+        "poseBottom": {
+          "position": {
+            "x": 1968.5,
+            "y": -5275.646938215365,
+            "z": -6326.655797590364
+          },
+          "target": {
+            "x": 1968.5,
+            "y": 1082.5,
+            "z": 31.491140624999996
+          },
+          "up": {
+            "x": 0,
+            "y": 0.7071067811865475,
+            "z": -0.7071067811865476
+          },
+          "isOrth": false
+        },
+        "bottom": {
+          "saved": true,
+          "path": "<build>/research\\export-out\\screenshots\\pcb-3d-bottom.png",
+          "size": 149780,
+          "type": "image/png",
+          "name": null
+        },
+        "bottomSize": 149780
+      }
+    }
+  ],
+  "files": [
+    {
+      "kind": "drc",
+      "path": "<build>/research\\export-out\\drc.json",
+      "exists": true,
+      "bytes": 51561,
+      "sha256": "85df862f4b02f900"
+    },
+    {
+      "kind": "pnp-csv",
+      "path": "<build>/research\\export-out\\pnp\\clean-led_pnp.csv",
+      "exists": true,
+      "bytes": 11024,
+      "sha256": "6bb3f706df57bcee",
+      "note": "UTF-16LE TSV with BOM (despite .csv extension)"
+    },
+    {
+      "kind": "zip/xlsx",
+      "path": "<build>/research\\export-out\\pnp\\clean-led_pnp.xlsx",
+      "exists": true,
+      "bytes": 10087,
+      "sha256": "3167be87aa2cf3f9"
+    },
+    {
+      "kind": "cpl-jlc",
+      "path": "<build>/research\\export-out\\pnp\\clean-led_cpl_jlc.csv",
+      "exists": true,
+      "bytes": 1719,
+      "sha256": "af291e39d2001b5d",
+      "note": "UTF-8 comma CSV derived from PnP (Top/Bottom, mm without unit suffix)"
+    },
+    {
+      "kind": "zip/xlsx",
+      "path": "<build>/research\\export-out\\gerber\\clean-led_gerber.zip",
+      "exists": true,
+      "bytes": 80128,
+      "sha256": "c30c07b4bcee2b17"
+    },
+    {
+      "kind": "gerber-contents",
+      "path": "<build>/research\\export-out\\gerber\\contents.txt",
+      "exists": true,
+      "bytes": 1559,
+      "sha256": "3bbe60a66fd5e9fa"
+    },
+    {
+      "kind": "zip/xlsx",
+      "path": "<build>/research\\export-out\\bom\\clean-led_bom_pcb.xlsx",
+      "exists": true,
+      "bytes": 7603,
+      "sha256": "7e881e4ed45bc4af"
+    },
+    {
+      "kind": "bom-pcb-csv",
+      "path": "<build>/research\\export-out\\bom\\clean-led_bom_pcb.csv",
+      "exists": true,
+      "bytes": 1888,
+      "sha256": "c9f4837595fadbad",
+      "note": "UTF-16LE TSV with BOM"
+    },
+    {
+      "kind": "zip/xlsx",
+      "path": "<build>/research\\export-out\\bom\\clean-led_bom_sch.xlsx",
+      "exists": true,
+      "bytes": 7597,
+      "sha256": "89aa522b6e7efa86"
+    },
+    {
+      "kind": "bom-sch-csv",
+      "path": "<build>/research\\export-out\\bom\\clean-led_bom_sch.csv",
+      "exists": true,
+      "bytes": 1888,
+      "sha256": "c9f4837595fadbad",
+      "note": "UTF-16LE TSV with BOM"
+    },
+    {
+      "kind": "pcb-info",
+      "path": "<build>/research\\export-out\\pcb-info.txt",
+      "exists": true,
+      "bytes": 711,
+      "sha256": "6b2c8912068e48cb"
+    },
+    {
+      "kind": "screenshot-pcb-top",
+      "path": "<build>/research\\export-out\\screenshots\\pcb-top.png",
+      "exists": true,
+      "bytes": 144076,
+      "sha256": "f9fe8b5f7664caae",
+      "image": {
+        "width": 1067,
+        "height": 915
+      },
+      "note": "2D PCB canvas (with rulers/grid), zoomToBoardOutline"
+    },
+    {
+      "kind": "screenshot-pcb-bottom-layers",
+      "path": "<build>/research\\export-out\\screenshots\\pcb-bottom-layers-topdown.png",
+      "exists": true,
+      "bytes": 72877,
+      "sha256": "272a20790e21c6fa",
+      "image": {
+        "width": 1067,
+        "height": 915
+      },
+      "note": "2D canvas, top-side layers hidden; bottom copper shown in top-down (not flipped) orientation"
+    },
+    {
+      "kind": "screenshot-pcb-2d-preview",
+      "path": "<build>/research\\export-out\\screenshots\\pcb-2d-preview.png",
+      "exists": true,
+      "bytes": 247722,
+      "sha256": "d620339f4fa0ceff",
+      "image": {
+        "width": 2160,
+        "height": 1852
+      },
+      "note": "2D preview tab (clean solder-mask render, top view, 2x DPR)"
+    },
+    {
+      "kind": "screenshot-pcb-3d-top",
+      "path": "<build>/research\\export-out\\screenshots\\pcb-3d-top.png",
+      "exists": true,
+      "bytes": 356786,
+      "sha256": "608845b0609d7c10",
+      "image": {
+        "width": 2160,
+        "height": 1852
+      },
+      "note": "3D preview tab, default top camera"
+    },
+    {
+      "kind": "screenshot-pcb-3d-bottom",
+      "path": "<build>/research\\export-out\\screenshots\\pcb-3d-bottom.png",
+      "exists": true,
+      "bytes": 149780,
+      "sha256": "4f837da81e5f2c07",
+      "image": {
+        "width": 2160,
+        "height": 1852
+      },
+      "note": "3D preview tab, camera reflected below the board (bottom view)"
+    }
+  ],
+  "drc": {
+    "verdict": {
+      "passed": false,
+      "checkBool": false,
+      "state": "failed",
+      "totalCount": 16,
+      "failedItems": 0,
+      "violationCount": 16,
+      "errors": [],
+      "detailedError": null,
+      "elapsedMs": 1385
+    },
+    "file": "<build>/research/export-out/drc.json",
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 5
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 677.175,
+          "y": 1597.1
+        },
+        "obj1": "ebc755b3bea42637",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e115",
+        "obj2Type": "Via",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err32"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1,
+          12
+        ],
+        "position": {
+          "x": 677.175,
+          "y": 1597.1
+        },
+        "obj1": "ebc755b3bea42637",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e115",
+        "obj2Type": "Hole",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err33"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 677.175,
+          "y": 1541.9
+        },
+        "obj1": "e0c8b24c25933051",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e116",
+        "obj2Type": "Via",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err34"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1,
+          12
+        ],
+        "position": {
+          "x": 677.175,
+          "y": 1541.9
+        },
+        "obj1": "e0c8b24c25933051",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e116",
+        "obj2Type": "Hole",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err35"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 677.175,
+          "y": 1486.8000000000002
+        },
+        "obj1": "8e5cd39a53857020",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e117",
+        "obj2Type": "Via",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err36"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1,
+          12
+        ],
+        "position": {
+          "x": 677.175,
+          "y": 1486.8000000000002
+        },
+        "obj1": "8e5cd39a53857020",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e117",
+        "obj2Type": "Hole",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err37"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 622.0550000000001,
+          "y": 1597.1
+        },
+        "obj1": "ebc755b3bea42637",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e120",
+        "obj2Type": "Via",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err38"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1,
+          12
+        ],
+        "position": {
+          "x": 622.0550000000001,
+          "y": 1597.1
+        },
+        "obj1": "ebc755b3bea42637",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e120",
+        "obj2Type": "Hole",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err39"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 622.0550000000001,
+          "y": 1541.9
+        },
+        "obj1": "e0c8b24c25933051",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e121",
+        "obj2Type": "Via",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err40"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1,
+          12
+        ],
+        "position": {
+          "x": 622.0550000000001,
+          "y": 1541.9
+        },
+        "obj1": "e0c8b24c25933051",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e121",
+        "obj2Type": "Hole",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err41"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 622.0550000000001,
+          "y": 1486.8000000000002
+        },
+        "obj1": "8e5cd39a53857020",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e122",
+        "obj2Type": "Via",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err42"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1,
+          12
+        ],
+        "position": {
+          "x": 622.0550000000001,
+          "y": 1486.8000000000002
+        },
+        "obj1": "8e5cd39a53857020",
+        "obj1Type": "Track",
+        "obj2": "93d0a91c616775f1e122",
+        "obj2Type": "Hole",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.15748,
+        "globalIndex": "err43"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1,
+          12
+        ],
+        "position": {
+          "x": 263.88849414958,
+          "y": 687.7961285089003
+        },
+        "obj1": "38e6492b4a63aadf",
+        "obj1Type": "Track",
+        "obj2": "6766310e2a785510e56",
+        "obj2Type": "Slot Region",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.17800029279003216,
+        "clearance": 1.1811,
+        "globalIndex": "err44"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          2,
+          12
+        ],
+        "position": {
+          "x": 263.88849414958,
+          "y": 687.7961285089003
+        },
+        "obj1": "3153aae56c9f712c",
+        "obj1Type": "Track",
+        "obj2": "6766310e2a785510e56",
+        "obj2Type": "Slot Region",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.17800029279003216,
+        "clearance": 1.1811,
+        "globalIndex": "err45"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1,
+          12
+        ],
+        "position": {
+          "x": 260.29083689829224,
+          "y": 682.9943723403451
+        },
+        "obj1": "ebf1f692cc3a7510",
+        "obj1Type": "Via",
+        "obj2": "6766310e2a785510e56",
+        "obj2Type": "Slot Region",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.07800029279002872,
+        "clearance": 0.6,
+        "globalIndex": "err46"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 262.0896655239361,
+          "y": 685.3952504246228
+        },
+        "obj1": "ebf1f692cc3a7510",
+        "obj1Type": "Hole",
+        "obj2": "6766310e2a785510e56",
+        "obj2Type": "Slot Region",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.6780002927900305,
+        "clearance": 0.6929000000000001,
+        "globalIndex": "err47"
+      }
+    ],
+    "verboseTopLevel": [
+      {
+        "name": "Clearance Error",
+        "count": 16,
+        "visible": true
+      }
+    ],
+    "lastResultState": "failed"
+  },
+  "gerber": {
+    "zip": "<build>/research/export-out/gerber/clean-led_gerber.zip",
+    "errors": [],
+    "entries": [
+      {
+        "name": "Gerber_TopLayer.GTL",
+        "size": 96272,
+        "role": "topCopper",
+        "label": "顶层铜箔"
+      },
+      {
+        "name": "Gerber_BottomLayer.GBL",
+        "size": 19953,
+        "role": "bottomCopper",
+        "label": "底层铜箔"
+      },
+      {
+        "name": "Gerber_TopSilkscreenLayer.GTO",
+        "size": 48480,
+        "role": "topSilkscreen",
+        "label": "顶层丝印"
+      },
+      {
+        "name": "Gerber_BottomSilkscreenLayer.GBO",
+        "size": 631,
+        "role": "bottomSilkscreen",
+        "label": "底层丝印"
+      },
+      {
+        "name": "Gerber_TopSolderMaskLayer.GTS",
+        "size": 6780,
+        "role": "topSolderMask",
+        "label": "顶层阻焊"
+      },
+      {
+        "name": "Gerber_BottomSolderMaskLayer.GBS",
+        "size": 800,
+        "role": "bottomSolderMask",
+        "label": "底层阻焊"
+      },
+      {
+        "name": "Gerber_TopPasteMaskLayer.GTP",
+        "size": 22514,
+        "role": "topPasteMask",
+        "label": "顶层钢网"
+      },
+      {
+        "name": "Gerber_BoardOutlineLayer.GKO",
+        "size": 742,
+        "role": "boardOutline",
+        "label": "板框"
+      },
+      {
+        "name": "Gerber_DocumentLayer.GDL",
+        "size": 5897,
+        "role": "other",
+        "label": ""
+      },
+      {
+        "name": "Gerber_DrillDrawingLayer.GDD",
+        "size": 101960,
+        "role": "drillDrawing",
+        "label": "钻孔图"
+      },
+      {
+        "name": "Drill_PTH_Through.DRL",
+        "size": 1323,
+        "role": "drill",
+        "label": "钻孔"
+      },
+      {
+        "name": "Drill_NPTH_Through.DRL",
+        "size": 238,
+        "role": "drill",
+        "label": "钻孔"
+      },
+      {
+        "name": "Drill_PTH_Through_Via.DRL",
+        "size": 1137,
+        "role": "drill",
+        "label": "钻孔"
+      },
+      {
+        "name": "FlyingProbeTesting.json",
+        "size": 17680,
+        "role": "flyingProbe",
+        "label": "飞针测试"
+      },
+      {
+        "name": "PCB下单必读.txt",
+        "size": 94,
+        "role": "readme",
+        "label": "下单说明"
+      }
+    ],
+    "drillFiles": [
+      "Drill_PTH_Through.DRL",
+      "Drill_NPTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL"
+    ],
+    "layers": {
+      "topCopper": "Gerber_TopLayer.GTL",
+      "bottomCopper": "Gerber_BottomLayer.GBL",
+      "topSilkscreen": "Gerber_TopSilkscreenLayer.GTO",
+      "bottomSilkscreen": "Gerber_BottomSilkscreenLayer.GBO",
+      "topSolderMask": "Gerber_TopSolderMaskLayer.GTS",
+      "bottomSolderMask": "Gerber_BottomSolderMaskLayer.GBS",
+      "topPasteMask": "Gerber_TopPasteMaskLayer.GTP",
+      "boardOutline": "Gerber_BoardOutlineLayer.GKO",
+      "drillDrawing": "Gerber_DrillDrawingLayer.GDD",
+      "drill": "Drill_PTH_Through_Via.DRL",
+      "flyingProbe": "FlyingProbeTesting.json",
+      "readme": "PCB下单必读.txt"
+    },
+    "missingCore": [],
+    "completeCore": true,
+    "meta": [
+      "G04 Layer: TopLayer*",
+      "G04 EasyEDA Pro v4.1.128, 2026-12-21 19:20:46*",
+      "G04 Gerber Generator version 0.3*",
+      "G04 Scale: 100 percent, Rotated: No, Reflected: No*",
+      "G04 Dimensions in millimeters*",
+      "G04 Leading zeros omitted, absolute positions, 4 integers and 5 decimals*",
+      "G04 Generated by one-click*",
+      "G04 Object Configs: Pad,Via,Track,Text,Image,Dimension,BoardOutline,BoardCutout,CopperFilled,SolidRegion,FPCStiffener,Line,PlaneZone,ComponentProperty,ComponentSilkscreen,TearDrop*",
+      "G04 Layer Configs: 1,2,3,4,5,6,7,8,9,10,11,13,14,56*",
+      "G04 Copper Areas: 6*",
+      "%FSLAX45Y45*%",
+      "%MOMM*%"
+    ],
+    "contentsFile": "<build>/research/export-out/gerber/contents.txt"
+  },
+  "bom": {
+    "pcb": {
+      "csv": {
+        "path": "<build>/research\\export-out\\bom\\clean-led_bom_pcb.csv",
+        "bytes": 1888,
+        "utf16leBom": true,
+        "delimiter": "\t",
+        "columns": [
+          "No.",
+          "Quantity",
+          "Comment",
+          "Designator",
+          "Footprint",
+          "Value",
+          "Manufacturer Part",
+          "Manufacturer",
+          "Supplier Part",
+          "Supplier"
+        ],
+        "rows": [
+          {
+            "No.": "1",
+            "Quantity": "17",
+            "Comment": "CAP",
+            "Designator": "C1,C2,C3,C4,C5,C6,C7,C8,C10,C11,C12,C13,C14,C15,C16,C17,C18",
+            "Footprint": "C0603",
+            "Value": "",
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier Part": "",
+            "Supplier": ""
+          },
+          {
+            "No.": "2",
+            "Quantity": "1",
+            "Comment": "CAP",
+            "Designator": "C9",
+            "Footprint": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD_3",
+            "Value": "",
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier Part": "",
+            "Supplier": ""
+          },
+          {
+            "No.": "3",
+            "Quantity": "8",
+            "Comment": "WS2812B-V5",
+            "Designator": "D1,D2,D3,D4,D5,D6,D7,D8",
+            "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+            "Value": "",
+            "Manufacturer Part": "WS2812B-V5",
+            "Manufacturer": "",
+            "Supplier Part": "C691873",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "4",
+            "Quantity": "1",
+            "Comment": "TYPE-C-31-M-12",
+            "Designator": "J1",
+            "Footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+            "Value": "",
+            "Manufacturer Part": "TYPE-C-31-M-12",
+            "Manufacturer": "韩国韩荣",
+            "Supplier Part": "C165948",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "5",
+            "Quantity": "7",
+            "Comment": "RES",
+            "Designator": "R1,R2,R3,R4,R5,R6,R7",
+            "Footprint": "R0603",
+            "Value": "",
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier Part": "",
+            "Supplier": ""
+          },
+          {
+            "No.": "6",
+            "Quantity": "2",
+            "Comment": "TS-1187A-B-E-B",
+            "Designator": "SW1,SW2",
+            "Footprint": "SW-SMD_TS-1187A-B-E-B",
+            "Value": "",
+            "Manufacturer Part": "TS-1187A-B-E-B",
+            "Manufacturer": "XKB Connection(中国星坤)",
+            "Supplier Part": "C2885180",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "7",
+            "Quantity": "1",
+            "Comment": "2.4GHz",
+            "Designator": "U1",
+            "Footprint": "WIFIM-SMD_ESP32-S3-WROOM-1-N8",
+            "Value": "2.4GHz",
+            "Manufacturer Part": "ESP32-S3-WROOM-1-N8",
+            "Manufacturer": "ESPRESSIF(乐鑫)",
+            "Supplier Part": "C2913198",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "8",
+            "Quantity": "1",
+            "Comment": "AMS1117-3.3",
+            "Designator": "U2",
+            "Footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+            "Value": "",
+            "Manufacturer Part": "AMS1117-3.3",
+            "Manufacturer": "YONGYUTAI(永裕泰)",
+            "Supplier Part": "C2891839",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "9",
+            "Quantity": "1",
+            "Comment": "74AHCT1G125DBVRG4",
+            "Designator": "U3",
+            "Footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+            "Value": "",
+            "Manufacturer Part": "74AHCT1G125DBVRG4",
+            "Manufacturer": "TI(德州仪器)",
+            "Supplier Part": "C2676173",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "10",
+            "Quantity": "1",
+            "Comment": "USBLC6-2SC6",
+            "Designator": "U4",
+            "Footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+            "Value": "",
+            "Manufacturer Part": "USBLC6-2SC6",
+            "Manufacturer": "UMW(友台半导体)",
+            "Supplier Part": "C2687116",
+            "Supplier": "LCSC"
+          }
+        ]
+      },
+      "xlsx": {
+        "path": "<build>/research\\export-out\\bom\\clean-led_bom_pcb.xlsx",
+        "exists": true,
+        "bytes": 7603,
+        "sha256": "7e881e4ed45bc4af",
+        "kind": "zip/xlsx"
+      },
+      "errors": []
+    },
+    "sch": {
+      "csv": {
+        "path": "<build>/research\\export-out\\bom\\clean-led_bom_sch.csv",
+        "bytes": 1888,
+        "utf16leBom": true,
+        "delimiter": "\t",
+        "columns": [
+          "No.",
+          "Quantity",
+          "Comment",
+          "Designator",
+          "Footprint",
+          "Value",
+          "Manufacturer Part",
+          "Manufacturer",
+          "Supplier Part",
+          "Supplier"
+        ],
+        "rows": [
+          {
+            "No.": "1",
+            "Quantity": "17",
+            "Comment": "CAP",
+            "Designator": "C1,C2,C3,C4,C5,C6,C7,C8,C10,C11,C12,C13,C14,C15,C16,C17,C18",
+            "Footprint": "C0603",
+            "Value": "",
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier Part": "",
+            "Supplier": ""
+          },
+          {
+            "No.": "2",
+            "Quantity": "1",
+            "Comment": "CAP",
+            "Designator": "C9",
+            "Footprint": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD_3",
+            "Value": "",
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier Part": "",
+            "Supplier": ""
+          },
+          {
+            "No.": "3",
+            "Quantity": "8",
+            "Comment": "WS2812B-V5",
+            "Designator": "D1,D2,D3,D4,D5,D6,D7,D8",
+            "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+            "Value": "",
+            "Manufacturer Part": "WS2812B-V5",
+            "Manufacturer": "",
+            "Supplier Part": "C691873",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "4",
+            "Quantity": "1",
+            "Comment": "TYPE-C-31-M-12",
+            "Designator": "J1",
+            "Footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+            "Value": "",
+            "Manufacturer Part": "TYPE-C-31-M-12",
+            "Manufacturer": "韩国韩荣",
+            "Supplier Part": "C165948",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "5",
+            "Quantity": "7",
+            "Comment": "RES",
+            "Designator": "R1,R2,R3,R4,R5,R6,R7",
+            "Footprint": "R0603",
+            "Value": "",
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier Part": "",
+            "Supplier": ""
+          },
+          {
+            "No.": "6",
+            "Quantity": "2",
+            "Comment": "TS-1187A-B-E-B",
+            "Designator": "SW1,SW2",
+            "Footprint": "SW-SMD_TS-1187A-B-E-B",
+            "Value": "",
+            "Manufacturer Part": "TS-1187A-B-E-B",
+            "Manufacturer": "XKB Connection(中国星坤)",
+            "Supplier Part": "C2885180",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "7",
+            "Quantity": "1",
+            "Comment": "2.4GHz",
+            "Designator": "U1",
+            "Footprint": "WIFIM-SMD_ESP32-S3-WROOM-1-N8",
+            "Value": "2.4GHz",
+            "Manufacturer Part": "ESP32-S3-WROOM-1-N8",
+            "Manufacturer": "ESPRESSIF(乐鑫)",
+            "Supplier Part": "C2913198",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "8",
+            "Quantity": "1",
+            "Comment": "AMS1117-3.3",
+            "Designator": "U2",
+            "Footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+            "Value": "",
+            "Manufacturer Part": "AMS1117-3.3",
+            "Manufacturer": "YONGYUTAI(永裕泰)",
+            "Supplier Part": "C2891839",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "9",
+            "Quantity": "1",
+            "Comment": "74AHCT1G125DBVRG4",
+            "Designator": "U3",
+            "Footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+            "Value": "",
+            "Manufacturer Part": "74AHCT1G125DBVRG4",
+            "Manufacturer": "TI(德州仪器)",
+            "Supplier Part": "C2676173",
+            "Supplier": "LCSC"
+          },
+          {
+            "No.": "10",
+            "Quantity": "1",
+            "Comment": "USBLC6-2SC6",
+            "Designator": "U4",
+            "Footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+            "Value": "",
+            "Manufacturer Part": "USBLC6-2SC6",
+            "Manufacturer": "UMW(友台半导体)",
+            "Supplier Part": "C2687116",
+            "Supplier": "LCSC"
+          }
+        ]
+      },
+      "xlsx": {
+        "path": "<build>/research\\export-out\\bom\\clean-led_bom_sch.xlsx",
+        "exists": true,
+        "bytes": 7597,
+        "sha256": "89aa522b6e7efa86",
+        "kind": "zip/xlsx"
+      },
+      "errors": []
+    },
+    "errors": []
+  },
+  "pnp": {
+    "csv": {
+      "path": "<build>/research\\export-out\\pnp\\clean-led_pnp.csv",
+      "bytes": 11024,
+      "utf16leBom": true,
+      "delimiter": "\t",
+      "columns": [
+        "Designator",
+        "Device",
+        "Footprint",
+        "Mid X",
+        "Mid Y",
+        "Ref X",
+        "Ref Y",
+        "Pad X",
+        "Pad Y",
+        "Pins",
+        "Layer",
+        "Rotation",
+        "SMD",
+        "Comment",
+        "Value",
+        "Type",
+        "Supplier",
+        "Datasheet"
+      ],
+      "rowCount": 40,
+      "layerCounts": {
+        "T": 40
+      },
+      "rows": [
+        {
+          "Designator": "C1",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "15.5mm",
+          "Mid Y": "21.5mm",
+          "Ref X": "15.5mm",
+          "Ref Y": "21.5mm",
+          "Pad X": "14.8mm",
+          "Pad Y": "21.5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C2",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "40.5mm",
+          "Mid Y": "50.8mm",
+          "Ref X": "40.5mm",
+          "Ref Y": "50.8mm",
+          "Pad X": "39.8mm",
+          "Pad Y": "50.8mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C3",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "18mm",
+          "Mid Y": "21.5mm",
+          "Ref X": "18mm",
+          "Ref Y": "21.5mm",
+          "Pad X": "17.3mm",
+          "Pad Y": "21.5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C4",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "43.5mm",
+          "Mid Y": "44.5mm",
+          "Ref X": "43.5mm",
+          "Ref Y": "44.5mm",
+          "Pad X": "43.5mm",
+          "Pad Y": "43.8mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "90",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C5",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "43.5mm",
+          "Mid Y": "47.2mm",
+          "Ref X": "43.5mm",
+          "Ref Y": "47.2mm",
+          "Pad X": "43.5mm",
+          "Pad Y": "46.5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "90",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C6",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "5.2mm",
+          "Mid Y": "47mm",
+          "Ref X": "5.2mm",
+          "Ref Y": "47mm",
+          "Pad X": "5.2mm",
+          "Pad Y": "47.7mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "270",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C7",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "7.2mm",
+          "Mid Y": "47mm",
+          "Ref X": "7.2mm",
+          "Ref Y": "47mm",
+          "Pad X": "7.2mm",
+          "Pad Y": "47.7mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "270",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C8",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "4mm",
+          "Mid Y": "43.5mm",
+          "Ref X": "4mm",
+          "Ref Y": "43.5mm",
+          "Pad X": "3.3mm",
+          "Pad Y": "43.5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C9",
+          "Device": "CAP",
+          "Footprint": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD_3",
+          "Mid X": "20mm",
+          "Mid Y": "11.5mm",
+          "Ref X": "20mm",
+          "Ref Y": "11.5mm",
+          "Pad X": "17.33mm",
+          "Pad Y": "11.5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C10",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "34.5mm",
+          "Mid Y": "5mm",
+          "Ref X": "34.5mm",
+          "Ref Y": "5mm",
+          "Pad X": "33.8mm",
+          "Pad Y": "5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C11",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "42.5mm",
+          "Mid Y": "5mm",
+          "Ref X": "42.5mm",
+          "Ref Y": "5mm",
+          "Pad X": "41.8mm",
+          "Pad Y": "5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C12",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "50.5mm",
+          "Mid Y": "5mm",
+          "Ref X": "50.5mm",
+          "Ref Y": "5mm",
+          "Pad X": "49.8mm",
+          "Pad Y": "5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C13",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "58.5mm",
+          "Mid Y": "5mm",
+          "Ref X": "58.5mm",
+          "Ref Y": "5mm",
+          "Pad X": "57.8mm",
+          "Pad Y": "5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C14",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "66.5mm",
+          "Mid Y": "5mm",
+          "Ref X": "66.5mm",
+          "Ref Y": "5mm",
+          "Pad X": "65.8mm",
+          "Pad Y": "5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C15",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "74.5mm",
+          "Mid Y": "5mm",
+          "Ref X": "74.5mm",
+          "Ref Y": "5mm",
+          "Pad X": "73.8mm",
+          "Pad Y": "5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C16",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "82.5mm",
+          "Mid Y": "5mm",
+          "Ref X": "82.5mm",
+          "Ref Y": "5mm",
+          "Pad X": "81.8mm",
+          "Pad Y": "5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C17",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "90.5mm",
+          "Mid Y": "5mm",
+          "Ref X": "90.5mm",
+          "Ref Y": "5mm",
+          "Pad X": "89.8mm",
+          "Pad Y": "5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "C18",
+          "Device": "CAP",
+          "Footprint": "C0603",
+          "Mid X": "31mm",
+          "Mid Y": "14.5mm",
+          "Ref X": "31mm",
+          "Ref Y": "14.5mm",
+          "Pad X": "30.3mm",
+          "Pad Y": "14.5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "CAP",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "D1",
+          "Device": "WS2812B-V5",
+          "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+          "Mid X": "34mm",
+          "Mid Y": "9mm",
+          "Ref X": "34mm",
+          "Ref Y": "9mm",
+          "Pad X": "36.45mm",
+          "Pad Y": "7.35mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "180",
+          "SMD": "Yes",
+          "Comment": "WS2812B-V5",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "D2",
+          "Device": "WS2812B-V5",
+          "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+          "Mid X": "42mm",
+          "Mid Y": "9mm",
+          "Ref X": "42mm",
+          "Ref Y": "9mm",
+          "Pad X": "44.45mm",
+          "Pad Y": "7.35mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "180",
+          "SMD": "Yes",
+          "Comment": "WS2812B-V5",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "D3",
+          "Device": "WS2812B-V5",
+          "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+          "Mid X": "50mm",
+          "Mid Y": "9mm",
+          "Ref X": "50mm",
+          "Ref Y": "9mm",
+          "Pad X": "52.45mm",
+          "Pad Y": "7.35mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "180",
+          "SMD": "Yes",
+          "Comment": "WS2812B-V5",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "D4",
+          "Device": "WS2812B-V5",
+          "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+          "Mid X": "58mm",
+          "Mid Y": "9mm",
+          "Ref X": "58mm",
+          "Ref Y": "9mm",
+          "Pad X": "60.45mm",
+          "Pad Y": "7.35mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "180",
+          "SMD": "Yes",
+          "Comment": "WS2812B-V5",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "D5",
+          "Device": "WS2812B-V5",
+          "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+          "Mid X": "66mm",
+          "Mid Y": "9mm",
+          "Ref X": "66mm",
+          "Ref Y": "9mm",
+          "Pad X": "68.45mm",
+          "Pad Y": "7.35mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "180",
+          "SMD": "Yes",
+          "Comment": "WS2812B-V5",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "D6",
+          "Device": "WS2812B-V5",
+          "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+          "Mid X": "74mm",
+          "Mid Y": "9mm",
+          "Ref X": "74mm",
+          "Ref Y": "9mm",
+          "Pad X": "76.45mm",
+          "Pad Y": "7.35mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "180",
+          "SMD": "Yes",
+          "Comment": "WS2812B-V5",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "D7",
+          "Device": "WS2812B-V5",
+          "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+          "Mid X": "82mm",
+          "Mid Y": "9mm",
+          "Ref X": "82mm",
+          "Ref Y": "9mm",
+          "Pad X": "84.45mm",
+          "Pad Y": "7.35mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "180",
+          "SMD": "Yes",
+          "Comment": "WS2812B-V5",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "D8",
+          "Device": "WS2812B-V5",
+          "Footprint": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B",
+          "Mid X": "90mm",
+          "Mid Y": "9mm",
+          "Ref X": "90mm",
+          "Ref Y": "9mm",
+          "Pad X": "92.45mm",
+          "Pad Y": "7.35mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "180",
+          "SMD": "Yes",
+          "Comment": "WS2812B-V5",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "J1",
+          "Device": "TYPE-C-31-M-12",
+          "Footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+          "Mid X": "5.22mm",
+          "Mid Y": "20mm",
+          "Ref X": "5.22mm",
+          "Ref Y": "20mm",
+          "Pad X": "6.926mm",
+          "Pad Y": "15.675mm",
+          "Pins": "16",
+          "Layer": "T",
+          "Rotation": "270",
+          "SMD": "No",
+          "Comment": "TYPE-C-31-M-12",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": "https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html"
+        },
+        {
+          "Designator": "R1",
+          "Device": "RES",
+          "Footprint": "R0603",
+          "Mid X": "6mm",
+          "Mid Y": "44.5mm",
+          "Ref X": "6mm",
+          "Ref Y": "44.5mm",
+          "Pad X": "6mm",
+          "Pad Y": "45.253mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "270",
+          "SMD": "Yes",
+          "Comment": "RES",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "R2",
+          "Device": "RES",
+          "Footprint": "R0603",
+          "Mid X": "34mm",
+          "Mid Y": "31.5mm",
+          "Ref X": "34mm",
+          "Ref Y": "31.5mm",
+          "Pad X": "33.247mm",
+          "Pad Y": "31.5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "RES",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "R3",
+          "Device": "RES",
+          "Footprint": "R0603",
+          "Mid X": "7mm",
+          "Mid Y": "30.35mm",
+          "Ref X": "7mm",
+          "Ref Y": "30.35mm",
+          "Pad X": "6.247mm",
+          "Pad Y": "30.35mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "RES",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "R4",
+          "Device": "RES",
+          "Footprint": "R0603",
+          "Mid X": "7mm",
+          "Mid Y": "31.65mm",
+          "Ref X": "7mm",
+          "Ref Y": "31.65mm",
+          "Pad X": "6.247mm",
+          "Pad Y": "31.65mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "RES",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "R5",
+          "Device": "RES",
+          "Footprint": "R0603",
+          "Mid X": "10.5mm",
+          "Mid Y": "13.2mm",
+          "Ref X": "10.5mm",
+          "Ref Y": "13.2mm",
+          "Pad X": "9.747mm",
+          "Pad Y": "13.2mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "RES",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "R6",
+          "Device": "RES",
+          "Footprint": "R0603",
+          "Mid X": "10.5mm",
+          "Mid Y": "11.4mm",
+          "Ref X": "10.5mm",
+          "Ref Y": "11.4mm",
+          "Pad X": "9.747mm",
+          "Pad Y": "11.4mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "RES",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "R7",
+          "Device": "RES",
+          "Footprint": "R0603",
+          "Mid X": "30mm",
+          "Mid Y": "12.5mm",
+          "Ref X": "30mm",
+          "Ref Y": "12.5mm",
+          "Pad X": "29.247mm",
+          "Pad Y": "12.5mm",
+          "Pins": "2",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "RES",
+          "Value": "",
+          "Type": "",
+          "Supplier": "",
+          "Datasheet": ""
+        },
+        {
+          "Designator": "SW1",
+          "Device": "TS-1187A-B-E-B",
+          "Footprint": "SW-SMD_TS-1187A-B-E-B",
+          "Mid X": "40mm",
+          "Mid Y": "27mm",
+          "Ref X": "40mm",
+          "Ref Y": "27mm",
+          "Pad X": "37mm",
+          "Pad Y": "28.87mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "TS-1187A-B-E-B",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": "https://item.szlcsc.com/datasheet/TS-1187A-B-E-B/3095672.html"
+        },
+        {
+          "Designator": "SW2",
+          "Device": "TS-1187A-B-E-B",
+          "Footprint": "SW-SMD_TS-1187A-B-E-B",
+          "Mid X": "3.9mm",
+          "Mid Y": "39.5mm",
+          "Ref X": "3.9mm",
+          "Ref Y": "39.5mm",
+          "Pad X": "0.9mm",
+          "Pad Y": "41.37mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "TS-1187A-B-E-B",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": "https://item.szlcsc.com/datasheet/TS-1187A-B-E-B/3095672.html"
+        },
+        {
+          "Designator": "U1",
+          "Device": "ESP32-S3-WROOM-1-N8",
+          "Footprint": "WIFIM-SMD_ESP32-S3-WROOM-1-N8",
+          "Mid X": "18mm",
+          "Mid Y": "37.93mm",
+          "Ref X": "18mm",
+          "Ref Y": "37.93mm",
+          "Pad X": "9.1mm",
+          "Pad Y": "46.885mm",
+          "Pins": "49",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "2.4GHz",
+          "Value": "2.4GHz",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": "https://item.szlcsc.com/datasheet/ESP32-S3-WROOM-1-N8/3198296.html"
+        },
+        {
+          "Designator": "U2",
+          "Device": "AMS1117-3.3",
+          "Footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+          "Mid X": "37mm",
+          "Mid Y": "46mm",
+          "Ref X": "37mm",
+          "Ref Y": "46mm",
+          "Pad X": "39.97mm",
+          "Pad Y": "43.7mm",
+          "Pins": "4",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "AMS1117-3.3",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": "https://item.szlcsc.com/datasheet/AMS1117-3.3/3119758.html"
+        },
+        {
+          "Designator": "U3",
+          "Device": "74AHCT1G125DBVRG4",
+          "Footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+          "Mid X": "27.5mm",
+          "Mid Y": "12mm",
+          "Ref X": "27.5mm",
+          "Ref Y": "12mm",
+          "Pad X": "26.55mm",
+          "Pad Y": "10.9mm",
+          "Pins": "5",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "74AHCT1G125DBVRG4",
+          "Value": "",
+          "Type": "",
+          "Supplier": "LCSC",
+          "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/sn74ahct1g125.pdf"
+        },
+        {
+          "Designator": "U4",
+          "Device": "USBLC6-2SC6",
+          "Footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+          "Mid X": "11.5mm",
+          "Mid Y": "17mm",
+          "Ref X": "11.5mm",
+          "Ref Y": "17mm",
+          "Pad X": "10.55mm",
+          "Pad Y": "15.851mm",
+          "Pins": "6",
+          "Layer": "T",
+          "Rotation": "0",
+          "SMD": "Yes",
+          "Comment": "USBLC6-2SC6",
+          "Value": "",
+          "Type": "ESD",
+          "Supplier": "LCSC",
+          "Datasheet": "https://item.szlcsc.com/datasheet/USBLC6-2SC6/2790619.html"
+        }
+      ]
+    },
+    "xlsx": {
+      "path": "<build>/research\\export-out\\pnp\\clean-led_pnp.xlsx",
+      "exists": true,
+      "bytes": 10087,
+      "sha256": "3167be87aa2cf3f9",
+      "kind": "zip/xlsx"
+    },
+    "jlcCpl": {
+      "path": "<build>/research\\export-out\\pnp\\clean-led_cpl_jlc.csv",
+      "bytes": 1719,
+      "columns": [
+        "Designator",
+        "Val",
+        "Package",
+        "Mid X",
+        "Mid Y",
+        "Rotation",
+        "Layer"
+      ]
+    },
+    "errors": []
+  },
+  "pcbInfo": {
+    "file": "<build>/research/export-out/pcb-info.txt",
+    "text": "工程标题: \t\tclean-led\r\n板子标题: \t\tBoard1\r\nPCB 标题: \t\tPCB1\r\n时间: \t\t2026-12-21 19:20:54\r\n\r\n板子尺寸: \t\t3937mil x 2165mil\r\n板子面积: \t\t...\r\n铜箔面积: \t\t顶层 ... 利用率 ...\r\n露铜面积: \t\t总计 ... 利用率 ...\r\n层: \t\t总计 22, 铜箔层 2\r\n\r\n器件: \t\t9\r\n封装: \t\t10\r\n元件: \t\t总计 40,顶层 40,底层 0\r\n焊盘: \t\t总计 170, 顶面表贴 166,底面表贴 0,金属化孔 4, 非金属化孔 0\r\n网络: \t\t总计 21, 未布线 0\r\n测试点: \t\t网络总数 21, 有测试点的网络 0, 测试点覆盖率 0%\r\n \t\t总计 0, 顶面测试点 0, 底面测试点 0\r\n\r\n挖槽区域: \t\t2\r\n过孔: \t\t总计 49, 通孔 49, 盲埋孔 0\r\n铺铜区域: \t\t6\r\n导线长度: \t\t24887.8mil\r\n\r\n",
+    "errors": []
+  },
+  "screenshots": {
+    "top": {
+      "path": "<build>/research\\export-out\\screenshots\\pcb-top.png",
+      "exists": true,
+      "bytes": 144076,
+      "sha256": "f9fe8b5f7664caae",
+      "image": {
+        "width": 1067,
+        "height": 915
+      },
+      "errors": []
+    },
+    "bottomLayers": {
+      "path": "<build>/research\\export-out\\screenshots\\pcb-bottom-layers-topdown.png",
+      "exists": true,
+      "bytes": 72877,
+      "sha256": "272a20790e21c6fa",
+      "image": {
+        "width": 1067,
+        "height": 915
+      },
+      "layerHide": true,
+      "layerRestore": true,
+      "errors": []
+    },
+    "preview2d": {
+      "path": "<build>/research\\export-out\\screenshots\\pcb-2d-preview.png",
+      "exists": true,
+      "bytes": 247722,
+      "sha256": "d620339f4fa0ceff",
+      "image": {
+        "width": 2160,
+        "height": 1852
+      }
+    },
+    "preview3d": {
+      "engine": {
+        "engine": "webgpu",
+        "fps": 1,
+        "ptNum": 10065
+      },
+      "errors": [],
+      "cameraBefore": {
+        "position": {
+          "x": 1968.5,
+          "y": -5275.646938215365,
+          "z": 6389.638078840364
+        },
+        "target": {
+          "x": 1968.5,
+          "y": 1082.5,
+          "z": 31.491140624999996
+        },
+        "up": {
+          "x": 0,
+          "y": 0.7071067811865475,
+          "z": 0.7071067811865476
+        },
+        "scale": 0.24522816418258894,
+        "isOrth": false
+      },
+      "top": {
+        "path": "<build>/research\\export-out\\screenshots\\pcb-3d-top.png",
+        "exists": true,
+        "bytes": 356786,
+        "sha256": "608845b0609d7c10",
+        "image": {
+          "width": 2160,
+          "height": 1852
+        }
+      },
+      "bottom": {
+        "path": "<build>/research\\export-out\\screenshots\\pcb-3d-bottom.png",
+        "exists": true,
+        "bytes": 149780,
+        "sha256": "4f837da81e5f2c07",
+        "image": {
+          "width": 2160,
+          "height": 1852
+        }
+      }
+    }
+  },
+  "warnings": [],
+  "finishedAt": "2026-12-21T11:21:47.226Z",
+  "totalMs": 84196,
+  "session": {
+    "opened": 1,
+    "keptOpen": false
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "tool": "jlc-pcb-route",
+  "format": "jlc-pcb-route/routed/1",
+  "generatedAt": "2026-12-21T04:57:55.888Z",
+  "style": "chamfered",
+  "meta": {
+    "name": "10-bottom-layer-hs",
+    "title": "高速/电源也可放底层：底层焊盘 0 过孔走底层",
+    "units": "mil",
+    "board": {
+      "width": 1400,
+      "height": 900,
+      "layers": 2,
+      "keepouts": []
+    }
+  },
+  "plan": {
+    "name": "高速/电源也可放底层：底层焊盘 0 过孔走底层",
+    "style": "chamfered",
+    "incompleteNets": [],
+    "routes": [
+      {
+        "id": "pair1",
+        "net": "HS",
+        "from": "A.1",
+        "to": "B.1"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "net": "HS",
+      "layer": 2,
+      "width": 12,
+      "points": [
+        [
+          250,
+          300
+        ],
+        [
+          284.14,
+          334.14
+        ],
+        [
+          284.14,
+          565.86
+        ],
+        [
+          309.14,
+          590.86
+        ],
+        [
+          790.86,
+          590.86
+        ],
+        [
+          850,
+          650
+        ]
+      ],
+      "route": "pair1"
+    }
+  ],
+  "vias": [],
+  "routes": [
+    {
+      "id": "pair1",
+      "net": "HS",
+      "class": "high_speed",
+      "from": "A.1",
+      "to": "B.1",
+      "fromPoint": [
+        250,
+        300
+      ],
+      "toPoint": [
+        850,
+        650
+      ],
+      "relation": {
+        "dx": 600,
+        "dy": 350,
+        "dist": 694.62,
+        "axis": "diagonal",
+        "relation": "diagonal",
+        "quadrant": "NE",
+        "delta": {
+          "x": 600,
+          "y": 350
+        },
+        "is45": false,
+        "exits": {
+          "from": "NE",
+          "to": "SW"
+        },
+        "facing": {
+          "from": 0.97,
+          "to": 0.97
+        },
+        "recommended": [
+          "H45",
+          "H45V",
+          "V45",
+          "V45H",
+          "V45H45V",
+          "H45V45H",
+          "L_VH",
+          "L_HV"
+        ],
+        "direction": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "pattern": "C-VV",
+      "layer": 2,
+      "width": 12,
+      "length": 880.71,
+      "bends": {
+        "45": 4,
+        "90": 0,
+        "135": 0,
+        "other": 0
+      },
+      "viaCount": 0,
+      "vias": [],
+      "escape": {
+        "from": {
+          "dir": "NE",
+          "extra": 20
+        },
+        "to": {
+          "dir": "SW",
+          "extra": 20
+        }
+      },
+      "layerPaths": [
+        {
+          "layer": 2,
+          "points": [
+            [
+              250,
+              300
+            ],
+            [
+              284.14,
+              334.14
+            ],
+            [
+              284.14,
+              565.86
+            ],
+            [
+              309.14,
+              590.86
+            ],
+            [
+              790.86,
+              590.86
+            ],
+            [
+              850,
+              650
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          250,
+          300
+        ],
+        [
+          284.14,
+          334.14
+        ],
+        [
+          284.14,
+          565.86
+        ],
+        [
+          309.14,
+          590.86
+        ],
+        [
+          790.86,
+          590.86
+        ],
+        [
+          850,
+          650
+        ]
+      ],
+      "cost": 909.71,
+      "style": "chamfered",
+      "exception": null,
+      "policy": {
+        "class": "high_speed",
+        "layerPolicy": "outer",
+        "preferLayer": 1,
+        "maxVias": 0,
+        "allowedLayers": [
+          2
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

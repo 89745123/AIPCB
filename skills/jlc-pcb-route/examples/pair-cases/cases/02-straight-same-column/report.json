@@ -1,0 +1,197 @@
+{
+  "tool": "jlc-pcb-route",
+  "format": "jlc-pcb-route/report/1",
+  "generatedAt": "2026-12-21T04:57:55.554Z",
+  "title": "同列直连（straight-V）",
+  "input": {
+    "name": "02-straight-same-column",
+    "file": null,
+    "width": 1400,
+    "height": 900,
+    "layers": 2
+  },
+  "plan": {
+    "name": "同列直连（straight-V）",
+    "file": null,
+    "style": "chamfered",
+    "incompleteNets": []
+  },
+  "ok": true,
+  "summary": {
+    "routes": 1,
+    "failed": 0,
+    "tracks": 1,
+    "vias": 0,
+    "length": 500,
+    "bends": {
+      "45": 0,
+      "90": 0,
+      "135": 0
+    },
+    "byClass": {
+      "signal": {
+        "routes": 1,
+        "length": 500,
+        "vias": 0,
+        "b90": 0,
+        "b45": 0
+      }
+    },
+    "byPattern": {
+      "straight-V": 1
+    },
+    "byRelation": {
+      "same-column": 1
+    },
+    "byLayer": {
+      "1": 500
+    },
+    "verification": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "exceptions": 0
+    }
+  },
+  "verification": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "exceptions": [],
+    "connectivity": {
+      "SIG": {
+        "status": "connected",
+        "pads": 2,
+        "groups": 1,
+        "groupDetail": [
+          [
+            "A.1",
+            "B.1"
+          ]
+        ],
+        "tracks": 1,
+        "vias": 0,
+        "exempt": false
+      }
+    },
+    "policy": {
+      "highSpeedOuter": true,
+      "powerOuter": true,
+      "exceptions": [],
+      "byClass": {
+        "signal": 1
+      },
+      "layers": {}
+    },
+    "requiredNets": [
+      "SIG"
+    ],
+    "incompleteNets": []
+  },
+  "routes": [
+    {
+      "id": "pair1",
+      "net": "SIG",
+      "class": "signal",
+      "from": "A.1",
+      "to": "B.1",
+      "fromPoint": [
+        700,
+        220
+      ],
+      "toPoint": [
+        700,
+        720
+      ],
+      "relation": {
+        "dx": 0,
+        "dy": 500,
+        "dist": 500,
+        "axis": "vertical",
+        "relation": "same-column",
+        "quadrant": "N",
+        "delta": {
+          "x": 0,
+          "y": 500
+        },
+        "is45": false,
+        "exits": {
+          "from": "N",
+          "to": "S"
+        },
+        "facing": {
+          "from": 1,
+          "to": 1
+        },
+        "recommended": [
+          "straight"
+        ],
+        "direction": {
+          "x": 0,
+          "y": 1
+        }
+      },
+      "pattern": "straight-V",
+      "layer": 1,
+      "width": 10,
+      "length": 500,
+      "bends": {
+        "45": 0,
+        "90": 0,
+        "135": 0,
+        "other": 0
+      },
+      "viaCount": 0,
+      "vias": [],
+      "escape": {
+        "from": {
+          "dir": "N",
+          "extra": 20
+        },
+        "to": {
+          "dir": "S",
+          "extra": 20
+        }
+      },
+      "layerPaths": [
+        {
+          "layer": 1,
+          "points": [
+            [
+              700,
+              220
+            ],
+            [
+              700,
+              720
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          700,
+          220
+        ],
+        [
+          700,
+          720
+        ]
+      ],
+      "cost": 500,
+      "style": "chamfered",
+      "exception": null,
+      "policy": {
+        "class": "signal",
+        "layerPolicy": "any",
+        "preferLayer": 1,
+        "maxVias": 4,
+        "allowedLayers": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "电源线加宽（40 mil，顶层优先，45° 过渡）",
+  "style": "chamfered",
+  "routes": [
+    {
+      "id": "pair1",
+      "net": "5V",
+      "from": "A.1",
+      "to": "B.1"
+    }
+  ]
+}

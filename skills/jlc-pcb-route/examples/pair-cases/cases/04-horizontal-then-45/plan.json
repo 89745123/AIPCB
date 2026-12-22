@@ -1,0 +1,23 @@
+{
+  "name": "先水平拉出 + 一个 45° 倒角 + 竖走（C-HV）",
+  "style": "chamfered",
+  "routes": [
+    {
+      "id": "pair1",
+      "net": "SIG",
+      "from": "A.1",
+      "to": "B.1",
+      "pattern": "C-HV",
+      "escape": {
+        "from": {
+          "dir": "E",
+          "extra": 20
+        },
+        "to": {
+          "dir": "S",
+          "extra": 20
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "高速/电源也可放底层：底层焊盘 0 过孔走底层",
+  "style": "chamfered",
+  "routes": [
+    {
+      "id": "pair1",
+      "net": "HS",
+      "from": "A.1",
+      "to": "B.1"
+    }
+  ]
+}

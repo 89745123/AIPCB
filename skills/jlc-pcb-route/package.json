@@ -1,0 +1,30 @@
+{
+  "name": "jlc-pcb-route",
+  "version": "1.0.0",
+  "description": "Two-point PCB routing skill for JLCEDA / EasyEDA Pro: extract two-pad relation, pull short escape stubs, route the chamfered default style (long H/V runs + short 45° corner cuts, 45° pad fan-out, waypoints auto-chamfered), vias only when needed, keep high-speed/power on outer layers, verify and render (review + EDA-style preview).",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "jlc-pcb-route": "scripts/route.js"
+  },
+  "scripts": {
+    "test": "node tests/run.js",
+    "demo": "node scripts/demo.js --out examples/pair-cases",
+    "board": "node scripts/route.js run --input examples/esp32s3-led/input.json --plan examples/esp32s3-led/plan.json --out examples/esp32s3-led/routed.json --report examples/esp32s3-led/report.json --png --svg",
+    "render:board": "python scripts/render_board.py --input examples/esp32s3-led/input.json --routed examples/esp32s3-led/routed.json --out examples/esp32s3-led/board.png --svg examples/esp32s3-led/board.svg",
+    "render:eda": "python scripts/render_eda.py --input examples/esp32s3-led/input.json --routed examples/esp32s3-led/routed.json --out examples/esp32s3-led/board-eda.png",
+    "render:cases": "python scripts/render_cases.py --dir examples/pair-cases/cases --out examples/pair-cases/contact-sheet.png"
+  },
+  "keywords": [
+    "pcb",
+    "routing",
+    "eda",
+    "easyeda",
+    "jlc",
+    "45-degree",
+    "skill"
+  ]
+}

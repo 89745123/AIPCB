@@ -1,0 +1,259 @@
+{
+  "tool": "jlc-pcb-route",
+  "format": "jlc-pcb-route/routed/1",
+  "generatedAt": "2026-12-21T04:57:55.865Z",
+  "style": "chamfered",
+  "meta": {
+    "name": "07-escape-blocked",
+    "title": "默认拉出方向被挡：拉出后打过孔到底层直穿（via jump）",
+    "units": "mil",
+    "board": {
+      "width": 1400,
+      "height": 900,
+      "layers": 2,
+      "keepouts": []
+    }
+  },
+  "plan": {
+    "name": "默认拉出方向被挡：拉出后打过孔到底层直穿（via jump）",
+    "style": "chamfered",
+    "incompleteNets": [],
+    "routes": [
+      {
+        "id": "pair1",
+        "net": "SIG",
+        "from": "A.1",
+        "to": "B.1"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "net": "SIG",
+      "layer": 1,
+      "width": 10,
+      "points": [
+        [
+          280,
+          450
+        ],
+        [
+          300,
+          470
+        ]
+      ],
+      "route": "pair1"
+    },
+    {
+      "net": "SIG",
+      "layer": 2,
+      "width": 10,
+      "points": [
+        [
+          300,
+          470
+        ],
+        [
+          1030,
+          470
+        ]
+      ],
+      "route": "pair1"
+    },
+    {
+      "net": "SIG",
+      "layer": 1,
+      "width": 10,
+      "points": [
+        [
+          1030,
+          470
+        ],
+        [
+          1050,
+          450
+        ]
+      ],
+      "route": "pair1"
+    }
+  ],
+  "vias": [
+    {
+      "net": "SIG",
+      "at": [
+        300,
+        470
+      ],
+      "diameter": 24,
+      "drill": 12,
+      "route": "pair1"
+    },
+    {
+      "net": "SIG",
+      "at": [
+        1030,
+        470
+      ],
+      "diameter": 24,
+      "drill": 12,
+      "route": "pair1"
+    }
+  ],
+  "routes": [
+    {
+      "id": "pair1",
+      "net": "SIG",
+      "class": "signal",
+      "from": "A.1",
+      "to": "B.1",
+      "fromPoint": [
+        280,
+        450
+      ],
+      "toPoint": [
+        1050,
+        450
+      ],
+      "relation": {
+        "dx": 770,
+        "dy": 0,
+        "dist": 770,
+        "axis": "horizontal",
+        "relation": "same-row",
+        "quadrant": "E",
+        "delta": {
+          "x": 770,
+          "y": 0
+        },
+        "is45": false,
+        "exits": {
+          "from": "NE",
+          "to": "NW"
+        },
+        "facing": {
+          "from": 0.71,
+          "to": 0.71
+        },
+        "recommended": [
+          "straight"
+        ],
+        "direction": {
+          "x": 1,
+          "y": 0
+        }
+      },
+      "pattern": "straight-H",
+      "layer": 2,
+      "width": 10,
+      "length": 786.57,
+      "bends": {
+        "45": 0,
+        "90": 0,
+        "135": 0,
+        "other": 0
+      },
+      "viaCount": 2,
+      "vias": [
+        [
+          300,
+          470
+        ],
+        [
+          1030,
+          470
+        ]
+      ],
+      "escape": {
+        "from": {
+          "dir": "NE",
+          "extra": 0
+        },
+        "to": {
+          "dir": "NW",
+          "extra": 0
+        }
+      },
+      "layerPaths": [
+        {
+          "layer": 1,
+          "points": [
+            [
+              280,
+              450
+            ],
+            [
+              300,
+              470
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "points": [
+            [
+              300,
+              470
+            ],
+            [
+              1030,
+              470
+            ]
+          ]
+        },
+        {
+          "layer": 1,
+          "points": [
+            [
+              1030,
+              470
+            ],
+            [
+              1050,
+              450
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          280,
+          450
+        ],
+        [
+          300,
+          470
+        ],
+        [
+          300,
+          470
+        ],
+        [
+          1030,
+          470
+        ],
+        [
+          1030,
+          470
+        ],
+        [
+          1050,
+          450
+        ]
+      ],
+      "cost": 910.57,
+      "style": "chamfered",
+      "exception": null,
+      "policy": {
+        "class": "signal",
+        "layerPolicy": "any",
+        "preferLayer": 1,
+        "maxVias": 4,
+        "allowedLayers": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

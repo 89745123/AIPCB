@@ -1,0 +1,155 @@
+{
+  "tool": "jlc-pcb-route",
+  "format": "jlc-pcb-route/routed/1",
+  "generatedAt": "2026-12-21T04:57:55.554Z",
+  "style": "chamfered",
+  "meta": {
+    "name": "02-straight-same-column",
+    "title": "同列直连（straight-V）",
+    "units": "mil",
+    "board": {
+      "width": 1400,
+      "height": 900,
+      "layers": 2,
+      "keepouts": []
+    }
+  },
+  "plan": {
+    "name": "同列直连（straight-V）",
+    "style": "chamfered",
+    "incompleteNets": [],
+    "routes": [
+      {
+        "id": "pair1",
+        "net": "SIG",
+        "from": "A.1",
+        "to": "B.1"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "net": "SIG",
+      "layer": 1,
+      "width": 10,
+      "points": [
+        [
+          700,
+          220
+        ],
+        [
+          700,
+          720
+        ]
+      ],
+      "route": "pair1"
+    }
+  ],
+  "vias": [],
+  "routes": [
+    {
+      "id": "pair1",
+      "net": "SIG",
+      "class": "signal",
+      "from": "A.1",
+      "to": "B.1",
+      "fromPoint": [
+        700,
+        220
+      ],
+      "toPoint": [
+        700,
+        720
+      ],
+      "relation": {
+        "dx": 0,
+        "dy": 500,
+        "dist": 500,
+        "axis": "vertical",
+        "relation": "same-column",
+        "quadrant": "N",
+        "delta": {
+          "x": 0,
+          "y": 500
+        },
+        "is45": false,
+        "exits": {
+          "from": "N",
+          "to": "S"
+        },
+        "facing": {
+          "from": 1,
+          "to": 1
+        },
+        "recommended": [
+          "straight"
+        ],
+        "direction": {
+          "x": 0,
+          "y": 1
+        }
+      },
+      "pattern": "straight-V",
+      "layer": 1,
+      "width": 10,
+      "length": 500,
+      "bends": {
+        "45": 0,
+        "90": 0,
+        "135": 0,
+        "other": 0
+      },
+      "viaCount": 0,
+      "vias": [],
+      "escape": {
+        "from": {
+          "dir": "N",
+          "extra": 20
+        },
+        "to": {
+          "dir": "S",
+          "extra": 20
+        }
+      },
+      "layerPaths": [
+        {
+          "layer": 1,
+          "points": [
+            [
+              700,
+              220
+            ],
+            [
+              700,
+              720
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          700,
+          220
+        ],
+        [
+          700,
+          720
+        ]
+      ],
+      "cost": 500,
+      "style": "chamfered",
+      "exception": null,
+      "policy": {
+        "class": "signal",
+        "layerPolicy": "any",
+        "preferLayer": 1,
+        "maxVias": 4,
+        "allowedLayers": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "failures": []
+}
