@@ -1,0 +1,39 @@
+=== 1) pke build --schematic-only --force (no block page) ===
+  lint L010: wire endpoint 540,365 touches nothing
+  lint L010: wire endpoint 540,275 touches nothing
+lint score 82/100 (0 error(s), 44 warning(s))
+sch drc (client): 0 fatal / 0 error / 1 warn
+  sch drc warn CHECKFLOATPIN: D8.2
+clean-led.eprj3 at <temporary-build-dir> — 40 components, 206 wire segments, lint 82/100.
+=== 2) pke merge-block ===
+    }
+  ],
+  "replaced": false,
+  "patched": {
+    "owner": 2,
+    "client": 3,
+    "schematicRefs": 1,
+    "metaZ": true
+  }
+}
+=== 3) pke build --schematic-only --force again ===
+  lint L010: wire endpoint 540,275 touches nothing
+lint score 82/100 (0 error(s), 44 warning(s))
+sch drc (client): 0 fatal / 0 error / 1 warn
+  sch drc warn CHECKFLOATPIN: D8.2
+clean-led.eprj3 at <temporary-build-dir> — 40 components, 206 wire segments, lint 82/100.
+pke build: preserved extra page(s): SYSTEM@0.5
+=== 4) audit + manifest ===
+ERROR L-ONPART [5_LED_CHAIN]: label "LED_SIG6" at 630,500 sits on part val:D6
+ERROR L-ONPART [5_LED_CHAIN]: label "LED_SIG7" at 630,440 sits on part val:D7
+audit: FAILED (57 error(s), 0 warning(s))
+=== 5) pke clean after rebuild (post-build workflow) ===
+clean exit=0
+sheet 4_LED_SHIFT: nets=5 chains=8 printedLabels=4 ports=2 flags=2
+sheet 5_LED_CHAIN: nets=10 chains=10 printedLabels=7 ports=1 flags=2
+sheet SYSTEM: nets=0 chains=0 printedLabels=0 ports=0 flags=0
+audit: OK (55 printed label(s), 8 port(s), 0 error(s), 0 warning(s))
+=== 6) manifest pages + SYSTEM exists after --force rebuild ===
+pages ["SYSTEM@0.5","1_USB_IN@1","2_LDO_3V3@1.2","3_MCU@1.4","4_LED_SHIFT@1.6","5_LED_CHAIN@1.8"]
+SYSTEM file true
+NOTE: 步骤 4 的 audit 是 build 刚结束、尚未 clean 的状态（默认工作流 build→clean→audit）；步骤 5 clean 后 audit OK，SYSTEM@0.5 保留。
