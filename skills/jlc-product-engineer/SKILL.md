@@ -1,11 +1,13 @@
 ---
 name: jlc-product-engineer
-description: 面向嘉立创EDA专业版（EasyEDA Pro）的完整硬件产品工程 Skill：按阶段门禁完成需求澄清、团队协作确认、器件选型、系统框图、详细原理图、PCB、BOM/制造文件和增量改版；原理图默认使用「短桩 + 标签」干净走线（端口贴脚直连、短 tie/stub、同网多标签分散不叠放、电源符号、可选总线），支持标签审计、SHORT 接口映射、遮挡调整与客户端复核。Use when the user asks to plan or build a complete JLCEDA/EasyEDA Pro hardware project, create or revise an .eprj3 schematic/project, select parts, draw a system block diagram, coordinate a team, or complains about long/U-shaped wires, too many wires or junction dots, stacked/overlapping/duplicate net labels, missing block frames, SHORT net-tie interface maps, label occlusion, or incremental revisions.
+description: 面向嘉立创EDA专业版（EasyEDA Pro）的完整硬件产品工程 Skill：按阶段门禁完成需求澄清、团队协作确认、器件选型、系统框图、详细原理图、PCB、BOM/制造文件和增量改版；原理图默认使用「短桩 + 标签」干净走线（端口贴脚直连、短 tie/stub、同网多标签分散不叠放、电源符号、可选总线），支持标签审计、SHORT 接口映射、遮挡调整与客户端复核。Use when the user asks to plan or build a complete JLCEDA/EasyEDA Pro hardware project, create or revise an .eprj3 schematic/project, select parts, draw a system block diagram, coordinate a team, or complains about long/U-shaped wires, too many wires or junction dots, stacked/overlapping/duplicate net labels, missing block frames, SHORT net-tie interface maps, label occlusion, or incremental revisions. 当用户说「许愿一块…」时，也使用本技能，从需求澄清开始走完整产品工程流程。
 ---
 
 # 嘉立创产品工程师（完整工程 Skill）
 
 本 skill 把嘉立创EDA专业版 `.eprj3` 产品工程做成有**顺序门禁**的流程：需求未确认不选型，选型未确认不画框图，框图未确认不进入详细原理图，验证未通过不交付。它复用环境中已安装的 `easyeda-eprj3`、`easyeda-cli` 工具链；需求/选型账本、版式规则、干净走线、框图渲染和检查由本 skill 本地代码负责。
+
+当用户说「许愿一块…」时，视为发起完整产品工程请求：从阶段 0 的需求澄清开始，不跳过阶段门禁。
 
 原理图默认使用 **“短桩 + 标签”**：
 

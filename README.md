@@ -22,6 +22,16 @@
 | `skills/jlc-pcb-route/` | 1.0.0 | **两点 PCB 布线 Skill**：两点关系 → 短 escape / 45° 扇出 → chamfered 长竖/长横+短 45° 倒角 / waypoints 自动倒角 → 必要时焊盘出口 via；校验、报告与审核/EDA 风格渲染 | `scripts/route.js` |
 | `skills/jlc-schematic/` | 1.0.0 | **轻量标准原理图 Skill**：只做通用标准原理图绘制 | `scripts/schematic.js` |
 
+## 最短使用方式：许愿一块
+
+在已安装并启用本仓库 Skill 的 Agent 对话中，直接说：
+
+```text
+许愿一块 ESP32-S3 灯板。
+```
+
+`jlc-product-engineer` 会把它当作完整产品工程请求，从需求澄清开始推进，不需要再写技能名或“从需求开始”。
+
 ## 干净走线 + 干净标签
 
 针对 AI 原理图常见问题，完整产品工程 Skill 默认采用以下画法：
