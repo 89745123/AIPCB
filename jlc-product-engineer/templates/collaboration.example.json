@@ -1,0 +1,83 @@
+{
+  "enabled": true,
+  "mode": "agent-team",
+  "askedAt": "2026-01-01T10:00:00+08:00",
+  "confirmedAt": "2026-01-01T10:03:00+08:00",
+  "confirmedBy": "user",
+  "summary": "用户明确同意开启团队协作：lead 负责总控/集成/验收，schematic 负责原理图，pcb 负责布局布线，verify 独立复核；共享文件单一写入者。",
+  "roles": [
+    {
+      "id": "lead",
+      "title": "总控 / 集成",
+      "owner": "lead",
+      "responsibilities": ["需求与选型确认", "阶段门禁与任务分配", "最终集成与交付验收"],
+      "writeScopes": ["product.json", "README.md"],
+      "deliverables": ["product.json", "最终交付物与验收报告"]
+    },
+    {
+      "id": "schematic",
+      "title": "原理图",
+      "owner": "schematic-agent",
+      "responsibilities": ["原理图设计", "网表/ERC/lint 证据", "BOM 与接口映射"],
+      "writeScopes": ["projects/example/sch/**", "projects/example/design.json"],
+      "deliverables": ["原理图工程", "网表与版式检查结果"]
+    },
+    {
+      "id": "pcb",
+      "title": "PCB",
+      "owner": "pcb-agent",
+      "responsibilities": ["布局布线", "DRC/DFM 与制造约束"],
+      "writeScopes": ["projects/example/pcb/**"],
+      "deliverables": ["PCB 工程", "DRC/DFM 报告"]
+    },
+    {
+      "id": "verify",
+      "title": "独立验证 / 复核",
+      "owner": "verify-agent",
+      "responsibilities": ["独立复核网表/ERC/DRC/渲染", "核对需求指标与证据", "报告未验证项"],
+      "writeScopes": ["projects/example/verification/**"],
+      "deliverables": ["验证报告", "问题清单"]
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "WP-01",
+      "title": "需求、选型与系统框图",
+      "owner": "lead",
+      "dependsOn": [],
+      "writeScopes": ["product.json", "examples/block-diagram.json"],
+      "acceptance": ["用户确认需求/选型/框图"]
+    },
+    {
+      "id": "WP-02",
+      "title": "原理图与网表",
+      "owner": "schematic-agent",
+      "dependsOn": ["WP-01"],
+      "writeScopes": ["projects/example/sch/**", "projects/example/design.json"],
+      "acceptance": ["validate/ERC/lint 通过并附证据", "用户确认原理图"]
+    },
+    {
+      "id": "WP-03",
+      "title": "PCB 布局布线与制造文件",
+      "owner": "pcb-agent",
+      "dependsOn": ["WP-02"],
+      "writeScopes": ["projects/example/pcb/**"],
+      "acceptance": ["设计规则与制造约束检查通过", "网表与原理图一致"]
+    },
+    {
+      "id": "WP-04",
+      "title": "独立验证与交付复核",
+      "owner": "verify-agent",
+      "dependsOn": ["WP-02", "WP-03"],
+      "writeScopes": ["projects/example/verification/**"],
+      "acceptance": ["独立复核所有门禁与交付物", "未验证项如实列出"]
+    }
+  ],
+  "coordination": {
+    "singleWriterPerFile": true,
+    "integrationOwner": "lead",
+    "verificationOwner": "verify-agent",
+    "reviewGate": true,
+    "notes": "共享文件同一时刻只允许一个写入者；跨模块接口先约定再改；每个阶段仍须用户确认；成员不得绕过门禁、伪造验证结果或修改未授权目录。"
+  }
+}

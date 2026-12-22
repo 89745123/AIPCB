@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/jlc-product-engineer/product.schema.json",
+  "title": "JLC Product Ledger (product.json)",
+  "type": "object",
+  "required": ["schema", "project", "requirements", "metrics", "constraints"],
+  "properties": {
+    "schema": { "const": "jlc-product/1" },
+    "project": {
+      "type": "object",
+      "required": ["slug", "name", "idea", "revision"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "idea": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "minLength": 1 },
+        "eprj3": { "type": "string" },
+        "design": { "type": "string" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "cost": {
+          "type": "object",
+          "properties": {
+            "currency": { "type": "string", "default": "CNY" },
+            "targetUnit": { "type": "number", "minimum": 0 },
+            "notes": { "type": "string" }
+          }
+        }
+      }
+    },
+    "collaboration": {
+      "type": "object",
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "mode": { "enum": ["single", "agent-team", "human-team", "mixed"] },
+        "askedAt": { "type": "string" },
+        "confirmedAt": { "type": "string" },
+        "confirmedBy": { "type": "string" },
+        "summary": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "owner", "responsibilities"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "owner": { "type": "string" },
+              "responsibilities": { "type": "array", "items": { "type": "string" } },
+              "writeScopes": { "type": "array", "items": { "type": "string" } },
+              "deliverables": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "workPackages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "owner"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "owner": { "type": "string" },
+              "dependsOn": { "type": "array", "items": { "type": "string" } },
+              "writeScopes": { "type": "array", "items": { "type": "string" } },
+              "acceptance": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "coordination": {
+          "type": "object",
+          "properties": {
+            "singleWriterPerFile": { "type": "boolean" },
+            "integrationOwner": { "type": "string" },
+            "verificationOwner": { "type": "string" },
+            "reviewGate": { "type": "boolean" },
+            "notes": { "type": "string" }
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^R-[0-9]+$" },
+          "text": { "type": "string", "minLength": 1 },
+          "priority": { "enum": ["must", "should", "could"] },
+          "acceptance": { "type": "array", "items": { "type": "string" } },
+          "verify": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["planned", "implemented", "verified", "waived"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "requirements", "check"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^M-[0-9]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "requirements": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "target": { "type": "string" },
+          "unit": { "type": "string" },
+          "check": { "$ref": "#/$defs/check" },
+          "value": {},
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "text", "locked"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^CON-[0-9]+$" },
+          "type": {
+            "enum": ["board_size", "board_outline", "layers", "placement", "component", "net", "netlist", "gate", "manual"]
+          },
+          "text": { "type": "string", "minLength": 1 },
+          "locked": { "type": "boolean" },
+          "owner": { "type": "string" },
+          "ref": { "type": "string" },
+          "net": { "type": "string" },
+          "value": {}
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "properties": {
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "sheet": { "type": "string" },
+              "requirements": { "type": "array", "items": { "type": "string" } },
+              "parts": { "type": "array", "items": { "type": "string" } },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "topic", "decision"],
+            "properties": {
+              "id": { "type": "string" },
+              "topic": { "type": "string" },
+              "decision": { "type": "string" },
+              "rationale": { "type": "string" },
+              "alternatives": { "type": "array", "items": { "type": "string" } },
+              "requirements": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "selection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "part", "rationale"],
+        "properties": {
+          "ref": { "type": "string" },
+          "role": { "type": "string" },
+          "part": { "type": "string" },
+          "value": { "type": "string" },
+          "lcsc": { "type": "string" },
+          "package": { "type": "string" },
+          "footprint": { "type": "string" },
+          "requirements": { "type": "array", "items": { "type": "string" } },
+          "unitCost": { "type": "number", "minimum": 0 },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "part": { "type": "string" },
+                "lcsc": { "type": "string" },
+                "whyNot": { "type": "string" }
+              }
+            }
+          },
+          "rationale": { "type": "string" },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "enum": ["high", "medium", "low"] },
+          "text": { "type": "string" },
+          "mitigation": { "type": "string" },
+          "owner": { "type": "string" }
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "revision"],
+        "properties": {
+          "id": { "type": "string" },
+          "revision": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "appliedAt": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "check": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "expr"],
+          "properties": {
+            "type": { "const": "calculation" },
+            "expr": { "type": "string" },
+            "vars": { "type": "object", "additionalProperties": { "type": "number" } },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "equals": { "type": "number" },
+            "tolerance": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "board_size" },
+            "maxWidthMm": { "type": "number" },
+            "maxHeightMm": { "type": "number" },
+            "minWidthMm": { "type": "number" },
+            "minHeightMm": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "max"],
+          "properties": {
+            "type": { "const": "bom_cost" },
+            "max": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "layer_count" },
+            "equals": { "type": "integer", "minimum": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "ref"],
+          "properties": {
+            "type": { "const": "component" },
+            "ref": { "type": "string" },
+            "lcsc": { "type": "string" },
+            "footprint": { "type": "string" },
+            "value": { "type": "string" },
+            "device": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "net"],
+          "properties": {
+            "type": { "const": "net_members" },
+            "net": { "type": "string" },
+            "includes": { "type": "array", "items": { "type": "string" } },
+            "excludes": { "type": "array", "items": { "type": "string" } },
+            "exact": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "gate"],
+          "properties": {
+            "type": { "const": "gate" },
+            "gate": { "enum": ["erc", "lint", "drc", "client-drc", "client-sch-drc", "validate", "netcheck"] },
+            "metric": { "enum": ["errors", "warnings", "score", "ok"] },
+            "max": { "type": "number" },
+            "min": { "type": "number" },
+            "equals": {}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "evidence"],
+          "properties": {
+            "type": { "const": "manual" },
+            "evidence": { "type": "string", "minLength": 1 },
+            "value": {}
+          }
+        }
+      ]
+    }
+  }
+}

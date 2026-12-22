@@ -1,0 +1,68 @@
+{
+  "schema": "jlc-product/1",
+  "project": {
+    "slug": "example-product",
+    "name": "Example Product",
+    "idea": "用一句话描述产品构想，确认后替换",
+    "revision": "A",
+    "eprj3": "",
+    "design": "",
+    "quantity": 1,
+    "cost": {
+      "currency": "CNY",
+      "targetUnit": 0,
+      "notes": "需求阶段确认塔吉特成本与数量后填写"
+    }
+  },
+  "requirements": [
+    {
+      "id": "R-1",
+      "text": "待与用户确认的功能/性能需求",
+      "priority": "must",
+      "acceptance": ["可测量的验收条件"],
+      "verify": ["验证方法，例如 原理图网表/实测/计算"],
+      "status": "planned",
+      "notes": ""
+    }
+  ],
+  "metrics": [
+    {
+      "id": "M-1",
+      "name": "待定义关键指标",
+      "requirements": ["R-1"],
+      "target": "",
+      "unit": "",
+      "check": {
+        "type": "manual",
+        "evidence": "待补充证据"
+      },
+      "value": null,
+      "evidence": ""
+    }
+  ],
+  "constraints": [],
+  "collaboration": {
+    "enabled": false,
+    "mode": "single",
+    "askedAt": "",
+    "confirmedAt": "",
+    "confirmedBy": "",
+    "summary": "需求确认后必须询问用户是否开启团队协作；未获明确同意时按单人流程并保持 enabled=false。",
+    "roles": [],
+    "workPackages": [],
+    "coordination": {
+      "singleWriterPerFile": true,
+      "integrationOwner": "lead",
+      "verificationOwner": "lead",
+      "reviewGate": true,
+      "notes": ""
+    }
+  },
+  "architecture": {
+    "blocks": [],
+    "decisions": []
+  },
+  "selection": [],
+  "risks": [],
+  "changes": []
+}

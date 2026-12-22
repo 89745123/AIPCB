@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/jlc-product-engineer/change.schema.json",
+  "title": "JLC Change Request (changes/CR-xxx.json)",
+  "type": "object",
+  "required": ["schema", "id", "title", "ops"],
+  "properties": {
+    "schema": { "const": "jlc-change/1" },
+    "id": { "type": "string", "pattern": "^CR-[0-9]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "reason": { "type": "string" },
+    "requestedBy": { "type": "string" },
+    "revision": { "type": "string" },
+    "ops": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["op"],
+        "properties": {
+          "op": {
+            "enum": [
+              "add_requirement", "modify_requirement", "remove_requirement",
+              "add_metric", "modify_metric", "remove_metric",
+              "add_constraint", "modify_constraint", "unlock_constraint", "remove_constraint",
+              "add_selection", "modify_selection", "remove_selection"
+            ]
+          },
+          "id": { "type": "string" },
+          "ref": { "type": "string" },
+          "item": { "type": "object" },
+          "requirement": { "type": "object" },
+          "metric": { "type": "object" },
+          "constraint": { "type": "object" },
+          "selection": { "type": "object" },
+          "set": { "type": "object" },
+          "approvedBy": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "touch": {
+      "type": "object",
+      "properties": {
+        "parts": { "type": "array", "items": { "type": "string" } },
+        "nets": { "type": "array", "items": { "type": "string" } },
+        "sheets": { "type": "array", "items": { "type": "string" } },
+        "metrics": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}
