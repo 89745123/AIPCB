@@ -1,0 +1,28 @@
+{
+  "ports": [],
+  "busNets": [],
+  "flagPins": {
+    "1|5V": "C1.1",
+    "1|3V3": "C2.2",
+    "1|GND": "C2.1"
+  },
+  "directMax": 160,
+  "tieGap": 25,
+  "portGap": 75,
+  "maxPortGap": 120,
+  "componentLabels": {
+    "R1": "5.1k",
+    "R2": "5.1k",
+    "R3": "10k",
+    "R4": "10k",
+    "R5": "1k",
+    "C1": "10uF",
+    "C2": "10uF",
+    "C3": "100nF",
+    "C4": "1uF"
+  },
+  "stubLengths": {
+    "J1": 45,
+    "J2": 45
+  }
+}

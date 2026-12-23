@@ -1,0 +1,2303 @@
+{
+  "schema": "jlc-product-engineer/verification/1",
+  "generatedAt": "2026-12-21T19:11:48+08:00",
+  "project": "esp32c3-min",
+  "workPackage": "WP-03 详细原理图 + 框图合并",
+  "stage": "阶段 3（详细原理图）+ 阶段 2 强制合并 — 已完成实现、合并与自检；等待用户确认（product.json stageConfirmations[2] 尚为空）",
+  "status": "ready-for-user-review",
+  "style": "短桩 + 标签（short-stub + labels）；无跨页端口；第 1 页 SYSTEM 系统框图（原生图形，0 电气网络）+ 第 2 页 1_ESP32C3_MIN 原理图（1 个总功能框，3 个电源符号）",
+  "toolchain": {
+    "skillDir": "<repo>\\skills\\jlc-product-engineer",
+    "eprj3SkillDir": "<home>/.dsh\\skills\\easyeda-eprj3",
+    "easyedaCli": "<lceda-pro>",
+    "node": "v24.21.0",
+    "edaClient": {
+      "version": "4.1.128",
+      "bridgeVersion": "4.1.128.eafc08c8",
+      "mode": "headless",
+      "versionMatch": true
+    },
+    "skillRevisionNote": "用户 2026-12-21 18:52 更新 SKILL.md 阶段 2：新增“强制合并”规则（系统框图与原理图合并为同一工程，框图排第一张）。本次合并使用本地工具 tools/merge-blockdiagram.cjs（复制自 lead/merge-blockdiagram.cjs，SHA256 一致）。",
+    "runWindow": {
+      "round1BuildPhase": {
+        "start": "2026-12-21T10:43:18.945Z",
+        "end": "2026-12-21T10:45:56.426Z",
+        "note": "00-reset → 13-screenshot 一次通过（1 页工程）；随后 14–19 补充证据与 crosscheck。"
+      },
+      "round2MergePhase": {
+        "start": "2026-12-21T11:04:47.332Z",
+        "end": "2026-12-21T11:06:32.503Z",
+        "note": "20-merge → 35-erc-json-merged 全部通过（2 页合并工程）；36-crosscheck 随后执行。未重新 build（会丢 SYSTEM 页）。"
+      }
+    }
+  },
+  "sources": {
+    "design": "schematic/design-source.json（wire 前的输入：16 件、引脚、摆放、1 个 block）",
+    "designWired": "schematic/design.json（wire 后：51 条导线、3 个电源符号、1 个模块框）",
+    "wiring": "schematic/wiring.json",
+    "labelAnchors": "schematic/label-anchors.json（wire 规划锚点 45 个）",
+    "designFinal": "schematic/design-final.json（autoNC 显式化为 NC；合并前后哈希不变 9d00b77a…）",
+    "project": "schematic/project/esp32c3-min.eprj3（合并后 2 页：SYSTEM → 1_ESP32C3_MIN）",
+    "schematicFiles": [
+      "schematic/project/sch/Schematic1/SYSTEM.esch2（第 1 页，54958 B，自 blockdiagram/esp32c3-min-block 合并并改写 owner/client/schematic 引用）",
+      "schematic/project/sch/Schematic1/1_ESP32C3_MIN.esch2（第 2 页，649593 B，SHA256 4c0f7fc0…，与合并前逐字节一致）"
+    ],
+    "blockDiagramSource": "blockdiagram/esp32c3-min-block/（渲染中间产物；仅只读，不修改；不是第二个交付工程）",
+    "mergeTool": "schematic/tools/merge-blockdiagram.cjs（复制自 lead/merge-blockdiagram.cjs，SHA256 500e7075…）",
+    "screenshots": {
+      "page1": "schematic/screenshots/SYSTEM.png（1701×1191，从多页 ZIP 解包）",
+      "page2": "schematic/screenshots/1_ESP32C3_MIN.png（1511×1138，从多页 ZIP 解包）",
+      "rawZips": "schematic/screenshots/raw/{SYSTEM.png,1_ESP32C3_MIN.png}（扩展名 .png 实为 ZIP，各含两页）",
+      "unpackReport": "schematic/screenshots/unpack-report.json",
+      "details": "schematic/screenshots/details/（原理图 9 张 + SYSTEM 框图 5 张）",
+      "iteration": "schematic/screenshots/iteration/（问题发现/修正/合并前对照）"
+    },
+    "netlistAudit": "schematic/netlist-audit.json（合并后：built.sheets = SYSTEM 0 脚/0 网 + 1_ESP32C3_MIN 110 脚/10 网/32 NC）",
+    "clientNetlist": "schematic/client-netlist.json（合并后仍 16 件/107 脚/10 网；与合并前逐字节一致 67df4e1c…）",
+    "netlistCrosscheck": "schematic/netlist-crosscheck.json（44 项断言）",
+    "logs": "schematic/logs/（00–36 每条命令完整原始输出 + .meta.json；premerge-18-crosscheck.* 为第 1 轮 crosscheck 历史记录）",
+    "checksums": "schematic/checksums.sha256"
+  },
+  "designSummary": {
+    "projectName": "esp32c3-min",
+    "sheetCount": 2,
+    "pageOrder": [
+      "SYSTEM",
+      "1_ESP32C3_MIN"
+    ],
+    "page1": {
+      "title": "SYSTEM",
+      "role": "系统框图（5 个逻辑模块 + 图例；原生 RECT/POLY/TEXT 图形，无电气网络）",
+      "size": "A3 8×6 分区，1701×1191 PNG；无标题栏（render-blockdiagram 输出）",
+      "parts": 0,
+      "nets": 0
+    },
+    "page2": {
+      "title": "1_ESP32C3_MIN",
+      "role": "详细原理图（单页、1 个总功能框、16 件、10 网）",
+      "size": "A3 7×6 分区 + 标题栏（页 2 共 2），1511×1138 PNG",
+      "parts": 16,
+      "nets": 10
+    },
+    "blocks": {
+      "count": 1,
+      "title": "ESP32-C3 最小系统",
+      "parts": 16,
+      "frame": [
+        25,
+        287.5,
+        1430,
+        957
+      ],
+      "note": "按 CON-8：原理图页只设 1 个总功能框；diagram.json 的 5 个逻辑模块已作为第 1 页 SYSTEM 合并进同一工程。"
+    },
+    "parts": 16,
+    "nets": 10,
+    "clientPins": 107,
+    "assignedPins": 75,
+    "ncPins": 32,
+    "wireSegments": 71,
+    "wireChains": 51,
+    "powerFlags": 3,
+    "printedNetLabels": 48,
+    "ports": 0,
+    "pcb": false,
+    "netlist": {
+      "3V3": [
+        "C2.2",
+        "C3.2",
+        "J2.1",
+        "R3.1",
+        "R4.1",
+        "R5.1",
+        "U1.3",
+        "U2.2",
+        "U2.4"
+      ],
+      "5V": [
+        "C1.1",
+        "J1.A4B9",
+        "J1.B4A9",
+        "U2.3"
+      ],
+      "BOOT": [
+        "J2.6",
+        "R4.2",
+        "SW1.3",
+        "SW1.4",
+        "U1.23"
+      ],
+      "CC1": [
+        "J1.A5",
+        "R1.1"
+      ],
+      "CC2": [
+        "J1.B5",
+        "R2.1"
+      ],
+      "EN": [
+        "C4.2",
+        "J2.5",
+        "R3.2",
+        "SW2.3",
+        "SW2.4",
+        "U1.8"
+      ],
+      "GND": [
+        "C1.2",
+        "C2.1",
+        "C3.1",
+        "C4.1",
+        "D1.2",
+        "J1.1",
+        "J1.2",
+        "J1.3",
+        "J1.4",
+        "J1.A1B12",
+        "J1.B1A12",
+        "J2.2",
+        "R1.2",
+        "R2.2",
+        "SW1.1",
+        "SW1.2",
+        "SW2.1",
+        "SW2.2",
+        "U1.1",
+        "U1.11",
+        "U1.14",
+        "U1.2",
+        "U1.36",
+        "U1.37",
+        "U1.38",
+        "U1.39",
+        "U1.40",
+        "U1.41",
+        "U1.42",
+        "U1.43",
+        "U1.44",
+        "U1.45",
+        "U1.46",
+        "U1.47",
+        "U1.48",
+        "U1.49",
+        "U1.50",
+        "U1.51",
+        "U1.52",
+        "U1.53",
+        "U2.1"
+      ],
+      "LED_A": [
+        "D1.1",
+        "R5.2"
+      ],
+      "UART_RX": [
+        "J2.4",
+        "U1.30"
+      ],
+      "UART_TX": [
+        "J2.3",
+        "U1.31"
+      ]
+    },
+    "partValues": {
+      "C1": "10uF",
+      "C2": "10uF",
+      "C3": "100nF",
+      "C4": "1uF",
+      "D1": "={Manufacturer Part}",
+      "J1": "={Manufacturer Part}",
+      "J2": "={Manufacturer Part}",
+      "R1": "5.1k",
+      "R2": "5.1k",
+      "R3": "10k",
+      "R4": "10k",
+      "R5": "1k",
+      "SW1": "={Manufacturer Part}",
+      "SW2": "={Manufacturer Part}",
+      "U1": "ESP32-C3-MINI-1-N4",
+      "U2": "={Manufacturer Part}"
+    },
+    "componentList": [
+      "J1 TYPE-C-31-M-12 (C165948)",
+      "R1 5.1k",
+      "R2 5.1k",
+      "C1 10uF",
+      "U2 AMS1117-3.3 (C2891839)",
+      "C2 10uF",
+      "C3 100nF",
+      "U1 ESP32-C3-MINI-1-N4 (C2838502)",
+      "R3 10k",
+      "R4 10k",
+      "C4 1uF",
+      "SW1 TS-1187A-B-E-B (C2885180) BOOT",
+      "SW2 TS-1187A-B-E-B (C2885180) EN",
+      "D1 KT-0603R (C2286)",
+      "R5 1k",
+      "J2 PZ254V-11-06P (C492405)"
+    ]
+  },
+  "merge": {
+    "rule": "SKILL.md（2026-12-21 18:52）阶段 2：「强制合并：系统框图要和原理图强制合并不要分为两个工程，且系统框图排原理图第一张」",
+    "command": "\"node\" <source-case>\\schematic\\tools\\merge-blockdiagram.cjs --project <source-case>\\schematic\\project --block <source-case>\\blockdiagram\\esp32c3-min-block --zindex 0.5",
+    "exitCode": 0,
+    "tool": {
+      "file": "schematic/tools/merge-blockdiagram.cjs",
+      "copiedFrom": "lead/merge-blockdiagram.cjs",
+      "sha256": "500e7075f33e80c983b23d328f7a17d6a70b5e9eb3bf3c2ad435c462920c9c88",
+      "matchesLeadSource": true
+    },
+    "whatItDoes": [
+      "把 blockdiag/esp32c3-min-block 的 SYSTEM.esch2 复制到 project/sch/Schematic1/SYSTEM.esch2",
+      "改写页内 owner/client/schematic 引用为目标工程（patchedOwner=true、patchedClient=true、patchedSchematicRefs=1、replacedGroups=2）",
+      "在 .eprj3 manifest 中登记 SYSTEM 页 zIndex=0.5，并把原 1_ESP32C3_MIN 排到 zIndex=1",
+      "同时把 SYSTEM 页内 SCH_PAGE META zIndex 设为 0.5（只改 manifest 不够，客户端仍会把 SYSTEM 排第二）"
+    ],
+    "blockIntermediate": {
+      "path": "blockdiagram/esp32c3-min-block/",
+      "role": "渲染中间产物（render-blockdiagram 输出），只读保留；已合并进交付工程 schematic/project/esp32c3-min.eprj3，不是第二个交付工程",
+      "sheets": [
+        {
+          "title": "SYSTEM",
+          "zIndex": 1
+        }
+      ],
+      "modified": false
+    },
+    "result": {
+      "pagesFromMergeLog": [
+        {
+          "title": "SYSTEM",
+          "zIndex": 0.5
+        },
+        {
+          "title": "1_ESP32C3_MIN",
+          "zIndex": 1
+        }
+      ],
+      "manifestSheets": [
+        {
+          "title": "SYSTEM",
+          "uuid": "0908dc330ae269d8",
+          "zIndex": 0.5
+        },
+        {
+          "title": "1_ESP32C3_MIN",
+          "uuid": "d3849fe7e3d943e7",
+          "zIndex": 1
+        }
+      ],
+      "manifestOrder": [
+        "SYSTEM",
+        "1_ESP32C3_MIN"
+      ],
+      "systemPageMetaZIndex": 0.5,
+      "systemEsch2": {
+        "bytes": 54958,
+        "sha256": "269ea8969993326f1e0a8795e0b7d97fe339503803ef0aaf3b0392b1604931bd"
+      },
+      "schematicPageEsch2Unchanged": true,
+      "page2Esch2Sha256": "4c0f7fc089ffb7ecf80d69db4bf452adbaeaab85e5de4f1b994d771a26b218cd",
+      "clientPageOrder": [
+        {
+          "order": 1,
+          "name": "SYSTEM",
+          "uuid": "0908dc330ae269d8",
+          "pageNo": 1,
+          "pageCount": 2,
+          "showTitleBlock": false
+        },
+        {
+          "order": 2,
+          "name": "1_ESP32C3_MIN",
+          "uuid": "d3849fe7e3d943e7",
+          "pageNo": 2,
+          "pageCount": 2,
+          "showTitleBlock": true
+        }
+      ],
+      "clientSchematicsInfoPages": [
+        {
+          "order": 1,
+          "name": "SYSTEM",
+          "uuid": "0908dc330ae269d8"
+        },
+        {
+          "order": 2,
+          "name": "1_ESP32C3_MIN",
+          "uuid": "d3849fe7e3d943e7"
+        }
+      ],
+      "screenshotZipEntries": [
+        {
+          "order": 1,
+          "title": "SYSTEM",
+          "entry": "SCH_Schematic1_1-SYSTEM_2026-12-21.png",
+          "dimensions": [
+            1701,
+            1191
+          ],
+          "bytes": 347419
+        },
+        {
+          "order": 2,
+          "title": "1_ESP32C3_MIN",
+          "entry": "SCH_Schematic1_2-1_ESP32C3_MIN_2026-12-21.png",
+          "dimensions": [
+            1511,
+            1138
+          ],
+          "bytes": 275390
+        }
+      ],
+      "titleBlockEvidence": "SYSTEM 页 showTitleBlock=false（页 1/2，无标题栏）；1_ESP32C3_MIN 页 showTitleBlock=true（页 2/2，标题栏显示“页 2 共 2”）。"
+    },
+    "evidencePaths": [
+      "logs/20-merge-blockdiagram.log（合并输出：pages=[SYSTEM@0.5, 1_ESP32C3_MIN@1]）",
+      "project/esp32c3-min.eprj3（manifest sheets 顺序与 zIndex）",
+      "project/sch/Schematic1/SYSTEM.esch2（SCH_PAGE META: \"title\":\"SYSTEM\",\"schematic\":\"e4fb4a53addb41c6\",\"zIndex\":0.5）",
+      "logs/31-page-order-client.log（客户端 pagesOf(): SYSTEM → 1_ESP32C3_MIN；getAllSchematicsInfo 同序）",
+      "screenshots/unpack-report.json（ZIP 条目 1-SYSTEM / 2-1_ESP32C3_MIN；解包尺寸）",
+      "screenshots/details/09-titleblock.png（“页 2 共 2”）",
+      "netlist-crosscheck.json（R-7 合并/页序/标题栏/截图断言全部 pass）"
+    ]
+  },
+  "commands": [
+    {
+      "id": "00-reset",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": false,
+      "description": "reset design.json from design-source.json (pre-wire input)",
+      "command": "(internal step: copy design-source.json -> design.json)",
+      "cwd": "<source-case>\\schematic",
+      "exitCode": 0,
+      "durationMs": null,
+      "startedAt": "2026-12-21T10:43:18.940Z",
+      "finishedAt": "2026-12-21T10:43:18.943Z",
+      "log": "schematic/logs/00-reset.log",
+      "meta": "schematic/logs/00-reset.meta.json"
+    },
+    {
+      "id": "01-doctor",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "pke doctor (toolchain + EDA client discovery)",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js doctor",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 222,
+      "startedAt": "2026-12-21T10:43:18.945Z",
+      "finishedAt": "2026-12-21T10:43:19.167Z",
+      "log": "schematic/logs/01-doctor.log",
+      "meta": "schematic/logs/01-doctor.meta.json"
+    },
+    {
+      "id": "02-wire",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "pke wire: short-stub + label clean wiring plan; writes design.json + label-anchors.json",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js wire --design <source-case>\\schematic\\design.json --spec <source-case>\\schematic\\wiring.json --anchors <source-case>\\schematic\\label-anchors.json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 24953,
+      "startedAt": "2026-12-21T10:43:19.168Z",
+      "finishedAt": "2026-12-21T10:43:44.121Z",
+      "log": "schematic/logs/02-wire.log",
+      "meta": "schematic/logs/02-wire.meta.json"
+    },
+    {
+      "id": "03-build",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "pke build: polish + check + easyeda-eprj3 schematic build (schematic only, force)",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js build --design <source-case>\\schematic\\design.json --dir <source-case>\\schematic\\project --schematic-only --force",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 70033,
+      "startedAt": "2026-12-21T10:43:44.123Z",
+      "finishedAt": "2026-12-21T10:44:54.156Z",
+      "log": "schematic/logs/03-build.log",
+      "meta": "schematic/logs/03-build.meta.json"
+    },
+    {
+      "id": "04-clean",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "pke clean: post-build label placement / port orientation from real geometry",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js clean --project <source-case>\\schematic\\project --spec <source-case>\\schematic\\label-anchors.json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 317,
+      "startedAt": "2026-12-21T10:44:54.159Z",
+      "finishedAt": "2026-12-21T10:44:54.476Z",
+      "log": "schematic/logs/04-clean.log",
+      "meta": "schematic/logs/04-clean.meta.json"
+    },
+    {
+      "id": "05-audit",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "pke audit: finished-sheet label audit (stack/overlap/on-part/text/port)",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js audit --project <source-case>\\schematic\\project",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 144,
+      "startedAt": "2026-12-21T10:44:54.480Z",
+      "finishedAt": "2026-12-21T10:44:54.624Z",
+      "log": "schematic/logs/05-audit.log",
+      "meta": "schematic/logs/05-audit.meta.json"
+    },
+    {
+      "id": "06-final",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "pke final: design-final.json with explicit NC pins for ERC/netlist audit",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js final --design <source-case>\\schematic\\design.json --out <source-case>\\schematic\\design-final.json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 14135,
+      "startedAt": "2026-12-21T10:44:54.626Z",
+      "finishedAt": "2026-12-21T10:45:08.761Z",
+      "log": "schematic/logs/06-final.log",
+      "meta": "schematic/logs/06-final.meta.json"
+    },
+    {
+      "id": "07-validate",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "easyeda-eprj3 validate: project structure / records",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\validate.js --dir <source-case>\\schematic\\project",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 107,
+      "startedAt": "2026-12-21T10:45:08.763Z",
+      "finishedAt": "2026-12-21T10:45:08.870Z",
+      "log": "schematic/logs/07-validate.log",
+      "meta": "schematic/logs/07-validate.meta.json"
+    },
+    {
+      "id": "08-erc",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "easyeda-eprj3 ERC against design-final.json (no PCB view)",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\erc.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --no-pcb",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 112,
+      "startedAt": "2026-12-21T10:45:08.871Z",
+      "finishedAt": "2026-12-21T10:45:08.983Z",
+      "log": "schematic/logs/08-erc.log",
+      "meta": "schematic/logs/08-erc.meta.json"
+    },
+    {
+      "id": "09-lint",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "easyeda-eprj3 lint-layout: layout warnings (L010 counted; L009 must be 0)",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\lint-layout.js --dir <source-case>\\schematic\\project",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 113,
+      "startedAt": "2026-12-21T10:45:08.985Z",
+      "finishedAt": "2026-12-21T10:45:09.098Z",
+      "log": "schematic/logs/09-lint.log",
+      "meta": "schematic/logs/09-lint.meta.json"
+    },
+    {
+      "id": "10-netlist",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "easyeda-eprj3 netlist audit: built netlist vs design-final.json",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\netlist.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --audit <source-case>\\schematic\\netlist-audit.json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 122,
+      "startedAt": "2026-12-21T10:45:09.100Z",
+      "finishedAt": "2026-12-21T10:45:09.222Z",
+      "log": "schematic/logs/10-netlist.log",
+      "meta": "schematic/logs/10-netlist.meta.json"
+    },
+    {
+      "id": "11-sch-drc",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "EDA client schematic DRC",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js sch-drc --dir <source-case>\\schematic\\project",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 15047,
+      "startedAt": "2026-12-21T10:45:09.223Z",
+      "finishedAt": "2026-12-21T10:45:24.270Z",
+      "log": "schematic/logs/11-sch-drc.log",
+      "meta": "schematic/logs/11-sch-drc.meta.json"
+    },
+    {
+      "id": "12-client-netlist",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "EDA client netlist export",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js netlist --dir <source-case>\\schematic\\project --out <source-case>\\schematic\\client-netlist.json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 16246,
+      "startedAt": "2026-12-21T10:45:24.272Z",
+      "finishedAt": "2026-12-21T10:45:40.518Z",
+      "log": "schematic/logs/12-client-netlist.log",
+      "meta": "schematic/logs/12-client-netlist.meta.json"
+    },
+    {
+      "id": "13-screenshot",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": true,
+      "description": "EDA client schematic screenshot export",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js screenshot --dir <source-case>\\schematic\\project --out <source-case>\\schematic\\screenshots",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 15906,
+      "startedAt": "2026-12-21T10:45:40.520Z",
+      "finishedAt": "2026-12-21T10:45:56.426Z",
+      "log": "schematic/logs/13-screenshot.log",
+      "meta": "schematic/logs/13-screenshot.meta.json"
+    },
+    {
+      "id": "14-audit-json",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": false,
+      "description": "supplementary: pke audit --json (structured label-audit statistics)",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js audit --project <source-case>\\schematic\\project --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 114,
+      "startedAt": "2026-12-21T10:48:13.014Z",
+      "finishedAt": "2026-12-21T10:48:13.128Z",
+      "log": "schematic/logs/14-audit-json.log",
+      "meta": "schematic/logs/14-audit-json.meta.json"
+    },
+    {
+      "id": "15-lint-json",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": false,
+      "description": "supplementary: lint-layout --json (structured warning breakdown, L009/L010 counts)",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\lint-layout.js --dir <source-case>\\schematic\\project --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 115,
+      "startedAt": "2026-12-21T10:48:13.132Z",
+      "finishedAt": "2026-12-21T10:48:13.247Z",
+      "log": "schematic/logs/15-lint-json.log",
+      "meta": "schematic/logs/15-lint-json.meta.json"
+    },
+    {
+      "id": "16-validate-json",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": false,
+      "description": "supplementary: validate --json",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\validate.js --dir <source-case>\\schematic\\project --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 112,
+      "startedAt": "2026-12-21T10:48:13.248Z",
+      "finishedAt": "2026-12-21T10:48:13.360Z",
+      "log": "schematic/logs/16-validate-json.log",
+      "meta": "schematic/logs/16-validate-json.meta.json"
+    },
+    {
+      "id": "17-erc-json",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": false,
+      "description": "supplementary: ERC --json against design-final.json",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\erc.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --no-pcb --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 127,
+      "startedAt": "2026-12-21T10:48:13.363Z",
+      "finishedAt": "2026-12-21T10:48:13.490Z",
+      "log": "schematic/logs/17-erc-json.log",
+      "meta": "schematic/logs/17-erc-json.meta.json"
+    },
+    {
+      "id": "19-check",
+      "phase": "A-build (pre-merge, 1-page project)",
+      "required": false,
+      "description": "supplementary: standalone pke check --json on the wired design.json",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js check --design <source-case>\\schematic\\design.json --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 36332,
+      "startedAt": "2026-12-21T10:49:19.983Z",
+      "finishedAt": "2026-12-21T10:49:56.315Z",
+      "log": "schematic/logs/19-check.log",
+      "meta": "schematic/logs/19-check.meta.json"
+    },
+    {
+      "id": "20-merge-blockdiagram",
+      "phase": "B-merge (SYSTEM page -> page 1)",
+      "required": true,
+      "description": "merge SYSTEM block-diagram page from blockdiagram/esp32c3-min-block into project as page 1 (zIndex 0.5); local helper copied from lead/merge-blockdiagram.cjs",
+      "command": "\"node\" <source-case>\\schematic\\tools\\merge-blockdiagram.cjs --project <source-case>\\schematic\\project --block <source-case>\\blockdiagram\\esp32c3-min-block --zindex 0.5",
+      "cwd": "<source-case>\\schematic",
+      "exitCode": 0,
+      "durationMs": 100,
+      "startedAt": "2026-12-21T11:04:47.332Z",
+      "finishedAt": "2026-12-21T11:04:47.432Z",
+      "log": "schematic/logs/20-merge-blockdiagram.log",
+      "meta": "schematic/logs/20-merge-blockdiagram.meta.json"
+    },
+    {
+      "id": "21-validate-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "validate.js on the merged 2-page project",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\validate.js --dir <source-case>\\schematic\\project",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 111,
+      "startedAt": "2026-12-21T11:05:00.617Z",
+      "finishedAt": "2026-12-21T11:05:00.728Z",
+      "log": "schematic/logs/21-validate-merged.log",
+      "meta": "schematic/logs/21-validate-merged.meta.json"
+    },
+    {
+      "id": "22-erc-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "erc.js --design design-final.json --no-pcb on the merged project",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\erc.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --no-pcb",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 105,
+      "startedAt": "2026-12-21T11:05:00.731Z",
+      "finishedAt": "2026-12-21T11:05:00.836Z",
+      "log": "schematic/logs/22-erc-merged.log",
+      "meta": "schematic/logs/22-erc-merged.meta.json"
+    },
+    {
+      "id": "23-lint-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "lint-layout.js on the merged project (expect 42 L010 on schematic page + 6 L005 on SYSTEM page)",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\lint-layout.js --dir <source-case>\\schematic\\project",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 102,
+      "startedAt": "2026-12-21T11:05:00.839Z",
+      "finishedAt": "2026-12-21T11:05:00.941Z",
+      "log": "schematic/logs/23-lint-merged.log",
+      "meta": "schematic/logs/23-lint-merged.meta.json"
+    },
+    {
+      "id": "24-netlist-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "netlist.js --design design-final.json --audit netlist-audit.json on the merged project",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\netlist.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --audit <source-case>\\schematic\\netlist-audit.json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 118,
+      "startedAt": "2026-12-21T11:05:00.942Z",
+      "finishedAt": "2026-12-21T11:05:01.060Z",
+      "log": "schematic/logs/24-netlist-merged.log",
+      "meta": "schematic/logs/24-netlist-merged.meta.json"
+    },
+    {
+      "id": "25-audit-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "pke audit on the merged project (SYSTEM page nets=0; schematic page 48 labels / 3 flags)",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js audit --project <source-case>\\schematic\\project",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 119,
+      "startedAt": "2026-12-21T11:05:01.062Z",
+      "finishedAt": "2026-12-21T11:05:01.181Z",
+      "log": "schematic/logs/25-audit-merged.log",
+      "meta": "schematic/logs/25-audit-merged.meta.json"
+    },
+    {
+      "id": "26-check-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "pke check --json on design.json (design-level; design.json still describes the 1 schematic sheet; project merge is verified by audit/validate/ERC/netlist/DRC)",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js check --design <source-case>\\schematic\\design.json --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 18339,
+      "startedAt": "2026-12-21T11:05:01.183Z",
+      "finishedAt": "2026-12-21T11:05:19.522Z",
+      "log": "schematic/logs/26-check-merged.log",
+      "meta": "schematic/logs/26-check-merged.meta.json"
+    },
+    {
+      "id": "27-sch-drc-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "EDA client sch-drc on the merged project",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js sch-drc --dir <source-case>\\schematic\\project",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 15332,
+      "startedAt": "2026-12-21T11:05:19.523Z",
+      "finishedAt": "2026-12-21T11:05:34.855Z",
+      "log": "schematic/logs/27-sch-drc-merged.log",
+      "meta": "schematic/logs/27-sch-drc-merged.meta.json"
+    },
+    {
+      "id": "28-client-netlist-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "EDA client netlist export from the merged project",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js netlist --dir <source-case>\\schematic\\project --out <source-case>\\schematic\\client-netlist.json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 16870,
+      "startedAt": "2026-12-21T11:05:34.863Z",
+      "finishedAt": "2026-12-21T11:05:51.733Z",
+      "log": "schematic/logs/28-client-netlist-merged.log",
+      "meta": "schematic/logs/28-client-netlist-merged.meta.json"
+    },
+    {
+      "id": "29-screenshot-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "EDA client screenshot of the merged 2-page project -> screenshots/raw (each .png is a ZIP with both pages)",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js screenshot --dir <source-case>\\schematic\\project --out <source-case>\\schematic\\screenshots\\raw",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 25854,
+      "startedAt": "2026-12-21T11:05:51.736Z",
+      "finishedAt": "2026-12-21T11:06:17.590Z",
+      "log": "schematic/logs/29-screenshot-merged.log",
+      "meta": "schematic/logs/29-screenshot-merged.meta.json"
+    },
+    {
+      "id": "30-unpack-screenshots",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "unpack the 2-page screenshot ZIPs -> screenshots/SYSTEM.png (page 1) + screenshots/1_ESP32C3_MIN.png (page 2); write unpack-report.json",
+      "command": "<home>/.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe <source-case>\\schematic\\tools\\unpack-screenshots.py",
+      "cwd": "<source-case>\\schematic",
+      "exitCode": 0,
+      "durationMs": 145,
+      "startedAt": "2026-12-21T11:06:17.598Z",
+      "finishedAt": "2026-12-21T11:06:17.743Z",
+      "log": "schematic/logs/30-unpack-screenshots.log",
+      "meta": "schematic/logs/30-unpack-screenshots.meta.json"
+    },
+    {
+      "id": "31-page-order-client",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": true,
+      "description": "EDA client page order evidence (pagesOf() list from the running client; script from lead/list-pages.js)",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js run --dir <source-case>\\schematic\\project --file <source-case>\\schematic\\tools\\list-pages.js",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 14217,
+      "startedAt": "2026-12-21T11:06:17.745Z",
+      "finishedAt": "2026-12-21T11:06:31.962Z",
+      "log": "schematic/logs/31-page-order-client.log",
+      "meta": "schematic/logs/31-page-order-client.meta.json"
+    },
+    {
+      "id": "32-audit-json-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": false,
+      "description": "supplementary: pke audit --json on the merged project (per-sheet stats incl. SYSTEM nets=0)",
+      "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js audit --project <source-case>\\schematic\\project --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 157,
+      "startedAt": "2026-12-21T11:06:31.971Z",
+      "finishedAt": "2026-12-21T11:06:32.128Z",
+      "log": "schematic/logs/32-audit-json-merged.log",
+      "meta": "schematic/logs/32-audit-json-merged.meta.json"
+    },
+    {
+      "id": "33-lint-json-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": false,
+      "description": "supplementary: lint-layout --json on the merged project (L010/L005 breakdown)",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\lint-layout.js --dir <source-case>\\schematic\\project --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 128,
+      "startedAt": "2026-12-21T11:06:32.131Z",
+      "finishedAt": "2026-12-21T11:06:32.259Z",
+      "log": "schematic/logs/33-lint-json-merged.log",
+      "meta": "schematic/logs/33-lint-json-merged.meta.json"
+    },
+    {
+      "id": "34-validate-json-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": false,
+      "description": "supplementary: validate --json on the merged project",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\validate.js --dir <source-case>\\schematic\\project --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 114,
+      "startedAt": "2026-12-21T11:06:32.261Z",
+      "finishedAt": "2026-12-21T11:06:32.375Z",
+      "log": "schematic/logs/34-validate-json-merged.log",
+      "meta": "schematic/logs/34-validate-json-merged.meta.json"
+    },
+    {
+      "id": "35-erc-json-merged",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": false,
+      "description": "supplementary: ERC --json on the merged project",
+      "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\erc.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --no-pcb --json",
+      "cwd": "<repo>\\skills\\jlc-product-engineer",
+      "exitCode": 0,
+      "durationMs": 124,
+      "startedAt": "2026-12-21T11:06:32.379Z",
+      "finishedAt": "2026-12-21T11:06:32.503Z",
+      "log": "schematic/logs/35-erc-json-merged.log",
+      "meta": "schematic/logs/35-erc-json-merged.meta.json"
+    },
+    {
+      "id": "36-crosscheck",
+      "phase": "C-merged-project gates (2 pages)",
+      "required": false,
+      "description": "supplementary: R-1..R-6 / M-7 / M-8 + merged-project page-order/screenshot cross-check",
+      "command": "\"node\" <source-case>\\schematic\\tools\\crosscheck.mjs",
+      "cwd": "<source-case>\\schematic",
+      "exitCode": 0,
+      "durationMs": 93,
+      "startedAt": "2026-12-21T11:10:14.890Z",
+      "finishedAt": "2026-12-21T11:10:14.983Z",
+      "log": "schematic/logs/36-crosscheck.log",
+      "meta": "schematic/logs/36-crosscheck.meta.json"
+    }
+  ],
+  "commandsNote": "每条命令的完整原始 stdout/stderr 在 logs/<id>.log，退出码/耗时/实际命令行在 logs/<id>.meta.json。phase：A-build = 合并前构建阶段（1 页工程，00–19；其中 14–19 为补充证据）；B-merge = 合并（20）；C-merged-project gates = 合并后工程上的全部门禁（21–36）。命令实际执行目录为 Skill 目录（合并/解包/crosscheck 在 schematic 目录）。node 为 node。未包含任何“重新 build”命令于合并之后：合并后 build 会删除 SYSTEM 页，因此 build 只属于 A 阶段；复现时先 A 再 B 再 C 即可。",
+  "checks": {
+    "premergeBuildPhase": {
+      "note": "合并前 1 页工程的构建阶段结果（logs/00–19）；因 SKILL.md 新规则要求合并，最终交付工程以 merged 为准，本段保留作构建/走线/clean 的审计轨迹。",
+      "pkeCheck": {
+        "ok": true,
+        "errors": 0,
+        "warnings": 0,
+        "parts": 16,
+        "blocks": 1,
+        "frames": 1,
+        "wireLength": 1805,
+        "source": "logs/19-check.log"
+      },
+      "pkeWire": {
+        "exitCode": 0,
+        "wireChains": 51,
+        "labelAnchors": 45,
+        "wireLength": 1805,
+        "check": "OK",
+        "blockFrame": [
+          25,
+          287.5,
+          1430,
+          957
+        ],
+        "source": "logs/02-wire.log"
+      },
+      "build": {
+        "exitCode": 0,
+        "parts": 16,
+        "blocks": 1,
+        "sheets": 1,
+        "wireSegments": 71,
+        "powerFlags": 3,
+        "netPorts": 0,
+        "clientDesignatorRows": "32/32",
+        "clientNcAutoMarked": 32,
+        "embeddedValidate": "0 errors / 0 warnings",
+        "embeddedLint": {
+          "errors": 0,
+          "warnings": "42",
+          "score": 16
+        },
+        "embeddedClientSchDrc": "0 fatal / 0 error / 0 warn (see logs/03-build.log)",
+        "fixNcNeeded": false,
+        "source": "logs/03-build.log"
+      },
+      "pkeClean": {
+        "exitCode": 0,
+        "anchors": 48,
+        "labels": {
+          "moved": 48,
+          "hidden": 3,
+          "total": 51
+        },
+        "portFix": {
+          "fixed": 0,
+          "ports": []
+        },
+        "componentLabels": {
+          "changed": 9,
+          "missing": []
+        },
+        "source": "logs/04-clean.log"
+      },
+      "pkeAudit": {
+        "ok": true,
+        "errors": 0,
+        "warnings": 0,
+        "printedLabels": 48,
+        "ports": 0,
+        "flags": 3,
+        "nets": 10,
+        "wireChains": 51,
+        "source": "logs/05-audit.log + logs/14-audit-json.log"
+      },
+      "pkeFinal": {
+        "exitCode": 0,
+        "parts": 16,
+        "pinEntriesFilledFromGeometry": 32,
+        "ncExplicit": 32,
+        "assignedPins": 75,
+        "source": "logs/06-final.log"
+      },
+      "validate": {
+        "errors": 0,
+        "warnings": 0,
+        "source": "logs/07-validate.log + logs/16-validate-json.log"
+      },
+      "erc": {
+        "errors": 0,
+        "warnings": 0,
+        "stats": {
+          "sheets": [
+            {
+              "sheet": "Schematic1/1_ESP32C3_MIN",
+              "components": 20,
+              "pins": 110,
+              "nets": 10,
+              "unconnected": 32
+            }
+          ],
+          "pcbs": []
+        },
+        "source": "logs/08-erc.log + logs/17-erc-json.log"
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 42,
+        "score": 16,
+        "byCode": {
+          "L010": 42
+        },
+        "L010": 42,
+        "L009": 0,
+        "source": "logs/09-lint.log + logs/15-lint-json.log"
+      },
+      "netlistAudit": {
+        "netcheck": "OK",
+        "mechanical": "OK",
+        "spec": "16 parts / matches built",
+        "source": "logs/10-netlist.log（当时的 1 页 netlist-audit.json 已被合并后版本覆盖；新版本见 merged.netlistAudit）"
+      },
+      "clientSchDrc": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 0,
+        "total": 0,
+        "source": "logs/11-sch-drc.log"
+      },
+      "clientNetlist": {
+        "parts": 16,
+        "pins": 107,
+        "nets": 10,
+        "source": "logs/12-client-netlist.log（合并后 client-netlist.json 逐字节一致 67df4e1c…）"
+      },
+      "screenshot": {
+        "file": "screenshots/iteration/03-premerge-single-page-1_ESP32C3_MIN.png",
+        "bytes": 275333,
+        "sha256": "a88bd61307d2988fe0c7e74eeeb705c0109efc1c5c87c0ffed045a7762454837",
+        "dimensions": "1511x1138",
+        "note": "合并前单页截图，已移入 iteration/ 作对照；合并后截图见 merged.screenshots",
+        "source": "logs/13-screenshot.log"
+      }
+    },
+    "merged": {
+      "note": "合并后 2 页工程（SYSTEM → 1_ESP32C3_MIN）上的全部门禁（logs/20–36）；这是最终交付工程的实际验证结果。",
+      "merge": {
+        "exitCode": 0,
+        "pages": [
+          {
+            "title": "SYSTEM",
+            "zIndex": 0.5
+          },
+          {
+            "title": "1_ESP32C3_MIN",
+            "zIndex": 1
+          }
+        ],
+        "patchedOwner": true,
+        "patchedClient": true,
+        "patchedSchematicRefs": 1,
+        "source": "logs/20-merge-blockdiagram.log"
+      },
+      "pageOrder": {
+        "manifest": [
+          {
+            "title": "SYSTEM",
+            "zIndex": 0.5
+          },
+          {
+            "title": "1_ESP32C3_MIN",
+            "zIndex": 1
+          }
+        ],
+        "systemPageMetaZIndex": 0.5,
+        "clientPagesOf": [
+          {
+            "order": 1,
+            "name": "SYSTEM",
+            "pageNo": 1,
+            "pageCount": 2,
+            "showTitleBlock": false
+          },
+          {
+            "order": 2,
+            "name": "1_ESP32C3_MIN",
+            "pageNo": 2,
+            "pageCount": 2,
+            "showTitleBlock": true
+          }
+        ],
+        "screenshotZipEntries": [
+          {
+            "order": 1,
+            "title": "SYSTEM",
+            "entry": "SCH_Schematic1_1-SYSTEM_2026-12-21.png",
+            "dimensions": [
+              1701,
+              1191
+            ],
+            "bytes": 347419
+          },
+          {
+            "order": 2,
+            "title": "1_ESP32C3_MIN",
+            "entry": "SCH_Schematic1_2-1_ESP32C3_MIN_2026-12-21.png",
+            "dimensions": [
+              1511,
+              1138
+            ],
+            "bytes": 275390
+          }
+        ],
+        "source": "logs/31-page-order-client.log + project/esp32c3-min.eprj3 + SYSTEM.esch2 + screenshots/unpack-report.json"
+      },
+      "validate": {
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 0,
+        "source": "logs/21-validate-merged.log + logs/34-validate-json-merged.log"
+      },
+      "erc": {
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 0,
+        "stats": {
+          "sheets": [
+            {
+              "sheet": "Schematic1/SYSTEM",
+              "components": 1,
+              "pins": 0,
+              "nets": 0,
+              "unconnected": 0
+            },
+            {
+              "sheet": "Schematic1/1_ESP32C3_MIN",
+              "components": 20,
+              "pins": 110,
+              "nets": 10,
+              "unconnected": 32
+            }
+          ],
+          "pcbs": []
+        },
+        "view": "design-final.json",
+        "noPcb": true,
+        "source": "logs/22-erc-merged.log + logs/35-erc-json-merged.log"
+      },
+      "lint": {
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 48,
+        "score": 49,
+        "scoreMax": 100,
+        "byCode": {
+          "L005": 6,
+          "L010": 42
+        },
+        "L010": 42,
+        "L005": 6,
+        "L009": 0,
+        "L008": 0,
+        "perSheet": [
+          {
+            "sheet": "Schematic1/SYSTEM",
+            "findings": 6,
+            "byCode": {
+              "L005": 6
+            },
+            "parts": 0,
+            "wires": 0,
+            "score": 82
+          },
+          {
+            "sheet": "Schematic1/1_ESP32C3_MIN",
+            "findings": 42,
+            "byCode": {
+              "L010": 42
+            },
+            "parts": 16,
+            "wires": 71,
+            "score": 16
+          }
+        ],
+        "L005Explanation": "6 条 L005 全部在 SYSTEM 页：lint 把框图外层“系统边界”大框（102,135–1586.4,981）与内部 6 个矩形框（5 个模块框 + 图例框）都当作 block frames，判为互相重叠；这是框图渲染为原生 RECT 后的固有 false positive，不是电气/版式错误。",
+        "L010Explanation": "42 条 L010 全部在 1_ESP32C3_MIN 页：短桩+标签画法的 stub/tie 端点只接网络标签（标签非电气负载），lint 视为悬空端点；0 error，L009=0、L008=0。",
+        "source": "logs/23-lint-merged.log + logs/33-lint-json-merged.log"
+      },
+      "netlistAudit": {
+        "exitCode": 0,
+        "netcheck": "OK",
+        "mechanical": "OK",
+        "specMatchesBuilt": true,
+        "builtSheets": [
+          {
+            "schematic": "Schematic1",
+            "sheet": "SYSTEM",
+            "pins": 0,
+            "nets": 0,
+            "unconnected": 0
+          },
+          {
+            "schematic": "Schematic1",
+            "sheet": "1_ESP32C3_MIN",
+            "pins": 110,
+            "nets": 10,
+            "unconnected": 32
+          }
+        ],
+        "missingPins": 0,
+        "pinTwice": 0,
+        "ncViolations": 0,
+        "diffOk": true,
+        "schematicStats": {
+          "pins": 75,
+          "nets": 10,
+          "parts": 16
+        },
+        "source": "logs/24-netlist-merged.log + schematic/netlist-audit.json"
+      },
+      "audit": {
+        "exitCode": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 0,
+        "sheets": [
+          {
+            "sheet": "1_ESP32C3_MIN",
+            "stats": {
+              "ports": 0,
+              "flags": 3,
+              "nets": 10,
+              "effectiveLabels": 48,
+              "wireChains": 51
+            }
+          },
+          {
+            "sheet": "SYSTEM",
+            "stats": {
+              "ports": 0,
+              "flags": 0,
+              "nets": 0,
+              "effectiveLabels": 0,
+              "wireChains": 0
+            }
+          }
+        ],
+        "printedLabels": 48,
+        "ports": 0,
+        "source": "logs/25-audit-merged.log + logs/32-audit-json-merged.log"
+      },
+      "pkeCheck": {
+        "exitCode": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 0,
+        "parts": 16,
+        "blocks": 1,
+        "wireLength": 1805,
+        "note": "pke check 是设计级（design.json 仍描述 1 张原理图页）；工程级合并状态由 audit/validate/ERC/netlist/DRC 验证。",
+        "source": "logs/26-check-merged.log"
+      },
+      "clientSchDrc": {
+        "exitCode": 0,
+        "fatal": 0,
+        "error": 0,
+        "warn": 0,
+        "total": 0,
+        "passed": true,
+        "source": "logs/27-sch-drc-merged.log"
+      },
+      "clientNetlist": {
+        "exitCode": 0,
+        "parts": 16,
+        "pins": 107,
+        "nets": 10,
+        "netSizes": {
+          "3V3": [
+            "C2.2",
+            "C3.2",
+            "J2.1",
+            "R3.1",
+            "R4.1",
+            "R5.1",
+            "U1.3",
+            "U2.2",
+            "U2.4"
+          ],
+          "5V": [
+            "C1.1",
+            "J1.A4B9",
+            "J1.B4A9",
+            "U2.3"
+          ],
+          "BOOT": [
+            "J2.6",
+            "R4.2",
+            "SW1.3",
+            "SW1.4",
+            "U1.23"
+          ],
+          "CC1": [
+            "J1.A5",
+            "R1.1"
+          ],
+          "CC2": [
+            "J1.B5",
+            "R2.1"
+          ],
+          "EN": [
+            "C4.2",
+            "J2.5",
+            "R3.2",
+            "SW2.3",
+            "SW2.4",
+            "U1.8"
+          ],
+          "GND": [
+            "C1.2",
+            "C2.1",
+            "C3.1",
+            "C4.1",
+            "D1.2",
+            "J1.1",
+            "J1.2",
+            "J1.3",
+            "J1.4",
+            "J1.A1B12",
+            "J1.B1A12",
+            "J2.2",
+            "R1.2",
+            "R2.2",
+            "SW1.1",
+            "SW1.2",
+            "SW2.1",
+            "SW2.2",
+            "U1.1",
+            "U1.11",
+            "U1.14",
+            "U1.2",
+            "U1.36",
+            "U1.37",
+            "U1.38",
+            "U1.39",
+            "U1.40",
+            "U1.41",
+            "U1.42",
+            "U1.43",
+            "U1.44",
+            "U1.45",
+            "U1.46",
+            "U1.47",
+            "U1.48",
+            "U1.49",
+            "U1.50",
+            "U1.51",
+            "U1.52",
+            "U1.53",
+            "U2.1"
+          ],
+          "LED_A": [
+            "D1.1",
+            "R5.2"
+          ],
+          "UART_RX": [
+            "J2.4",
+            "U1.30"
+          ],
+          "UART_TX": [
+            "J2.3",
+            "U1.31"
+          ]
+        },
+        "unchangedFromPremerge": true,
+        "source": "logs/28-client-netlist-merged.log + schematic/client-netlist.json"
+      },
+      "screenshots": {
+        "exitCode": 0,
+        "rawDir": "screenshots/raw",
+        "rawFiles": [
+          {
+            "file": "SYSTEM.png",
+            "bytes": 620216,
+            "note": "扩展名 .png，实为 ZIP（含两页）"
+          },
+          {
+            "file": "1_ESP32C3_MIN.png",
+            "bytes": 623149,
+            "note": "扩展名 .png，实为 ZIP（含两页）"
+          }
+        ],
+        "pageOrderFromZipEntries": [
+          {
+            "order": 1,
+            "title": "SYSTEM",
+            "entry": "SCH_Schematic1_1-SYSTEM_2026-12-21.png",
+            "dimensions": [
+              1701,
+              1191
+            ],
+            "bytes": 347419
+          },
+          {
+            "order": 2,
+            "title": "1_ESP32C3_MIN",
+            "entry": "SCH_Schematic1_2-1_ESP32C3_MIN_2026-12-21.png",
+            "dimensions": [
+              1511,
+              1138
+            ],
+            "bytes": 275390
+          }
+        ],
+        "extracted": [
+          {
+            "page": 1,
+            "title": "SYSTEM",
+            "sourceZip": "raw/1_ESP32C3_MIN.png",
+            "sourceEntry": "SCH_Schematic1_1-SYSTEM_2026-12-21.png",
+            "file": "screenshots/SYSTEM.png",
+            "bytes": 347419,
+            "sha256": "fc0e6aaab0280c7eb78cdd072b20ae3cff3cf36d2e273cf4ae9162c6177d0494",
+            "dimensions": [
+              1701,
+              1191
+            ]
+          },
+          {
+            "page": 2,
+            "title": "1_ESP32C3_MIN",
+            "sourceZip": "raw/1_ESP32C3_MIN.png",
+            "sourceEntry": "SCH_Schematic1_2-1_ESP32C3_MIN_2026-12-21.png",
+            "file": "screenshots/1_ESP32C3_MIN.png",
+            "bytes": 275390,
+            "sha256": "06b1b156d271b295c07d39f5a631b6ed8b3ce2af182c379408255ba131f3cbb8",
+            "dimensions": [
+              1511,
+              1138
+            ]
+          }
+        ],
+        "dimensions": {
+          "SYSTEM": {
+            "width": 1701,
+            "height": 1191
+          },
+          "1_ESP32C3_MIN": {
+            "width": 1511,
+            "height": 1138
+          }
+        },
+        "page1": {
+          "file": "screenshots/SYSTEM.png",
+          "bytes": 347419,
+          "sha256": "fc0e6aaab0280c7eb78cdd072b20ae3cff3cf36d2e273cf4ae9162c6177d0494"
+        },
+        "page2": {
+          "file": "screenshots/1_ESP32C3_MIN.png",
+          "bytes": 275390,
+          "sha256": "06b1b156d271b295c07d39f5a631b6ed8b3ce2af182c379408255ba131f3cbb8"
+        },
+        "crossZipComparison": {
+          "note": "raw/SYSTEM.png (captured while page 1 was active) and raw/1_ESP32C3_MIN.png (captured while page 2 was active) both contain page 1 + page 2. Page 1 is byte-identical; page 2 differs only in grid tone (mean abs diff ~12.5/255, geometric content identical), so the deliverable page-2 PNG is taken from raw/1_ESP32C3_MIN.png.",
+          "pages": [
+            {
+              "page": 1,
+              "title": "SYSTEM",
+              "activePage2Export": {
+                "entry": "SCH_Schematic1_1-SYSTEM_2026-12-21.png",
+                "bytes": 347419,
+                "sha256": "fc0e6aaab0280c7eb78cdd072b20ae3cff3cf36d2e273cf4ae9162c6177d0494"
+              },
+              "activePage1Export": {
+                "entry": "SCH_Schematic1_1-SYSTEM_2026-12-21.png",
+                "bytes": 347419,
+                "sha256": "fc0e6aaab0280c7eb78cdd072b20ae3cff3cf36d2e273cf4ae9162c6177d0494"
+              },
+              "identical": true
+            },
+            {
+              "page": 2,
+              "title": "1_ESP32C3_MIN",
+              "activePage2Export": {
+                "entry": "SCH_Schematic1_2-1_ESP32C3_MIN_2026-12-21.png",
+                "bytes": 275390,
+                "sha256": "06b1b156d271b295c07d39f5a631b6ed8b3ce2af182c379408255ba131f3cbb8"
+              },
+              "activePage1Export": {
+                "entry": "SCH_Schematic1_2-1_ESP32C3_MIN_2026-12-21.png",
+                "bytes": 272457,
+                "sha256": "e05961745ca6631ef4a4d45eb240bf48651275a0147f39df7ebf00d7af7b93af"
+              },
+              "identical": false
+            }
+          ]
+        },
+        "source": "logs/29-screenshot-merged.log + logs/30-unpack-screenshots.log + screenshots/unpack-report.json"
+      },
+      "crosscheck": {
+        "ok": true,
+        "checks": 44,
+        "passed": 44,
+        "failed": 0,
+        "source": "schematic/netlist-crosscheck.json + logs/36-crosscheck.log"
+      }
+    },
+    "fixNc": {
+      "executed": false,
+      "needed": false,
+      "reason": "build 日志显示 client: marked 32 NC pin(s) no-connect（32/32 自动标记），且合并前后 sch-drc 均 0 fatal/0 error/0 warn；无遗漏 NC，按约定“如 build 提示 NC 漏标才 fix-nc”，故未执行。"
+    }
+  },
+  "layout": {
+    "blockFrame": [
+      25,
+      287.5,
+      1430,
+      957
+    ],
+    "placements": {
+      "J1": [
+        220,
+        820,
+        0
+      ],
+      "R1": [
+        110,
+        830,
+        180
+      ],
+      "R2": [
+        110,
+        720,
+        0
+      ],
+      "C1": [
+        390,
+        810,
+        90
+      ],
+      "U2": [
+        520,
+        800,
+        0
+      ],
+      "C2": [
+        490,
+        700,
+        90
+      ],
+      "C3": [
+        540,
+        700,
+        90
+      ],
+      "U1": [
+        1050,
+        700,
+        0
+      ],
+      "R3": [
+        820,
+        820,
+        0
+      ],
+      "R4": [
+        820,
+        620,
+        0
+      ],
+      "C4": [
+        760,
+        740,
+        90
+      ],
+      "SW1": [
+        760,
+        440,
+        0
+      ],
+      "SW2": [
+        920,
+        440,
+        0
+      ],
+      "D1": [
+        690,
+        340,
+        0
+      ],
+      "R5": [
+        770,
+        340,
+        180
+      ],
+      "J2": [
+        1380,
+        620,
+        0
+      ]
+    },
+    "placementNotes": [
+      "R1 (110,830,180)、R2 (110,720,0)：均在 10 网格上；R2 旋转 0 + y=720 让 CC2 走线沿 x=90 上行，给 J1 底部 5V/GND 标签让出 x=130 的干净落点（见 iterationHistory）",
+      "D1 (690,340,0)、R5 (770,340,180)：LED 链镜像为 GND—D1—LED_A—R5—3V3；D1 旋转 0 使发光箭头在符号上方，避免压 KT-0603R 值文字",
+      "本轮（合并）未改 C3/SW/A 任何布局：design-source.json、design.json、wiring.json、label-anchors.json、design-final.json 哈希与第 1 轮一致（design-final 9d00b77a…）",
+      "J1 (220,820,0)、J2 (1380,620,0) stubLengths=45；J1 EH 1–4 短 tie 到 GND",
+      "U1 (1050,700,0)：左 1/2 tie、11/14 各自 stub；右 36–53 单条 tie 链；UART_TX/RX 在 31/30 右侧 25 单位 stub + 标签",
+      "3 个电源符号：5V@C1.1 (390,765)、3V3@C2.2 (490,745)、GND@C2.1 (490,655)；其余电源脚为同名标签",
+      "第 1 页 SYSTEM 为框图原生图形，不在 design.json 中（design.json 只描述原理图页）；合并只发生在构建后的工程文件层"
+    ],
+    "visualQa": {
+      "method": "read_image 目检两页整页（screenshots/SYSTEM.png、screenshots/1_ESP32C3_MIN.png）+ 14 张局部放大（screenshots/details/：原理图 9 张 + SYSTEM 框图 5 张）+ 只读模型 tools/inspect-esch2.mjs（标签文字框 vs 引脚号/位号/值文字框）",
+      "result": "两页均无标签堆叠/互压/压器件/压位号值/穿符号/NC 压字，SYSTEM 框图文字与连线无重叠、箭头指向正确。第 2 页标题栏显示“页 2 共 2”。保留 1 处符号自带外观问题（SW1/SW2 位号落在开关触点横线上，见 knownLimitations）。"
+    }
+  },
+  "iterationHistory": [
+    {
+      "round": "baseline (Lead probe, read-only, 18:26–18:33)",
+      "note": "Lead 试画基线：布局/连线可用，但 D1 旋转 180° 使 LED 箭头压 KT-0603R 值文字；J1 底部 5V/GND 标签贴/压引脚号 B4A9/B1A12。仅作参考，未交付。证据：screenshots/iteration/00-lead-probe-baseline.png、01-probe-d1-arrows-over-KT-0603R.png。"
+    },
+    {
+      "round": "iteration 1 (D1/R5 mirrored, R2 still at 110,750,180)",
+      "at": "2026-12-21 18:30–18:37 (+08:00)",
+      "note": "D1/R5 调整后 wire/build/clean/audit 通过；06-final 首次因 EDA 客户端退出（SERVER_SHUTTING_DOWN）失败，重开 headless 客户端后 06–13 通过。目检发现 J1 底部 GND 标签仍与 B1A12 引脚号相碰。失败记录保留在 logs/06-final-attempts-failed.log，目检证据在 screenshots/iteration/02-iter1-j1-gnd-label-on-B1A12-pin-number.png。"
+    },
+    {
+      "round": "iteration 2 (round 1 delivered: R2 -> 110,720,0; 1-page project)",
+      "at": "2026-12-21 18:43:18–18:55 (+08:00)",
+      "note": "完整流程 00-reset→13-screenshot 全部 exit 0；15:xx 补充 14–19 + crosscheck + 文档。产出一页工程（1_ESP32C3_MIN）与单页截图 275333 B。证据保留在 logs/00–19（18-crosscheck 改名为 premerge-18-crosscheck.*）；单页截图移至 screenshots/iteration/03-premerge-single-page-1_ESP32C3_MIN.png。"
+    },
+    {
+      "round": "iteration 3 (round 2: block diagram merged as page 1, per SKILL.md 18:52 强制合并)",
+      "at": "2026-12-21 19:04:47–19:10 (+08:00)",
+      "note": "复制 lead/merge-blockdiagram.cjs 到 tools/ 并执行合并（logs/20-merge-blockdiagram.log）；未重新 build（会丢 SYSTEM 页），只重跑合并后的全部门禁（logs/21–35）与 crosscheck（logs/36）。验证：manifest SYSTEM@0.5→1_ESP32C3_MIN@1、SYSTEM.esch2 SCH_PAGE META zIndex=0.5、客户端 pagesOf() 顺序 SYSTEM→1_ESP32C3_MIN、截图 ZIP 条目 1-SYSTEM / 2-1_ESP32C3_MIN、第 2 页标题栏“页 2 共 2”。第 2 页 esch2 与合并前逐字节一致（4c0f7fc0…）；client-netlist.json 与合并前逐字节一致（67df4e1c…）。"
+    }
+  ],
+  "knownWarnings": [
+    "合并后 lint-layout：0 error / 48 warning = 42 L010（1_ESP32C3_MIN 页：stub/tie 端点悬空，标签不是电气负载）+ 6 L005（SYSTEM 页：框图外层边界大框与 6 个内部矩形框被 lint 当作 block frames 判重叠，属框图固有 false positive）。lint score 49/100（原理图页 16，SYSTEM 页 82）。不宣称 0 warning；明细见 logs/23-lint-merged.log、logs/33-lint-json-merged.log。",
+    "合并前 lint-layout（1 页）：0 error / 42 warning（全部 L010），score 16/100；保留作构建阶段对照（logs/09-lint.log）。",
+    "U1 的 18 个右侧 GND 脚（36–53）合并为一条短 tie 链，产生 16 个 junction dot（37–52 各一个）；J1 EH 1–4 tie 链另有 2 个 junction dot；全页共 18 个连接点红点（目检）。",
+    "EDA 客户端为空闲会退出的 headless 进程：第 1 轮 06-final（迭代 1）与 19-check 各遇到一次客户端退出，重启后重试成功；第 2 轮合并后门禁（21–35）无中断。失败输出保留在 logs/06-final-attempts-failed.log、logs/19-check-attempts-failed.log。"
+  ],
+  "knownLimitations": [
+    "SYSTEM 第 1 页无标题栏：render-blockdiagram 输出 A3 8×6 分区图框 + 框图原生图形（1701×1191 PNG；Title Block=0、showTitleBlock=false）；页 2 原理图有 A3 7×6 图框 + 标题栏（页 2 共 2；1511×1138 PNG）。两页尺寸/图框分区不同是 render-blockdiagram 与 eprj3 构建器的既有差异，不影响页序与内容。",
+    "SW1/SW2 位号 SW1/SW2 由 easyeda-eprj3 build 的 attrRows 自动放在 4 脚开关符号 bbox 上方 +8 处，落在开关符号的上触点横线上（截图显示 1SW1 2）；Skill 自带参考样例 examples/clean-mcu/3_MCU.png 渲染相同。该文字不属于网络标签，pke audit / lint / 客户端 sch-drc 均不报错；不改符号库或手工后处理无法在标准流程中消除。本轮按 Lead 要求不改布局、如实记录。",
+    "pke clean/audit 的避让模型不建模符号内部“引脚号文字”；已用只读模型 tools/inspect-esch2.mjs 复核 J1/U1/U2/SW/D1/J2（J1 已通过 R2 改位消除重叠；U1/U2 标签距引脚号约 1–2 单位，无重叠）。",
+    "C3（100nF）按已确认 B2 模块与 C2 同组放在 U2 输出侧。product.json R-2（Lead 2026-12-21 19:02 修订）已明确：“靠近 U1.3”的物理布局属 PCB 阶段，本次不做 PCB；原理图上 C3 与 C2 同在 LDO 输出侧（与已确认框图 B2 一致），C3.2 与 U1.3 同在 3V3 网——与本实现一致；按 Lead 要求本轮未改 C3 布局。",
+    "多页截图输出：eda.js screenshot 在 2 页工程上按页各写一个文件（SYSTEM.png、1_ESP32C3_MIN.png），但每个文件实际是含两页的 ZIP（扩展名仍为 .png）。已解包并保留原始 ZIP 于 screenshots/raw/；两个 ZIP 的页 1 字节一致，页 2 仅网格底色不同（mean abs diff≈12.5/255，几何内容一致；交付页 2 取自 raw/1_ESP32C3_MIN.png，与合并前单页截图 mean abs diff≈0.006）。",
+    "合并脚本非幂等：tools/merge-blockdiagram.cjs 需在未合并的 1 页工程上执行一次；重复执行会生成新的 SYSTEM sheet uuid 并可能重复登记。复现请用 build --force 重新生成干净工程后再 merge（run-gates --from 00-reset 会按 A→B→C 顺序自动完成）；不要在已合并工程上再次 build（会删除 SYSTEM 页），也不要单独重复 merge。",
+    "blockdiagram/esp32c3-min-block 仅为渲染中间产物（1 页 SYSTEM，owner/client 与目标工程不同，已由合并脚本改写副本）；交付工程是合并后的 schematic/project/esp32c3-min.eprj3。未修改 blockdiagram/**。",
+    "R-5/M-7 的 LED 电流 1.3mA 为估算（Vf=2.0V、1kΩ），未实测；3V3 电压/纹波、LDO 温升、USB-C CC 协商等未实测。M-8 的 1A/0.35A≈2.86× 引用规格值。",
+    "本验证覆盖本地 pke 规则、easyeda-eprj3 离线检查与嘉立创 EDA 客户端（4.1.128）原理图 DRC/网表/截图；不含 PCB、Gerber/STEP/BOM、SI/PI、3D 装配、生产公差（R-7/CON-2）。",
+    "未在 EasyEDA Pro 桌面 GUI 中人工打开合并工程点检；建议用户在桌面端打开 schematic/project/esp32c3-min.eprj3 确认页序（SYSTEM 第 1 页 → 1_ESP32C3_MIN 第 2 页）后再确认交付。"
+  ],
+  "skillIssuesAndGaps": [
+    {
+      "id": "SG-1",
+      "title": "render-blockdiagram 只输出独立工程，缺 --merge/--into 能力",
+      "status": "已用本地工具补齐，建议 Skill 增加该能力",
+      "detail": "SKILL.md 18:52 新增“强制合并”，但 scripts/render-blockdiagram.js 只接受 --spec/--dir/--force，无法把框图页并入已有原理图工程。本次用 lead 提供的 tools/merge-blockdiagram.cjs 完成（复制到 schematic/tools/），并保留为可复现步骤（20-merge-blockdiagram）。建议 Skill：render-blockdiagram 增加 --merge <project> / --into <project>，或在阶段 2 文档中给出官方合并步骤，并让 pke/wire/build 能保留已合并页（当前 build --force 会丢弃 SYSTEM 页，必须 build 后再 merge）。",
+      "evidence": "logs/20-merge-blockdiagram.log；netlist-crosscheck.json R-9 断言；README §5"
+    },
+    {
+      "id": "SG-2",
+      "title": "框图页 L005 误报（lint 把框图 RECT 当 block frames）",
+      "status": "框图页固有，已如实记录",
+      "detail": "框图外层边界 + 6 个内部矩形框被 lint 判为 6 条 block frames overlap（L005）。非电气/版式错误，但会污染 lint warning 总数（48 而非 42）。建议 lint 跳过纯图形页（无 COMPONENT/PIN/WIRE）或识别框图页。",
+      "evidence": "logs/23-lint-merged.log、logs/33-lint-json-merged.log"
+    },
+    {
+      "id": "SG-3",
+      "title": "clean/audit 不建模引脚号文字，长引脚号连接器易被标签压字",
+      "status": "本次通过布局规避并记录",
+      "detail": "J1 的 A1B12/A4B9/B4A9/B1A12 等引脚号位于引脚区外侧；第 1 轮 clean 把 5V/GND 标签放到 x=162.5 时压住 B4A9/B1A12。本次用 R2 改位（(110,720,0)）让开 x=130。建议 clean/audit 把符号 Pin Number 文字纳入避让模型。",
+      "evidence": "screenshots/iteration/02-…png、verification.json iterationHistory"
+    },
+    {
+      "id": "SG-4",
+      "title": "4 脚开关符号自动位号行落在触点横线上",
+      "status": "已知外观限制（与参考样例一致）",
+      "detail": "attrRows 对 4 脚开关把 Designator 放在 bbox 上方 +8，正好落在上触点横线上（1SW1 2）。参考样例 clean-mcu 同样如此。建议按 symbol 类型/引脚行位置避让。",
+      "evidence": "screenshots/details/05-buttons-sw1-sw2.png"
+    },
+    {
+      "id": "SG-5",
+      "title": "单页多模块共享电源时 blockFrames 扩到全页导致框重叠",
+      "status": "第 1 轮已记录（RK-5/D-6/CON-8）",
+      "detail": "pke 的 blockFrames 在单页多模块共享 5V/3V3/GND 时会把每个模块框扩到共享网络全页范围，5 个框重叠；试画复现。本设计原理图页按用户确认只用 1 个总功能框，5 个逻辑模块改由第 1 页 SYSTEM 框图承载。",
+      "evidence": "logs/02-wire.log（frames: 1 block enclosed）、screenshots/devices"
+    },
+    {
+      "id": "SG-6",
+      "title": "多页截图输出是“扩展名 .png 的 ZIP”",
+      "status": "已解包并说明",
+      "detail": "2 页工程上 eda.js screenshot 每个输出文件都含两页 PNG（ZIP），且两个 ZIP 的页 2 网格底色略不同。建议 eda.js 直接写每页独立 PNG，或统一输出明确命名的 ZIP。",
+      "evidence": "screenshots/raw/、screenshots/unpack-report.json、tools/unpack-screenshots.py"
+    },
+    {
+      "id": "SG-7",
+      "title": "EDA headless 客户端空闲退出",
+      "status": "按 Lead 指引重启后重试",
+      "detail": "长时间空闲后 geometry/EDA 调用报 EDA client is not running / SERVER_SHUTTING_DOWN；执行 lceda-pro open --headless true 后恢复。",
+      "evidence": "logs/06-final-attempts-failed.log、logs/19-check-attempts-failed.log"
+    }
+  ],
+  "executed": [
+    "A 阶段（1 页工程构建）：00-reset → 01-doctor → 02-wire → 03-build → 04-clean → 05-audit → 06-final → 07-validate → 08-erc → 09-lint → 10-netlist → 11-sch-drc → 12-client-netlist → 13-screenshot（全部 exit 0）",
+    "A 阶段补充：14-audit-json、15-lint-json、16-validate-json、17-erc-json、19-check、18-crosscheck（旧，日志存档为 premerge-18-crosscheck.*）",
+    "B 阶段（合并）：复制 lead/merge-blockdiagram.cjs 到 tools/ 并运行 20-merge-blockdiagram（exit 0；SYSTEM 页并入 project 为第 1 页）",
+    "C 阶段（合并后门禁）：21-validate、22-ERC、23-lint、24-netlist --audit、25-pke audit、26-pke check、27-client sch-drc、28-client netlist、29-client screenshot、30-unpack-screenshots、31-client page order、32-audit-json、33-lint-json、34-validate-json、35-erc-json、36-crosscheck（全部 exit 0）",
+    "截图目检：两页整页 + screenshots/details/ 14 张局部图（原理图 9 + SYSTEM 5）+ 只读 esch2 文字框模型（tools/inspect-esch2.mjs）",
+    "R-1..R-6 / M-7 / M-8 / 合并页序 / 标题栏 / 截图 / 合并后门禁交叉核对：44/44 断言通过（netlist-crosscheck.json）",
+    "受保护路径只读核对（见 r9WriteScopeAudit）"
+  ],
+  "notExecuted": [
+    {
+      "item": "pke fix-nc",
+      "reason": "不需要：build 自动标记 32/32 NC，合并前后 sch-drc 均 0 fatal/0 error/0 warn；无遗漏 NC 引脚。"
+    },
+    {
+      "item": "合并后重新 build / 重新 wire / clean / final",
+      "reason": "build --force 会重建工程并丢弃 SYSTEM 页；按 Lead 要求不重新 build。合并后 design/wiring/design-final 未变（哈希一致），无需重跑 wire/final；clean 只影响第 2 页标签，第 2 页 esch2 已逐字节保持不变。复现时用 --from 00-reset 会按 A→B→C 自动重新 build + merge。"
+    },
+    {
+      "item": "重新渲染/修改 blockdiagram/esp32c3-min-block",
+      "reason": "框图已由用户确认；本轮只读复用，未重画/未修改（blockdiagram source 保持不变）。"
+    },
+    {
+      "item": "修改 C3 / SW 布局",
+      "reason": "按 Lead 指示本轮不改 C3/SW 布局：C3 保持与 U2/C2 同组（product.json R-2 已由 Lead 19:02 修订一致：“靠近 U1.3”属 PCB 阶段）；SW 位号作为已知外观限制记录。"
+    },
+    {
+      "item": "PCB / PCB DRC / 原理图↔PCB 网表 / Gerber / 钻孔 / PnP / STEP / 3D / BOM",
+      "reason": "超出 WP-03 与 R-7/CON-2 范围：仅原理图 + 验证（pcb=false，工程无 PCB 文件）。"
+    },
+    {
+      "item": "node test/run.js（Skill 自测）",
+      "reason": "不在 WP-03 门禁内，且会在 <repo> 下产生写入，超出本角色写入范围。"
+    },
+    {
+      "item": "EasyEDA Pro 桌面 GUI 人工打开/编辑/保存",
+      "reason": "本次为 headless 客户端自动化；工程已通过 validate、客户端 sch-drc、客户端网表、客户端页序、客户端截图。待用户在桌面端打开确认。"
+    },
+    {
+      "item": "实物测量（3V3 电压、LED 电流、LDO 温升/纹波、USB-C CC 协商）",
+      "reason": "无实物样板；M-7 为计算值。"
+    },
+    {
+      "item": "pke postprocess / interface-map / SHORT 短接映射；跨页端口规则",
+      "reason": "本设计无 SHORT 接口映射；单页原理图 ports=[]（CON-7 不覆盖跨页端口）；SYSTEM 页无电气端口。"
+    },
+    {
+      "item": "重跑 Skill 示例回归",
+      "reason": "不在 WP-03 范围；且会写入 <repo>/示例目录。"
+    }
+  ],
+  "r9WriteScopeAudit": {
+    "claim": "schematic-eng 的全部写入均在 <source-case>\\schematic\\** 内；未写入 <repo>、product.json、selection.json、diagram.json、blockdiagram/**、verify/**、lead/**。第 2 轮仅：读取 lead/merge-blockdiagram.cjs 与 lead/list-pages.js 复制到 schematic/tools/；读取 blockdiagram/esp32c3-min-block 合并进 schematic/project；只写 schematic/**。",
+    "round2Actions": [
+      "Copy-Item lead/merge-blockdiagram.cjs -> schematic/tools/merge-blockdiagram.cjs（SHA256 500e7075…，与源一致）",
+      "Copy-Item lead/list-pages.js -> schematic/tools/list-pages.js（SHA256 2a0e852a…，与源一致；用于 31-page-order-client）",
+      "运行 tools/merge-blockdiagram.cjs --project schematic/project --block blockdiagram/esp32c3-min-block --zindex 0.5（仅写 schematic/project 与 manifest）",
+      "screenshots/raw/* 为 29-screenshot-merged 输出；screenshots/SYSTEM.png 与 1_ESP32C3_MIN.png 由 tools/unpack-screenshots.py 解包",
+      "未重新 build；未写 blockdiagram/**、lead/**、verify/**、product.json、selection.json、diagram.json、<repo>"
+    ],
+    "evidenceLimitation": "未在开工前记录受保护文件哈希；会话期间其他 agent/用户并发写入部分受保护文件，因此不能用 mtime 单独证明“零改动”。第 2 轮观察（只读，19:10 复核）：blockdiagram/** 最新写入 18:34:30（早于本轮 19:04 合并，本轮未改）；product.json 19:02:54 与 lead/** 19:02:46 由 Lead 更新（CON-8 合并规则、R-2 C3 表述等；非本角色）；<repo> SKILL.md 18:52:03 由用户更新（强制合并规则；非本角色），scripts/** 仍为 2026-12-20；selection.json/diagram.json 未在本轮变化。",
+    "observedFromReadOnlyInspection": {
+      "product.json": "Lead 19:02 更新：CON-8 写入强制合并规则（SYSTEM 第 1 张、1_ESP32C3_MIN 第 2 张）；R-2 修订 C3 表述（与 B2 一致、靠近 U1.3 属 PCB）；stageConfirmations[2] 仍为空、requirements.status 仍 planned（schematic-eng 未写入）",
+      "<repo>/SKILL.md": "用户 18:52 新增“强制合并”规则；本轮只读该规则，未改 <repo>",
+      "blockdiagram/esp32c3-min-block": "1 页 SYSTEM，未修改（18:34:30）；作为渲染中间产物保留",
+      "lead/**": "Lead 19:02 更新（update-product-2.js 等）；其 merge-blockdiagram.cjs/list-pages.js 被复制到 schematic/tools/，源文件未改",
+      "verify/**": "仍不存在（verifier 尚未产出）"
+    }
+  },
+  "requirementAcceptance": [
+    {
+      "id": "R-1",
+      "title": "5V 供电输入（USB-C 16P + CC 5.1k + 10uF + EH 接 GND）",
+      "result": "pass (netlist/ERC/DRC)",
+      "evidence": [
+        "client-netlist.json：5V={J1.A4B9,J1.B4A9,U2.3,C1.1}；CC1={J1.A5,R1.1}；CC2={J1.B5,R2.1}；R1.2=R2.2=GND；J1.1/2/3/4=GND；C1=10uF(5V/GND)",
+        "netlist-crosscheck.json R-1 共 7 项全部 pass（合并后 44/44）",
+        "screenshots/details/01-usbc-input-j1-r1-r2.png、02-usbc-bottom-rows-5v-gnd.png",
+        "ERC 0/0（合并后）；client sch-drc 0/0/0（合并后）；netlist audit netcheck OK / mechanical OK（合并后）"
+      ]
+    },
+    {
+      "id": "R-2",
+      "title": "3.3V 稳压（AMS1117-3.3、C1/C2 10uF、C3 100nF）",
+      "result": "pass (netlist); 符合 Lead 19:02 修订后的 R-2（原理图上 C3 与 C2 同在 LDO 输出侧）",
+      "evidence": [
+        "client-netlist.json：5V→U2.3；U2.2/U2.4→3V3；3V3={C2.2,C3.2,J2.1,R3.1,R4.1,R5.1,U1.3,U2.2,U2.4}；C1/C2=10uF、C3=100nF；C1.2/C2.1/C3.1=GND",
+        "netlist-crosscheck.json R-2 共 3 项 pass",
+        "screenshots/details/03-ldo-u2-c1-c2-c3.png"
+      ],
+      "note": "C3 按已确认的 B2 模块与 C2 同组放在 U2 输出侧；product.json R-2（Lead 19:02 修订）已与此一致：“靠近 U1.3”属 PCB 阶段，原理图上 C3 与 C2 同在 LDO 输出侧、C3.2 与 U1.3 同在 3V3 网。本轮未改布局。"
+    },
+    {
+      "id": "R-3",
+      "title": "主控 ESP32-C3-MINI-1-N4（3V3/EN/BOOT/22 GND）",
+      "result": "pass (netlist/ERC/DRC)",
+      "evidence": [
+        "client-netlist.json：U1.3=3V3；EN={C4.2,J2.5,R3.2,SW2.3,SW2.4,U1.8}；BOOT={J2.6,R4.2,SW1.3,SW1.4,U1.23}；R3/R4=10k 上拉到 3V3；C4=1uF(EN/GND)",
+        "22 个 U1 GND 脚（1,2,11,14,36–53）全部在 GND；GND 共 41 脚",
+        "netlist-crosscheck.json R-3 共 5 项 pass；screenshots/details/04-mcu-u1.png、08-en-boot-r3-r4-c4.png"
+      ]
+    },
+    {
+      "id": "R-4",
+      "title": "EN/BOOT 按键（TS-1187A，1/2=GND、3/4=信号）",
+      "result": "pass (netlist/visual)",
+      "evidence": [
+        "client-netlist.json：SW1=[1=GND,2=GND,3=BOOT,4=BOOT]；SW2=[1=GND,2=GND,3=EN,4=EN]",
+        "netlist-crosscheck.json R-4 pass；screenshots/details/05-buttons-sw1-sw2.png",
+        "注：SW 位号自动落点外观见 knownLimitations（与参考样例一致；本轮按 Lead 要求不改布局）"
+      ]
+    },
+    {
+      "id": "R-5",
+      "title": "3V3 电源指示（R5 1k + 红色 0603 LED D1，约 1.3mA）",
+      "result": "pass (netlist/calculation); 未实测",
+      "evidence": [
+        "client-netlist.json：3V3→R5.1，R5.2=LED_A，D1.1(A)=LED_A，D1.2(K)=GND；R5=1k、D1=KT-0603R",
+        "M-7 计算：(3.3-2.0)/1k = 1.3mA ∈ [1.0,2.0]mA（netlist-crosscheck.json M-7 pass；未做实物测量）",
+        "screenshots/details/06-led-d1-r5.png"
+      ]
+    },
+    {
+      "id": "R-6",
+      "title": "1x6 排针 J2（3V3/GND/UART_TX/UART_RX/EN/BOOT）",
+      "result": "pass (netlist/visual)",
+      "evidence": [
+        "client-netlist.json：J2.1=3V3, J2.2=GND, J2.3=UART_TX, J2.4=UART_RX, J2.5=EN, J2.6=BOOT；U1.31(TXD0)=UART_TX、U1.30(RXD0)=UART_RX",
+        "UART_TX={J2.3,U1.31}、UART_RX={J2.4,U1.30}；原理图页 ports=[]（单页无跨页端口）；SYSTEM 页无电气网络",
+        "netlist-crosscheck.json R-6 共 3 项 pass；screenshots/details/07-header-j2.png"
+      ]
+    },
+    {
+      "id": "R-7",
+      "title": "交付范围（单页原理图 + 框图合并为同一工程的第 1 页 + 设计/验证记录 + 截图；不含 PCB/BOM/Gerber/STEP）",
+      "result": "pass (merged 2-page project; 待用户确认)",
+      "evidence": [
+        "合并工程 project/esp32c3-min.eprj3：2 页 = SYSTEM（第 1 页，框图，zIndex 0.5）→ 1_ESP32C3_MIN（第 2 页，原理图，zIndex 1；标题栏“页 2 共 2”）",
+        "project/sch/Schematic1/SYSTEM.esch2（54958 B）+ 1_ESP32C3_MIN.esch2（649593 B，与合并前逐字节一致 4c0f7fc0…）",
+        "客户端页序：pagesOf()=SYSTEM→1_ESP32C3_MIN；截图 ZIP 条目 1-SYSTEM / 2-1_ESP32C3_MIN；manifest 与页内 META zIndex 双重证据",
+        "截图：screenshots/SYSTEM.png（1701×1191）+ screenshots/1_ESP32C3_MIN.png（1511×1138）；原始 ZIP 在 screenshots/raw/；解包报告 screenshots/unpack-report.json",
+        "blockdiagram/esp32c3-min-block 仅为渲染中间产物（1 页 SYSTEM，未修改）；交付工程只有 schematic/project/esp32c3-min.eprj3",
+        "erp: 本记录 + netlist-crosscheck.json（44/44）；validate/DRC/netlist 合并后 0 错误；stageConfirmations[2] 待用户确认后由 Lead 填写"
+      ]
+    },
+    {
+      "id": "R-8",
+      "title": "画法与门禁（短桩+标签；check/audit/validate/ERC/sch-drc/netlist/L010）",
+      "result": "pass（合并后）",
+      "evidence": [
+        "合并后 pke check（设计级）：0 error / 0 warning（26-check-merged）",
+        "合并后 pke audit：OK（2 页；原理图 48 labels / 3 flags / 10 nets；SYSTEM 0 nets；0 error / 0 warning）",
+        "合并后 lint-layout：0 error / 48 warning = 42 L010（原理图页）+ 6 L005（SYSTEM 页框图固有 false positive）；L009=0、L008=0；score 49/100",
+        "合并后 validate：0 error / 0 warning；合并后 ERC：0 error / 0 warning（--no-pcb，design-final）",
+        "合并后 netlist audit：spec 16 parts / matches built；netcheck OK；mechanical OK；built.sheets=SYSTEM(0/0)+1_ESP32C3_MIN(110 pins/10 nets/32 NC)",
+        "合并后 client sch-drc：0 fatal / 0 error / 0 warn；client netlist：16 parts / 107 pins / 10 nets（与合并前逐字节一致）",
+        "截图：两页 PNG 解包并目检；SYSTEM 框图无文字/连线重叠，原理图无堆叠/压字（保留 SW 位号外观限制）"
+      ]
+    },
+    {
+      "id": "R-9",
+      "title": "过程约束（不写 <repo>/受保护文件；不伪造；未执行项如实列出）",
+      "result": "pass (self-attested; 受保护文件 mtime 证据受限)",
+      "evidence": [
+        "写入范围：仅 schematic/**；第 2 轮把 lead 工具复制到 schematic/tools/、把 blockdiagram 页合并进 schematic/project（均写入 schematic/），未改 blockdiagram/**、lead/**、verify/**、product.json、selection.json、diagram.json、<repo>",
+        "所有门禁数字来自 logs/*.log 原始输出与 tools 运行；失败尝试、客户端恢复、合并后门禁、lint 48=42+6 均如实记录",
+        "Skill 缺口如实记录：render-blockdiagram 缺 merge/--into（SG-1）等 7 项；blockdiagram 中间产物定位明确",
+        "executed / notExecuted 分列；已知限制与目检发现如实记录"
+      ]
+    }
+  ],
+  "metricsForLedger": {
+    "M-1": {
+      "value": "合并后 check 0 error / audit 0 error（2 页）/ L009=0",
+      "pass": true,
+      "evidence": "logs/26-check-merged.log、logs/25-audit-merged.log、logs/33-lint-json-merged.log"
+    },
+    "M-2": {
+      "value": "合并后 ERC 0 error / 0 warning",
+      "pass": true,
+      "evidence": "logs/22-erc-merged.log、logs/35-erc-json-merged.log"
+    },
+    "M-3": {
+      "value": "合并后 validate 0 error / 0 warning",
+      "pass": true,
+      "evidence": "logs/21-validate-merged.log、logs/34-validate-json-merged.log"
+    },
+    "M-4": {
+      "value": "合并后 client sch-drc 0 fatal / 0 error / 0 warn",
+      "pass": true,
+      "evidence": "logs/27-sch-drc-merged.log"
+    },
+    "M-5": {
+      "value": "合并后 netlist audit: netcheck OK / mechanical OK；client netlist 16/107/10 与 design-final 107 脚一致",
+      "pass": true,
+      "evidence": "logs/24-netlist-merged.log、netlist-crosscheck.json"
+    },
+    "M-6": {
+      "value": "合并后 lint 0 error / 48 warning（42 L010 原理图页 + 6 L005 SYSTEM 页框图固有 false positive，已如实报告）",
+      "pass": true,
+      "evidence": "logs/23-lint-merged.log、logs/33-lint-json-merged.log"
+    },
+    "M-7": {
+      "value": "1.3 mA（(3.3-2.0)/1k 估算，未实测）",
+      "pass": true,
+      "evidence": "netlist-crosscheck.json（M-7）"
+    },
+    "M-8": {
+      "value": "16 件；1A / 0.35A = 2.86×（引用规格值）；工程 2 页",
+      "pass": true,
+      "evidence": "netlist-crosscheck.json（M-8）"
+    }
+  },
+  "differencesFromProductJson": [
+    "SKILL.md 18:52 新增“强制合并”：交付工程由 1 页变为 2 页（SYSTEM 第 1 页 + 1_ESP32C3_MIN 第 2 页）；blockdiagram/esp32c3-min-block 变为渲染中间产物（仍保留、未修改）；原理图页内容/网络/布局未变（第 2 页 esch2 逐字节一致）。",
+    "product.json 已由 Lead 于 19:02 同步：CON-8 新增“系统框图与原理图强制合并为同一个 .eprj3 工程：SYSTEM 第 1 张、1_ESP32C3_MIN 第 2 张”，并记录 render-blockdiagram 缺 merge 能力；R-2 文字修订为“靠近 U1.3 属 PCB 阶段；原理图上 C3 与 C2 同在 LDO 输出侧（与 B2 一致），C3.2 与 U1.3 同在 3V3 网”——与本实现一致。",
+    "CON-1 的“单页原理图（sheets=1）”指 design.json 的原理图设计页数（1 页）；合并后的交付工程含 2 页：SYSTEM 框图页 + 1 张原理图页。design.json/design-final.json 仍只描述原理图页（合并发生在工程文件层）。",
+    "合并后 lint 由 0 error/42 warning 变为 0 error/48 warning（新增 6 条 L005 在 SYSTEM 页，属框图外框与 6 个内部框被当 block frames 的误报）；已在 verification/README 如实记录，不宣称 0 warning。",
+    "SW 位号外观：按 Lead 指示本轮不改布局，作为已知外观限制记录（与 Skill 参考样例 clean-mcu 一致）。",
+    "product.json 的 requirements.status 仍为 planned、metrics.value 仍为 null、stageConfirmations[2] 为空——由 Lead 在用户确认后统一收口；本文件 metricsForLedger 提供实测值供合并。",
+    "本阶段未执行 PCB/BOM/制造文件（符合 R-7/CON-2）；未做实物测量；未重新 build（避免丢 SYSTEM 页）。"
+  ],
+  "openQuestionsForLead": [
+    "请用户确认合并后的 2 页工程与两张截图（SYSTEM 第 1 页 → 1_ESP32C3_MIN 第 2 页）；确认后由 Lead 填写 product.json 阶段 3 确认栏与 report.md。",
+    "请 Lead 在 report.md 记录 Skill 缺口 SG-1：render-blockdiagram 仅输出独立工程、缺 merge/--into；本次用本地 merge 工具补齐；建议 Skill 增加官方合并能力（含 build 保留已合并页）。",
+    "合并后 lint 的 6 条 L005（SYSTEM 页框图 false positive）建议在测试报告中单列说明；M-6 的 target 是“0 error；L010 数量如实报告”，实测 42 L010 + 6 L005 均如实上报。",
+    "受保护文件（product.json/lead/SKILL.md 等）在会话期间被其他成员/用户更新：请 Lead 在 R-9 收口时说明并区分作者（本轮 schematic-eng 只写 schematic/**）。"
+  ],
+  "artifacts": {
+    "design-source.json": {
+      "bytes": 4243,
+      "sha256": "62ea6c3c43cb784d0ea7e684710d7fd83ee3974125624254c521a96d51ed686a"
+    },
+    "design.json": {
+      "bytes": 19177,
+      "sha256": "a65aa4ddb6b2241aaa2d21c3f1c9e09398dc61c8385c33298e9ff2b36d3f39a2"
+    },
+    "wiring.json": {
+      "bytes": 427,
+      "sha256": "01bd357facc122575663c6491654eeefa54f28d5a5dbe680114ff284249e62bd"
+    },
+    "label-anchors.json": {
+      "bytes": 3631,
+      "sha256": "8fe17bdcec4db0ba32c602c2ad4455e49aace462268ec1d0b2eeef1ad82b93cf"
+    },
+    "design-final.json": {
+      "bytes": 19812,
+      "sha256": "9d00b77a8fa84a062b591c18a67924f30368e2a4258e9dc521ad8d5a0d810207"
+    },
+    "netlist-audit.json": {
+      "bytes": 14951,
+      "sha256": "38275252c1103c65d6072a8bd662ddbe9d9fd11455b7bfcbf972dfc7081fe76c"
+    },
+    "client-netlist.json": {
+      "bytes": 5989,
+      "sha256": "67df4e1c0c17813e658df97363cfbb355ad65752781342b982e48d13337b5d3a"
+    },
+    "netlist-crosscheck.json": {
+      "bytes": 10865,
+      "sha256": "29e04f918df7edad99381dbcda7701be36028a0c2ec84b41f3ad343fe4d3051e"
+    },
+    "project/esp32c3-min.eprj3": {
+      "bytes": 1718,
+      "sha256": "e80782504ae22422250f887d03c9efc8fa7a85e55fbbe573ff4aaa55316e0621"
+    },
+    "project/sch/Schematic1/SYSTEM.esch2": {
+      "bytes": 54958,
+      "sha256": "269ea8969993326f1e0a8795e0b7d97fe339503803ef0aaf3b0392b1604931bd"
+    },
+    "project/sch/Schematic1/1_ESP32C3_MIN.esch2": {
+      "bytes": 649593,
+      "sha256": "4c0f7fc089ffb7ecf80d69db4bf452adbaeaab85e5de4f1b994d771a26b218cd"
+    },
+    "project/sch/Schematic1/Schematic1.ecfg": {
+      "bytes": 304,
+      "sha256": "2b25900eb9184013ea10c36c5d2ab702c3c8b472604e763ff2c53a158f69bacb"
+    },
+    "project/sch/Schematic1/Schematic1.evar": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "screenshots/SYSTEM.png": {
+      "bytes": 347419,
+      "sha256": "fc0e6aaab0280c7eb78cdd072b20ae3cff3cf36d2e273cf4ae9162c6177d0494"
+    },
+    "screenshots/1_ESP32C3_MIN.png": {
+      "bytes": 275390,
+      "sha256": "06b1b156d271b295c07d39f5a631b6ed8b3ce2af182c379408255ba131f3cbb8"
+    },
+    "screenshots/unpack-report.json": {
+      "bytes": 4884,
+      "sha256": "8fe79c4f38fa707e014de10be164685f9317a60b4f8ec80f6d11916251171fe8"
+    },
+    "screenshots/raw/SYSTEM.png": {
+      "bytes": 620216,
+      "sha256": "c76845ce1b051bb72aee912ff7e3a20fe63623ca858abbca5ad23ee3da5fa53f"
+    },
+    "screenshots/raw/1_ESP32C3_MIN.png": {
+      "bytes": 623149,
+      "sha256": "80480d320e339147209a48f9ebd15b9215d5dab16b1a2422a8a1462d2e7b2090"
+    },
+    "screenshots/iteration/03-premerge-single-page-1_ESP32C3_MIN.png": {
+      "bytes": 275333,
+      "sha256": "a88bd61307d2988fe0c7e74eeeb705c0109efc1c5c87c0ffed045a7762454837"
+    },
+    "tools/merge-blockdiagram.cjs": {
+      "bytes": 8145,
+      "sha256": "500e7075f33e80c983b23d328f7a17d6a70b5e9eb3bf3c2ad435c462920c9c88"
+    },
+    "tools/unpack-screenshots.py": {
+      "bytes": 6415,
+      "sha256": "75b3317dc8bffeaba053c9fc190d0a348eedb45fcda7a12927b439cde60829f4"
+    }
+  },
+  "crosscheckSummary": {
+    "checks": 44,
+    "passed": 44,
+    "failed": 0,
+    "ok": true
+  },
+  "logsInventory": [
+    {
+      "file": "schematic/logs/00-reset.log",
+      "bytes": 145
+    },
+    {
+      "file": "schematic/logs/00-reset.meta.json",
+      "bytes": 280
+    },
+    {
+      "file": "schematic/logs/01-doctor.log",
+      "bytes": 306
+    },
+    {
+      "file": "schematic/logs/01-doctor.meta.json",
+      "bytes": 545
+    },
+    {
+      "file": "schematic/logs/02-wire.log",
+      "bytes": 3329
+    },
+    {
+      "file": "schematic/logs/02-wire.meta.json",
+      "bytes": 806
+    },
+    {
+      "file": "schematic/logs/03-build.log",
+      "bytes": 4418
+    },
+    {
+      "file": "schematic/logs/03-build.meta.json",
+      "bytes": 743
+    },
+    {
+      "file": "schematic/logs/04-clean.log",
+      "bytes": 5572
+    },
+    {
+      "file": "schematic/logs/04-clean.meta.json",
+      "bytes": 719
+    },
+    {
+      "file": "schematic/logs/05-audit.log",
+      "bytes": 141
+    },
+    {
+      "file": "schematic/logs/05-audit.meta.json",
+      "bytes": 637
+    },
+    {
+      "file": "schematic/logs/06-final-attempts-failed.log",
+      "bytes": 722
+    },
+    {
+      "file": "schematic/logs/06-final.log",
+      "bytes": 137
+    },
+    {
+      "file": "schematic/logs/06-final.meta.json",
+      "bytes": 718
+    },
+    {
+      "file": "schematic/logs/07-validate.log",
+      "bytes": 28
+    },
+    {
+      "file": "schematic/logs/07-validate.meta.json",
+      "bytes": 601
+    },
+    {
+      "file": "schematic/logs/08-erc.log",
+      "bytes": 32
+    },
+    {
+      "file": "schematic/logs/08-erc.meta.json",
+      "bytes": 679
+    },
+    {
+      "file": "schematic/logs/09-lint.log",
+      "bytes": 2178
+    },
+    {
+      "file": "schematic/logs/09-lint.meta.json",
+      "bytes": 620
+    },
+    {
+      "file": "schematic/logs/10-netlist.log",
+      "bytes": 190
+    },
+    {
+      "file": "schematic/logs/10-netlist.meta.json",
+      "bytes": 767
+    },
+    {
+      "file": "schematic/logs/11-sch-drc.log",
+      "bytes": 172
+    },
+    {
+      "file": "schematic/logs/11-sch-drc.meta.json",
+      "bytes": 578
+    },
+    {
+      "file": "schematic/logs/12-client-netlist.log",
+      "bytes": 169
+    },
+    {
+      "file": "schematic/logs/12-client-netlist.meta.json",
+      "bytes": 670
+    },
+    {
+      "file": "schematic/logs/13-screenshot.log",
+      "bytes": 273
+    },
+    {
+      "file": "schematic/logs/13-screenshot.meta.json",
+      "bytes": 670
+    },
+    {
+      "file": "schematic/logs/14-audit-json.log",
+      "bytes": 6129
+    },
+    {
+      "file": "schematic/logs/14-audit-json.meta.json",
+      "bytes": 651
+    },
+    {
+      "file": "schematic/logs/15-lint-json.log",
+      "bytes": 12665
+    },
+    {
+      "file": "schematic/logs/15-lint-json.meta.json",
+      "bytes": 647
+    },
+    {
+      "file": "schematic/logs/16-validate-json.log",
+      "bytes": 37
+    },
+    {
+      "file": "schematic/logs/16-validate-json.meta.json",
+      "bytes": 597
+    },
+    {
+      "file": "schematic/logs/17-erc-json.log",
+      "bytes": 247
+    },
+    {
+      "file": "schematic/logs/17-erc-json.meta.json",
+      "bytes": 691
+    },
+    {
+      "file": "schematic/logs/19-check-attempts-failed.log",
+      "bytes": 503
+    },
+    {
+      "file": "schematic/logs/19-check.log",
+      "bytes": 3756
+    },
+    {
+      "file": "schematic/logs/19-check.meta.json",
+      "bytes": 646
+    },
+    {
+      "file": "schematic/logs/20-merge-blockdiagram.log",
+      "bytes": 595
+    },
+    {
+      "file": "schematic/logs/20-merge-blockdiagram.meta.json",
+      "bytes": 826
+    },
+    {
+      "file": "schematic/logs/21-validate-merged.log",
+      "bytes": 28
+    },
+    {
+      "file": "schematic/logs/21-validate-merged.meta.json",
+      "bytes": 604
+    },
+    {
+      "file": "schematic/logs/22-erc-merged.log",
+      "bytes": 32
+    },
+    {
+      "file": "schematic/logs/22-erc-merged.meta.json",
+      "bytes": 700
+    },
+    {
+      "file": "schematic/logs/23-lint-merged.log",
+      "bytes": 3006
+    },
+    {
+      "file": "schematic/logs/23-lint-merged.meta.json",
+      "bytes": 656
+    },
+    {
+      "file": "schematic/logs/24-netlist-merged.log",
+      "bytes": 190
+    },
+    {
+      "file": "schematic/logs/24-netlist-merged.meta.json",
+      "bytes": 804
+    },
+    {
+      "file": "schematic/logs/25-audit-merged.log",
+      "bytes": 203
+    },
+    {
+      "file": "schematic/logs/25-audit-merged.meta.json",
+      "bytes": 668
+    },
+    {
+      "file": "schematic/logs/26-check-merged.log",
+      "bytes": 3756
+    },
+    {
+      "file": "schematic/logs/26-check-merged.meta.json",
+      "bytes": 751
+    },
+    {
+      "file": "schematic/logs/27-sch-drc-merged.log",
+      "bytes": 172
+    },
+    {
+      "file": "schematic/logs/27-sch-drc-merged.meta.json",
+      "bytes": 608
+    },
+    {
+      "file": "schematic/logs/28-client-netlist-merged.log",
+      "bytes": 169
+    },
+    {
+      "file": "schematic/logs/28-client-netlist-merged.meta.json",
+      "bytes": 708
+    },
+    {
+      "file": "schematic/logs/29-screenshot-merged.log",
+      "bytes": 422
+    },
+    {
+      "file": "schematic/logs/29-screenshot-merged.meta.json",
+      "bytes": 757
+    },
+    {
+      "file": "schematic/logs/30-unpack-screenshots.log",
+      "bytes": 414
+    },
+    {
+      "file": "schematic/logs/30-unpack-screenshots.meta.json",
+      "bytes": 687
+    },
+    {
+      "file": "schematic/logs/31-page-order-client.log",
+      "bytes": 9717
+    },
+    {
+      "file": "schematic/logs/31-page-order-client.meta.json",
+      "bytes": 753
+    },
+    {
+      "file": "schematic/logs/32-audit-json-merged.log",
+      "bytes": 6460
+    },
+    {
+      "file": "schematic/logs/32-audit-json-merged.meta.json",
+      "bytes": 689
+    },
+    {
+      "file": "schematic/logs/33-lint-json-merged.log",
+      "bytes": 15533
+    },
+    {
+      "file": "schematic/logs/33-lint-json-merged.meta.json",
+      "bytes": 656
+    },
+    {
+      "file": "schematic/logs/34-validate-json-merged.log",
+      "bytes": 37
+    },
+    {
+      "file": "schematic/logs/34-validate-json-merged.meta.json",
+      "bytes": 633
+    },
+    {
+      "file": "schematic/logs/35-erc-json-merged.log",
+      "bytes": 390
+    },
+    {
+      "file": "schematic/logs/35-erc-json-merged.meta.json",
+      "bytes": 701
+    },
+    {
+      "file": "schematic/logs/36-crosscheck.log",
+      "bytes": 35
+    },
+    {
+      "file": "schematic/logs/36-crosscheck.meta.json",
+      "bytes": 567
+    },
+    {
+      "file": "schematic/logs/premerge-18-crosscheck.log",
+      "bytes": 35
+    },
+    {
+      "file": "schematic/logs/premerge-18-crosscheck.meta.json",
+      "bytes": 559
+    }
+  ]
+}

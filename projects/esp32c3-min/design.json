@@ -1,0 +1,1235 @@
+{
+  "name": "esp32c3-min",
+  "sheet": {
+    "schematic": "Schematic1",
+    "name": "P1"
+  },
+  "sheets": 1,
+  "sheetNames": [
+    "1_ESP32C3_MIN"
+  ],
+  "frame": {
+    "titleBlock": true
+  },
+  "powers": {
+    "5V": "up",
+    "3V3": "up",
+    "GND": "down"
+  },
+  "blocks": [
+    {
+      "title": "ESP32-C3 最小系统",
+      "desc": "USB-C 5V 输入 + AMS1117-3.3 + ESP32-C3-MINI-1-N4 + EN/BOOT 按键 + 3V3 指示 + 1x6 排针",
+      "parts": [
+        "J1",
+        "R1",
+        "R2",
+        "C1",
+        "U2",
+        "C2",
+        "C3",
+        "U1",
+        "R3",
+        "R4",
+        "C4",
+        "SW1",
+        "SW2",
+        "D1",
+        "R5",
+        "J2"
+      ]
+    }
+  ],
+  "expect": {
+    "decoupling": true
+  },
+  "parts": [
+    {
+      "id": "U1",
+      "ic": "ESP32-C3-MINI-1-N4",
+      "lcsc": "C2838502",
+      "name": "ESP32-C3-MINI-1-N4",
+      "value": "ESP32-C3-MINI-1-N4",
+      "autoNC": true,
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "3V3",
+        "8": "EN",
+        "11": "GND",
+        "14": "GND",
+        "23": "BOOT",
+        "30": "UART_RX",
+        "31": "UART_TX",
+        "36": "GND",
+        "37": "GND",
+        "38": "GND",
+        "39": "GND",
+        "40": "GND",
+        "41": "GND",
+        "42": "GND",
+        "43": "GND",
+        "44": "GND",
+        "45": "GND",
+        "46": "GND",
+        "47": "GND",
+        "48": "GND",
+        "49": "GND",
+        "50": "GND",
+        "51": "GND",
+        "52": "GND",
+        "53": "GND"
+      }
+    },
+    {
+      "id": "U2",
+      "ic": "AMS1117-3.3",
+      "lcsc": "C2891839",
+      "name": "AMS1117-3.3",
+      "value": "AMS1117-3.3",
+      "autoNC": true,
+      "pins": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "5V",
+        "4": "3V3"
+      }
+    },
+    {
+      "id": "J1",
+      "ic": "TYPE-C-31-M-12",
+      "lcsc": "C165948",
+      "name": "TYPE-C-31-M-12",
+      "value": "TYPE-C-31-M-12",
+      "autoNC": true,
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "GND",
+        "4": "GND",
+        "A1B12": "GND",
+        "A4B9": "5V",
+        "A5": "CC1",
+        "B5": "CC2",
+        "B4A9": "5V",
+        "B1A12": "GND"
+      }
+    },
+    {
+      "id": "SW1",
+      "ic": "TS-1187A-B-E-B",
+      "lcsc": "C2885180",
+      "name": "TS-1187A-B-E-B",
+      "value": "TS-1187A-B-E-B",
+      "autoNC": true,
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "BOOT",
+        "4": "BOOT"
+      }
+    },
+    {
+      "id": "SW2",
+      "ic": "TS-1187A-B-E-B",
+      "lcsc": "C2885180",
+      "name": "TS-1187A-B-E-B",
+      "value": "TS-1187A-B-E-B",
+      "autoNC": true,
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "EN",
+        "4": "EN"
+      }
+    },
+    {
+      "id": "J2",
+      "ic": "PZ254V-11-06P",
+      "lcsc": "C492405",
+      "name": "PZ254V-11-06P",
+      "value": "PZ254V-11-06P",
+      "autoNC": true,
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "UART_TX",
+        "4": "UART_RX",
+        "5": "EN",
+        "6": "BOOT"
+      }
+    },
+    {
+      "id": "D1",
+      "ic": "KT-0603R",
+      "lcsc": "C2286",
+      "name": "KT-0603R",
+      "value": "KT-0603R",
+      "autoNC": true,
+      "pins": {
+        "1": "LED_A",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R1",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "5.1k",
+      "pins": {
+        "1": "CC1",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R2",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "5.1k",
+      "pins": {
+        "1": "CC2",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R3",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "EN"
+      }
+    },
+    {
+      "id": "R4",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "BOOT"
+      }
+    },
+    {
+      "id": "R5",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "1k",
+      "pins": {
+        "1": "3V3",
+        "2": "LED_A"
+      }
+    },
+    {
+      "id": "C1",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "10uF",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "C2",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "10uF",
+      "pins": {
+        "1": "GND",
+        "2": "3V3"
+      }
+    },
+    {
+      "id": "C3",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "GND",
+        "2": "3V3"
+      }
+    },
+    {
+      "id": "C4",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "GND",
+        "2": "EN"
+      }
+    }
+  ],
+  "pcb": false,
+  "sch": {
+    "place": {
+      "J1": [
+        220,
+        820,
+        0
+      ],
+      "R1": [
+        110,
+        830,
+        180
+      ],
+      "R2": [
+        110,
+        720,
+        0
+      ],
+      "C1": [
+        390,
+        810,
+        90
+      ],
+      "U2": [
+        520,
+        800,
+        0
+      ],
+      "C2": [
+        490,
+        700,
+        90
+      ],
+      "C3": [
+        540,
+        700,
+        90
+      ],
+      "U1": [
+        1050,
+        700,
+        0
+      ],
+      "R3": [
+        820,
+        820,
+        0
+      ],
+      "R4": [
+        820,
+        620,
+        0
+      ],
+      "C4": [
+        760,
+        740,
+        90
+      ],
+      "SW1": [
+        760,
+        440,
+        0
+      ],
+      "SW2": [
+        920,
+        440,
+        0
+      ],
+      "D1": [
+        690,
+        340,
+        0
+      ],
+      "R5": [
+        770,
+        340,
+        180
+      ],
+      "J2": [
+        1380,
+        620,
+        0
+      ]
+    },
+    "wires": [
+      {
+        "net": "CC1",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            185,
+            845
+          ],
+          [
+            130,
+            845
+          ],
+          [
+            130,
+            830
+          ]
+        ]
+      },
+      {
+        "net": "CC2",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            185,
+            785
+          ],
+          [
+            90,
+            785
+          ],
+          [
+            90,
+            720
+          ]
+        ]
+      },
+      {
+        "net": "LED_A",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            710,
+            340
+          ],
+          [
+            750,
+            340
+          ]
+        ]
+      },
+      {
+        "net": "5V",
+        "sheet": 1,
+        "label": false,
+        "points": [
+          [
+            390,
+            790
+          ],
+          [
+            390,
+            765
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "sheet": 1,
+        "label": false,
+        "points": [
+          [
+            490,
+            720
+          ],
+          [
+            490,
+            745
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": false,
+        "points": [
+          [
+            490,
+            680
+          ],
+          [
+            490,
+            655
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            185,
+            875
+          ],
+          [
+            140,
+            875
+          ]
+        ]
+      },
+      {
+        "net": "5V",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            185,
+            865
+          ],
+          [
+            140,
+            865
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            90,
+            830
+          ],
+          [
+            65,
+            830
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            390,
+            830
+          ],
+          [
+            390,
+            855
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            800,
+            820
+          ],
+          [
+            775,
+            820
+          ]
+        ]
+      },
+      {
+        "net": "EN",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            840,
+            820
+          ],
+          [
+            865,
+            820
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            460,
+            810
+          ],
+          [
+            435,
+            810
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1005,
+            820
+          ],
+          [
+            1005,
+            810
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            460,
+            800
+          ],
+          [
+            435,
+            800
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            570,
+            800
+          ],
+          [
+            595,
+            800
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1005,
+            800
+          ],
+          [
+            980,
+            800
+          ]
+        ]
+      },
+      {
+        "net": "5V",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            460,
+            790
+          ],
+          [
+            435,
+            790
+          ]
+        ]
+      },
+      {
+        "net": "5V",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            185,
+            775
+          ],
+          [
+            140,
+            775
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            185,
+            765
+          ],
+          [
+            140,
+            765
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            255,
+            795
+          ],
+          [
+            255,
+            785
+          ],
+          [
+            255,
+            775
+          ],
+          [
+            255,
+            765
+          ]
+        ]
+      },
+      {
+        "net": "EN",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            760,
+            760
+          ],
+          [
+            760,
+            785
+          ]
+        ]
+      },
+      {
+        "net": "EN",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1005,
+            750
+          ],
+          [
+            980,
+            750
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            130,
+            720
+          ],
+          [
+            155,
+            720
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            540,
+            720
+          ],
+          [
+            540,
+            745
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            760,
+            720
+          ],
+          [
+            760,
+            695
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1005,
+            720
+          ],
+          [
+            980,
+            720
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1005,
+            690
+          ],
+          [
+            980,
+            690
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            540,
+            680
+          ],
+          [
+            540,
+            655
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1095,
+            830
+          ],
+          [
+            1095,
+            820
+          ],
+          [
+            1095,
+            810
+          ],
+          [
+            1095,
+            800
+          ],
+          [
+            1095,
+            790
+          ],
+          [
+            1095,
+            780
+          ],
+          [
+            1095,
+            770
+          ],
+          [
+            1095,
+            760
+          ],
+          [
+            1095,
+            750
+          ],
+          [
+            1095,
+            740
+          ],
+          [
+            1095,
+            730
+          ],
+          [
+            1095,
+            720
+          ],
+          [
+            1095,
+            710
+          ],
+          [
+            1095,
+            700
+          ],
+          [
+            1095,
+            690
+          ],
+          [
+            1095,
+            680
+          ],
+          [
+            1095,
+            670
+          ],
+          [
+            1095,
+            660
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1360,
+            645
+          ],
+          [
+            1315,
+            645
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1360,
+            635
+          ],
+          [
+            1315,
+            635
+          ]
+        ]
+      },
+      {
+        "net": "UART_TX",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1360,
+            625
+          ],
+          [
+            1315,
+            625
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            800,
+            620
+          ],
+          [
+            775,
+            620
+          ]
+        ]
+      },
+      {
+        "net": "BOOT",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            840,
+            620
+          ],
+          [
+            865,
+            620
+          ]
+        ]
+      },
+      {
+        "net": "UART_RX",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1360,
+            615
+          ],
+          [
+            1315,
+            615
+          ]
+        ]
+      },
+      {
+        "net": "UART_TX",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1095,
+            610
+          ],
+          [
+            1120,
+            610
+          ]
+        ]
+      },
+      {
+        "net": "EN",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1360,
+            605
+          ],
+          [
+            1315,
+            605
+          ]
+        ]
+      },
+      {
+        "net": "BOOT",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1005,
+            600
+          ],
+          [
+            980,
+            600
+          ]
+        ]
+      },
+      {
+        "net": "UART_RX",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1095,
+            600
+          ],
+          [
+            1120,
+            600
+          ]
+        ]
+      },
+      {
+        "net": "BOOT",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            1360,
+            595
+          ],
+          [
+            1315,
+            595
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            740,
+            460
+          ],
+          [
+            715,
+            460
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            780,
+            460
+          ],
+          [
+            805,
+            460
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            900,
+            460
+          ],
+          [
+            875,
+            460
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            940,
+            460
+          ],
+          [
+            965,
+            460
+          ]
+        ]
+      },
+      {
+        "net": "BOOT",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            740,
+            430
+          ],
+          [
+            715,
+            430
+          ]
+        ]
+      },
+      {
+        "net": "BOOT",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            780,
+            430
+          ],
+          [
+            805,
+            430
+          ]
+        ]
+      },
+      {
+        "net": "EN",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            900,
+            430
+          ],
+          [
+            875,
+            430
+          ]
+        ]
+      },
+      {
+        "net": "EN",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            940,
+            430
+          ],
+          [
+            965,
+            430
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            670,
+            340
+          ],
+          [
+            645,
+            340
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "sheet": 1,
+        "label": true,
+        "points": [
+          [
+            790,
+            340
+          ],
+          [
+            815,
+            340
+          ]
+        ]
+      }
+    ],
+    "flags": [
+      {
+        "net": "5V",
+        "kind": "up",
+        "at": [
+          390,
+          765
+        ],
+        "sheet": 1
+      },
+      {
+        "net": "3V3",
+        "kind": "up",
+        "at": [
+          490,
+          745
+        ],
+        "sheet": 1
+      },
+      {
+        "net": "GND",
+        "kind": "down",
+        "at": [
+          490,
+          655
+        ],
+        "sheet": 1
+      }
+    ],
+    "ports": [],
+    "frames": {
+      "1": [
+        25,
+        287.5,
+        1430,
+        957
+      ]
+    }
+  }
+}

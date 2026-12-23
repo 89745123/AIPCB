@@ -1,0 +1,123 @@
+{
+  "name": "esp32c3-min",
+  "sheet": {
+    "schematic": "Schematic1",
+    "name": "P1"
+  },
+  "sheets": 1,
+  "sheetNames": ["1_ESP32C3_MIN"],
+  "frame": { "titleBlock": true },
+  "powers": { "5V": "up", "3V3": "up", "GND": "down" },
+  "blocks": [
+    { "title": "ESP32-C3 最小系统", "desc": "USB-C 5V 输入 + AMS1117-3.3 + ESP32-C3-MINI-1-N4 + EN/BOOT 按键 + 3V3 指示 + 1x6 排针", "parts": ["J1", "R1", "R2", "C1", "U2", "C2", "C3", "U1", "R3", "R4", "C4", "SW1", "SW2", "D1", "R5", "J2"] }
+  ],
+  "expect": { "decoupling": true },
+  "parts": [
+    {
+      "id": "U1",
+      "ic": "ESP32-C3-MINI-1-N4",
+      "lcsc": "C2838502",
+      "name": "ESP32-C3-MINI-1-N4",
+      "value": "ESP32-C3-MINI-1-N4",
+      "autoNC": true,
+      "pins": {
+        "1": "GND", "2": "GND", "3": "3V3", "8": "EN",
+        "11": "GND", "14": "GND", "23": "BOOT",
+        "30": "UART_RX", "31": "UART_TX",
+        "36": "GND", "37": "GND", "38": "GND", "39": "GND", "40": "GND", "41": "GND", "42": "GND",
+        "43": "GND", "44": "GND", "45": "GND", "46": "GND", "47": "GND", "48": "GND", "49": "GND",
+        "50": "GND", "51": "GND", "52": "GND", "53": "GND"
+      }
+    },
+    {
+      "id": "U2",
+      "ic": "AMS1117-3.3",
+      "lcsc": "C2891839",
+      "name": "AMS1117-3.3",
+      "value": "AMS1117-3.3",
+      "autoNC": true,
+      "pins": { "1": "GND", "2": "3V3", "3": "5V", "4": "3V3" }
+    },
+    {
+      "id": "J1",
+      "ic": "TYPE-C-31-M-12",
+      "lcsc": "C165948",
+      "name": "TYPE-C-31-M-12",
+      "value": "TYPE-C-31-M-12",
+      "autoNC": true,
+      "pins": {
+        "A1B12": "GND", "A4B9": "5V", "A5": "CC1", "B5": "CC2", "B4A9": "5V", "B1A12": "GND",
+        "1": "GND", "2": "GND", "3": "GND", "4": "GND"
+      }
+    },
+    {
+      "id": "SW1",
+      "ic": "TS-1187A-B-E-B",
+      "lcsc": "C2885180",
+      "name": "TS-1187A-B-E-B",
+      "value": "TS-1187A-B-E-B",
+      "autoNC": true,
+      "pins": { "1": "GND", "2": "GND", "3": "BOOT", "4": "BOOT" }
+    },
+    {
+      "id": "SW2",
+      "ic": "TS-1187A-B-E-B",
+      "lcsc": "C2885180",
+      "name": "TS-1187A-B-E-B",
+      "value": "TS-1187A-B-E-B",
+      "autoNC": true,
+      "pins": { "1": "GND", "2": "GND", "3": "EN", "4": "EN" }
+    },
+    {
+      "id": "J2",
+      "ic": "PZ254V-11-06P",
+      "lcsc": "C492405",
+      "name": "PZ254V-11-06P",
+      "value": "PZ254V-11-06P",
+      "autoNC": true,
+      "pins": { "1": "3V3", "2": "GND", "3": "UART_TX", "4": "UART_RX", "5": "EN", "6": "BOOT" }
+    },
+    {
+      "id": "D1",
+      "ic": "KT-0603R",
+      "lcsc": "C2286",
+      "name": "KT-0603R",
+      "value": "KT-0603R",
+      "autoNC": true,
+      "pins": { "1": "LED_A", "2": "GND" }
+    },
+    { "id": "R1", "symbol": "RES", "footprint": "R0603", "value": "5.1k", "pins": { "1": "CC1", "2": "GND" } },
+    { "id": "R2", "symbol": "RES", "footprint": "R0603", "value": "5.1k", "pins": { "1": "CC2", "2": "GND" } },
+    { "id": "R3", "symbol": "RES", "footprint": "R0603", "value": "10k", "pins": { "1": "3V3", "2": "EN" } },
+    { "id": "R4", "symbol": "RES", "footprint": "R0603", "value": "10k", "pins": { "1": "3V3", "2": "BOOT" } },
+    { "id": "R5", "symbol": "RES", "footprint": "R0603", "value": "1k", "pins": { "1": "3V3", "2": "LED_A" } },
+    { "id": "C1", "symbol": "CAP", "footprint": "C0603", "value": "10uF", "pins": { "1": "5V", "2": "GND" } },
+    { "id": "C2", "symbol": "CAP", "footprint": "C0603", "value": "10uF", "pins": { "1": "GND", "2": "3V3" } },
+    { "id": "C3", "symbol": "CAP", "footprint": "C0603", "value": "100nF", "pins": { "1": "GND", "2": "3V3" } },
+    { "id": "C4", "symbol": "CAP", "footprint": "C0603", "value": "1uF", "pins": { "1": "GND", "2": "EN" } }
+  ],
+  "pcb": false,
+  "sch": {
+    "place": {
+      "J1": [220, 820, 0],
+      "R1": [110, 830, 180],
+      "R2": [110, 720, 0],
+      "C1": [390, 810, 90],
+      "U2": [520, 800, 0],
+      "C2": [490, 700, 90],
+      "C3": [540, 700, 90],
+      "U1": [1050, 700, 0],
+      "R3": [820, 820, 0],
+      "R4": [820, 620, 0],
+      "C4": [760, 740, 90],
+      "SW1": [760, 440, 0],
+      "SW2": [920, 440, 0],
+      "D1": [690, 340, 0],
+      "R5": [770, 340, 180],
+      "J2": [1380, 620, 0]
+    },
+    "wires": [],
+    "flags": [],
+    "ports": []
+  }
+}

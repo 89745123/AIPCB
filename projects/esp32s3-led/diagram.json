@@ -1,0 +1,732 @@
+{
+  "schema": "blockdiagram-spec/v1",
+  "meta": {
+    "project": "clean-led",
+    "title": "ESP32-S3 + WS2812B×8 灯板系统框图",
+    "revision": "A",
+    "author": "block-spec (Agent Teams)",
+    "generatedAt": "2026-12-21",
+    "updatedAt": "2026-12-21T20:05:00+08:00",
+    "source": "examples/esp32s3-led-clean/design.json（5 页：1_USB_IN / 2_LDO_3V3 / 3_MCU / 4_LED_SHIFT / 5_LED_CHAIN；40 器件 / 21 网络 / 5 功能块）",
+    "note": "像素坐标（左上原点，y 向下），由 scripts/render-blockdiagram.js 映射到 A3 原理图页（1680×1170，默认 --scale 1.2，居中）。图形对象为 RECT/POLY/CIRCLE/TEXT，不是电气网表，无引脚/网络连接。块按 5 页原理图的功能块划分；B3 内嵌主控核心与按键两个子框，L01 为图例框（不计入 5 个功能模块）。"
+  },
+  "overview": {
+    "content_bbox": [40, 30, 1320, 850],
+    "content_size_px": [1280, 820],
+    "orientation": "landscape",
+    "note": "content_bbox 1280×820 px，scale 1.2 → 1536×984 图框单位；A3 页 1680×1170，左右各留 72、上下各留 93，居中。标题/副标题在虚线外框上方；虚线外框内为 5 个功能模块（B3 含 2 个内嵌子框）、图例与 GND 公共母线。"
+  },
+  "style": {
+    "power_color": "#FF0000",
+    "signal_color": "#000000",
+    "gnd_color": "#000000",
+    "block_border_px": 2,
+    "power_width_px": 3,
+    "signal_width_px": 2,
+    "gnd_width_px": 2,
+    "legend_border_px": 1.5,
+    "arrow": "open_chevron",
+    "frame": "dashed"
+  },
+  "draw_order": ["frame", "blocks", "wires", "arrows", "icons", "texts"],
+  "frame": {
+    "id": "F01_outer_frame",
+    "type": "rect",
+    "rect": [55, 95, 1305, 835],
+    "stroke_color": "#000000",
+    "stroke_width_px": 2,
+    "fill": "none",
+    "line_style": "dashed",
+    "notes": ["黑色虚线外框＝系统边界；标题在框上方，图例在框内左下，GND 公共母线在框内底部。"]
+  },
+  "blocks": [
+    {
+      "id": "B1_usb_c_5v",
+      "name": "USB-C 输入与 5V 母线",
+      "sheet": "1_USB_IN",
+      "parts": ["J1", "U4", "R3", "R4", "R5", "R6", "C1", "C3", "C9"],
+      "rect": [70, 210, 270, 560],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": [
+        "J1 TYPE-C-31-M-12（16P 母座）+ U4 USBLC6-2SC6 ESD + R5/R6 5.1kΩ CC 下拉 + R3/R4 22Ω USB 串阻 + C1/C3 10µF、C9 470µF/10V 5V 母线储能/去耦。",
+        "右侧 (270,320) 输出 5V 至 B2 LDO；顶部 (170,210) 引出 5V 母线绕行顶部至 B4（U3 VCC）与 B5（LED 链供电）。",
+        "右侧 (270,218)/(270,250) 输出 USB D+/D− 至 B3 主控；底部 (170,560) 接 GND 公共母线。"
+      ]
+    },
+    {
+      "id": "B2_ldo_3v3",
+      "name": "3.3V LDO",
+      "sheet": "2_LDO_3V3",
+      "parts": ["U2", "C2", "C4", "C5"],
+      "rect": [320, 270, 490, 520],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": [
+        "U2 AMS1117-3.3（SOT-223，1A）5V→3V3；C2 100nF 输入去耦，C4 10µF + C5 100nF 输出去耦。",
+        "左侧 (320,320) 进 5V；右侧 (490,320) 出 3V3 至 B3 主控；底部 (405,520) 接 GND 公共母线。"
+      ]
+    },
+    {
+      "id": "B3_esp32_s3",
+      "name": "ESP32-S3 主控",
+      "sheet": "3_MCU",
+      "parts": ["U1", "R1", "R2", "C6", "C7", "C8", "SW1", "SW2"],
+      "rect": [535, 170, 815, 610],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": [
+        "U1 ESP32-S3-WROOM-1-N8；R1 10kΩ 上拉 EN + C8 1µF 对地；R2 10kΩ 上拉 BOOT；C6 10µF + C7 100nF 3V3 去耦；SW1 BOOT / SW2 RESET。",
+        "左侧 (535,218)/(535,250) 进 USB D+/D−（至 IO20/IO19）；左侧 (535,320) 进 3V3；右侧 (815,380) 出 LED_DIN_3V3（IO4）至 B4；底部 (675,610) 接 GND 公共母线。",
+        "内嵌 B3a 主控核心与 B3b 按键子块；二者用 EN、BOOT 两条双箭头相连（表示 MCU EN/BOOT ↔ 按键）。"
+      ]
+    },
+    {
+      "id": "B3a_mcu_core",
+      "name": "ESP32-S3 主控核心",
+      "parent": "B3_esp32_s3",
+      "parts": ["U1", "R1", "R2", "C6", "C7", "C8"],
+      "rect": [550, 212, 800, 414],
+      "border": { "color": "#000000", "width_px": 1.5, "style": "solid" },
+      "fill": "none",
+      "notes": ["B3 的内嵌主控核心子框：U1 引脚/网络说明与 R1/R2/C6/C7/C8 阻容作用；不含按键。"]
+    },
+    {
+      "id": "B3b_keys",
+      "name": "按键子块（SW1/SW2）",
+      "parent": "B3_esp32_s3",
+      "parts": ["SW1", "SW2"],
+      "rect": [550, 458, 800, 596],
+      "border": { "color": "#000000", "width_px": 1.5, "style": "solid" },
+      "fill": "none",
+      "notes": ["B3 的内嵌按键子框：SW2 RESET→EN，SW1 BOOT→BOOT；按下拉低，松开由 R1/R2 上拉为高；顶部与 B3a 以两条双箭头（W09/W10）相连。"]
+    },
+    {
+      "id": "B4_level_shift",
+      "name": "3.3V→5V 电平转换",
+      "sheet": "4_LED_SHIFT",
+      "parts": ["U3", "R7", "C18"],
+      "rect": [886, 280, 1040, 560],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": [
+        "U3 74AHCT1G125 单路同相缓冲（OE#=GND 常使能，VCC=5V）；R7 330Ω 串阻；C18 100nF 5V 去耦。",
+        "左侧 (886,380) 进 LED_DIN_3V3；右侧 (1040,430) 出 LED_SIG0 至 B5；顶部 (963,280) 进 5V（顶部 5V 母线支路）；底部 (963,560) 接 GND 公共母线。"
+      ]
+    },
+    {
+      "id": "B5_led_chain",
+      "name": "WS2812B ×8 LED 链",
+      "sheet": "5_LED_CHAIN",
+      "parts": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "C10", "C11", "C12", "C13", "C14", "C15", "C16", "C17"],
+      "rect": [1110, 210, 1290, 580],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": [
+        "D1–D8 WS2812B-V5 串联：D1.DIN=LED_SIG0，D1.DOUT→D2.DIN … D7.DOUT→D8.DIN，D8.DOUT 悬空 NC；每灯 VDD=5V、VSS=GND，C10–C17 各 100nF 就近去耦。",
+        "左侧 (1110,430) 进 LED_SIG0 至 D1.DIN；顶部 (1200,210) 进 5V；底部 (1200,580) 接 GND 公共母线。",
+        "块内 D1–D8 小方框为链式级联示意（图标 IC03），不是器件封装/电气连接。"
+      ]
+    },
+    {
+      "id": "L01_legend",
+      "name": "图例",
+      "rect": [75, 695, 450, 822],
+      "border": { "color": "#000000", "width_px": 1.5, "style": "solid" },
+      "fill": "none",
+      "notes": ["图例框：红色＝供电路径，黑色＝信号/控制/GND，虚线框＝系统边界，圆点＝分支节点；内含 2 条示意线（W17/W18）。"]
+    }
+  ],
+  "wires": [
+    {
+      "id": "W01_5v_to_ldo",
+      "net": "5V",
+      "layer": "power",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[270, 320], [320, 320]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [320, 320], "wings": [[308, 312], [308, 328]], "stroke_width_px": 3.5 }
+      ],
+      "notes": ["B1 5V 输出 → B2 LDO VIN（U2.3）；箭头尖落在 B2 左边框。"]
+    },
+    {
+      "id": "W02_3v3_to_mcu",
+      "net": "3V3",
+      "layer": "power",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[490, 320], [535, 320]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [535, 320], "wings": [[523, 312], [523, 328]], "stroke_width_px": 3.5 }
+      ],
+      "notes": ["B2 LDO 输出 3V3 → B3 ESP32-S3 主控（U1.2）；箭头尖落在 B3 左边框。"]
+    },
+    {
+      "id": "W03_usb_dp",
+      "net": "USB_DP",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[270, 218], [535, 218]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [535, 218], "wings": [[523, 210], [523, 226]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B1 USB D+（J1.A6/B6 → U4 → R3 22Ω → MCU_DP）→ B3 主控（U1.14/IO20）；从 B2 顶部上方绕过，不穿过 B2。"]
+    },
+    {
+      "id": "W04_usb_dn",
+      "net": "USB_DN",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[270, 250], [535, 250]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [535, 250], "wings": [[523, 242], [523, 258]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B1 USB D−（J1.A7/B7 → U4 → R4 22Ω → MCU_DN）→ B3 主控（U1.13/IO19）；与 W03 平行，从 B2 顶部上方绕过。"]
+    },
+    {
+      "id": "W05_5v_bus_to_b4",
+      "net": "5V_BUS",
+      "layer": "power",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[170, 210], [170, 135], [963, 135], [963, 280]],
+      "arrows": [
+        { "end": "end", "direction": "down", "style": "open_chevron", "tip": [963, 280], "wings": [[955, 268], [971, 268]], "stroke_width_px": 3.5 }
+      ],
+      "notes": ["5V 母线：从 B1 顶部引出，沿顶部 y=135 绕过 B3，向下进入 B4 顶部（U3 VCC=5V、C18）；(963,135) 为分支点（红点 IC01），另分 W06 至 B5。"]
+    },
+    {
+      "id": "W06_5v_bus_to_b5",
+      "net": "5V_BUS",
+      "layer": "power",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[963, 135], [1200, 135], [1200, 210]],
+      "arrows": [
+        { "end": "end", "direction": "down", "style": "open_chevron", "tip": [1200, 210], "wings": [[1192, 198], [1208, 198]], "stroke_width_px": 3.5 }
+      ],
+      "notes": ["5V 母线：从 (963,135) 分支沿顶部继续向右，向下进入 B5 顶部为 WS2812B ×8 供电。"]
+    },
+    {
+      "id": "W07_led_din_3v3",
+      "net": "LED_DIN_3V3",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[815, 380], [886, 380]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [886, 380], "wings": [[874, 372], [874, 388]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B3 主控 LED_DIN_3V3（U1.4/IO4）→ B4 电平转换输入（U3.A/pin2）；箭头尖落在 B4 左边框。"]
+    },
+    {
+      "id": "W08_led_sig0",
+      "net": "LED_SIG0",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[1040, 430], [1110, 430]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [1110, 430], "wings": [[1098, 422], [1098, 438]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B4 电平转换输出（U3.Y → R7 330Ω）→ LED_SIG0 → B5 的 D1.DIN；与 B5 内 LED 链示意条（y=430）同高对齐。"]
+    },
+    {
+      "id": "W09_en_key",
+      "net": "EN",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[625, 414], [625, 458]],
+      "arrows": [
+        { "end": "start", "direction": "up", "style": "open_chevron", "tip": [625, 414], "wings": [[617, 426], [633, 426]], "stroke_width_px": 2.5 },
+        { "end": "end", "direction": "down", "style": "open_chevron", "tip": [625, 458], "wings": [[617, 446], [633, 446]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B3a 主控核心 ↔ B3b 按键：EN 双向箭头；SW2 RESET 按下将 EN 拉低。" ]
+    },
+    {
+      "id": "W10_boot_key",
+      "net": "BOOT",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[725, 414], [725, 458]],
+      "arrows": [
+        { "end": "start", "direction": "up", "style": "open_chevron", "tip": [725, 414], "wings": [[717, 426], [733, 426]], "stroke_width_px": 2.5 },
+        { "end": "end", "direction": "down", "style": "open_chevron", "tip": [725, 458], "wings": [[717, 446], [733, 446]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B3a 主控核心 ↔ B3b 按键：BOOT 双向箭头；SW1 BOOT 按下将 BOOT（IO0）拉低。" ]
+    },
+    {
+      "id": "W11_gnd_rail",
+      "net": "GND",
+      "layer": "ground",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[170, 665], [1200, 665]],
+      "arrows": [],
+      "notes": ["GND 公共母线：横向贯穿 5 个模块下方；与 W12–W16 垂直短接；T 接点 (405,665)/(675,665)/(963,665) 带黑点 IC02。"]
+    },
+    {
+      "id": "W12_gnd_b1",
+      "net": "GND",
+      "layer": "ground",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[170, 560], [170, 665]],
+      "arrows": [],
+      "notes": ["B1 底部 → GND 母线（母线左端点）。"]
+    },
+    {
+      "id": "W13_gnd_b2",
+      "net": "GND",
+      "layer": "ground",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[405, 520], [405, 665]],
+      "arrows": [],
+      "notes": ["B2 底部 → GND 母线（T 接，黑点）。"]
+    },
+    {
+      "id": "W14_gnd_b3",
+      "net": "GND",
+      "layer": "ground",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[675, 610], [675, 665]],
+      "arrows": [],
+      "notes": ["B3 底部 → GND 母线（T 接，黑点）。"]
+    },
+    {
+      "id": "W15_gnd_b4",
+      "net": "GND",
+      "layer": "ground",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[963, 560], [963, 665]],
+      "arrows": [],
+      "notes": ["B4 底部 → GND 母线（T 接，黑点）。"]
+    },
+    {
+      "id": "W16_gnd_b5",
+      "net": "GND",
+      "layer": "ground",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[1200, 580], [1200, 665]],
+      "arrows": [],
+      "notes": ["B5 底部 → GND 母线（母线右端点）。"]
+    },
+    {
+      "id": "W17_legend_power",
+      "net": "LEGEND_POWER",
+      "layer": "legend",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[95, 748], [155, 748]],
+      "arrows": [],
+      "notes": ["图例示意线：红色＝供电 / 电源路径。"]
+    },
+    {
+      "id": "W18_legend_signal",
+      "net": "LEGEND_SIGNAL",
+      "layer": "legend",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[95, 780], [155, 780]],
+      "arrows": [],
+      "notes": ["图例示意线：黑色＝信号 / 控制 / GND。"]
+    }
+  ],
+  "icons": [
+    {
+      "id": "IC01_5v_junction",
+      "name": "5V 母线分支点（红色圆点）",
+      "primitives": [
+        { "type": "circle", "center": [963, 135], "radius": 3.2, "fill": "#FF0000", "stroke": "#FF0000", "stroke_width_px": 0.6 }
+      ],
+      "notes": ["(963,135) 处 5V 主线 W05 分出 W06 至 B5；不是电气连接点，仅示意分支。"]
+    },
+    {
+      "id": "IC02_gnd_junctions",
+      "name": "GND 母线与模块短接点（黑色圆点）",
+      "primitives": [
+        { "type": "circle", "center": [405, 665], "radius": 3.0, "fill": "#000000", "stroke": "#000000", "stroke_width_px": 0.6 },
+        { "type": "circle", "center": [675, 665], "radius": 3.0, "fill": "#000000", "stroke": "#000000", "stroke_width_px": 0.6 },
+        { "type": "circle", "center": [963, 665], "radius": 3.0, "fill": "#000000", "stroke": "#000000", "stroke_width_px": 0.6 }
+      ],
+      "notes": ["(405,665)/(675,665)/(963,665) 为 GND 母线与 B2/B3/B4 短接的 T 接点；B1/B5 为母线两端点，不加圆点。"]
+    },
+    {
+      "id": "IC03_led_chain",
+      "name": "WS2812B ×8 串联示意条（D1–D8）",
+      "primitives": [
+        { "type": "line", "from": [1110, 430], "to": [1119, 430], "stroke": "#000000", "stroke_width_px": 1.6, "note": "B5 左边缘至 D1 的引入线" },
+        { "type": "line", "from": [1134, 430], "to": [1140, 430], "stroke": "#000000", "stroke_width_px": 1.6, "note": "D1.DOUT → D2.DIN" },
+        { "type": "line", "from": [1155, 430], "to": [1161, 430], "stroke": "#000000", "stroke_width_px": 1.6, "note": "D2.DOUT → D3.DIN" },
+        { "type": "line", "from": [1176, 430], "to": [1182, 430], "stroke": "#000000", "stroke_width_px": 1.6, "note": "D3.DOUT → D4.DIN" },
+        { "type": "line", "from": [1197, 430], "to": [1203, 430], "stroke": "#000000", "stroke_width_px": 1.6, "note": "D4.DOUT → D5.DIN" },
+        { "type": "line", "from": [1218, 430], "to": [1224, 430], "stroke": "#000000", "stroke_width_px": 1.6, "note": "D5.DOUT → D6.DIN" },
+        { "type": "line", "from": [1239, 430], "to": [1245, 430], "stroke": "#000000", "stroke_width_px": 1.6, "note": "D6.DOUT → D7.DIN" },
+        { "type": "line", "from": [1260, 430], "to": [1266, 430], "stroke": "#000000", "stroke_width_px": 1.6, "note": "D7.DOUT → D8.DIN" },
+        { "type": "rect_filled", "rect": [1119, 422, 1134, 438], "fill": "#FFFFFF", "corner_radius_px": 1.2, "note": "D1 方框白底" },
+        { "type": "polygon_outline", "points": [[1119, 422], [1134, 422], [1134, 438], [1119, 438]], "closed": true, "stroke": "#000000", "stroke_width_px": 1.8, "note": "D1" },
+        { "type": "rect_filled", "rect": [1140, 422, 1155, 438], "fill": "#FFFFFF", "corner_radius_px": 1.2, "note": "D2 方框白底" },
+        { "type": "polygon_outline", "points": [[1140, 422], [1155, 422], [1155, 438], [1140, 438]], "closed": true, "stroke": "#000000", "stroke_width_px": 1.8, "note": "D2" },
+        { "type": "rect_filled", "rect": [1161, 422, 1176, 438], "fill": "#FFFFFF", "corner_radius_px": 1.2, "note": "D3 方框白底" },
+        { "type": "polygon_outline", "points": [[1161, 422], [1176, 422], [1176, 438], [1161, 438]], "closed": true, "stroke": "#000000", "stroke_width_px": 1.8, "note": "D3" },
+        { "type": "rect_filled", "rect": [1182, 422, 1197, 438], "fill": "#FFFFFF", "corner_radius_px": 1.2, "note": "D4 方框白底" },
+        { "type": "polygon_outline", "points": [[1182, 422], [1197, 422], [1197, 438], [1182, 438]], "closed": true, "stroke": "#000000", "stroke_width_px": 1.8, "note": "D4" },
+        { "type": "rect_filled", "rect": [1203, 422, 1218, 438], "fill": "#FFFFFF", "corner_radius_px": 1.2, "note": "D5 方框白底" },
+        { "type": "polygon_outline", "points": [[1203, 422], [1218, 422], [1218, 438], [1203, 438]], "closed": true, "stroke": "#000000", "stroke_width_px": 1.8, "note": "D5" },
+        { "type": "rect_filled", "rect": [1224, 422, 1239, 438], "fill": "#FFFFFF", "corner_radius_px": 1.2, "note": "D6 方框白底" },
+        { "type": "polygon_outline", "points": [[1224, 422], [1239, 422], [1239, 438], [1224, 438]], "closed": true, "stroke": "#000000", "stroke_width_px": 1.8, "note": "D6" },
+        { "type": "rect_filled", "rect": [1245, 422, 1260, 438], "fill": "#FFFFFF", "corner_radius_px": 1.2, "note": "D7 方框白底" },
+        { "type": "polygon_outline", "points": [[1245, 422], [1260, 422], [1260, 438], [1245, 438]], "closed": true, "stroke": "#000000", "stroke_width_px": 1.8, "note": "D7" },
+        { "type": "rect_filled", "rect": [1266, 422, 1281, 438], "fill": "#FFFFFF", "corner_radius_px": 1.2, "note": "D8 方框白底" },
+        { "type": "polygon_outline", "points": [[1266, 422], [1281, 422], [1281, 438], [1266, 438]], "closed": true, "stroke": "#000000", "stroke_width_px": 1.8, "note": "D8" }
+      ],
+      "notes": [
+        "8 个 15×16 px 小方框（x=1119+21i，y=422–438）以 6 px 连线串接，表示 D1→D2→…→D8；D1 左侧有 1110→1119 引入线，与 W08（y=430）对齐。",
+        "方框仅作链式级联示意，不是器件封装/电气连接；编号由 texts 的 T_led_labels 标注。"
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "T_title",
+      "lines": [
+        { "text": "ESP32-S3 + WS2812B×8 灯板系统框图", "center": [680, 47] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 18,
+      "align": "center"
+    },
+    {
+      "id": "T_subtitle",
+      "lines": [
+        { "text": "clean-led · Rev A · USB-C 5V → AMS1117-3.3 → ESP32-S3 → 74AHCT1G125 → WS2812B×8", "center": [680, 71] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B1_title",
+      "lines": [{ "text": "USB-C 输入与 5V 母线", "center": [170, 237] }],
+      "color": "#000000",
+      "font_size_px_est": 13,
+      "align": "center"
+    },
+    {
+      "id": "T_B1_body",
+      "lines": [
+        { "text": "J1 TYPE-C-31-M-12（16P）", "center": [170, 270] },
+        { "text": "U4 USBLC6-2SC6 ESD 保护", "center": [170, 295] },
+        { "text": "R5/R6 5.1kΩ：CC1/CC2 下拉", "center": [170, 320] },
+        { "text": "R3/R4 22Ω：USB D+/D− 串阻", "center": [170, 345] },
+        { "text": "C1/C3 10µF + C9 470µF/10V", "center": [170, 370] },
+        { "text": "5V 母线储能/去耦（对 GND）", "center": [170, 395] },
+        { "text": "VBUS（A4B9/B4A9）→ 5V", "center": [170, 420] },
+        { "text": "J1 1–4（EH 外壳）接 GND", "center": [170, 445] },
+        { "text": "USB 数据 D+/D− 经 R3/R4 → MCU", "center": [170, 470] },
+        { "text": "5V 输出：→LDO、→LED 链", "center": [170, 495] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B2_title",
+      "lines": [{ "text": "3.3V LDO 稳压", "center": [405, 296] }],
+      "color": "#000000",
+      "font_size_px_est": 13,
+      "align": "center"
+    },
+    {
+      "id": "T_B2_body",
+      "lines": [
+        { "text": "U2 AMS1117-3.3（1A）", "center": [405, 325] },
+        { "text": "3=VIN(5V)；2/4=VOUT 3V3", "center": [405, 349] },
+        { "text": "C2 100nF 输入去耦（5V）", "center": [405, 373] },
+        { "text": "C4 10µF + C5 100nF 输出", "center": [405, 397] },
+        { "text": "C4/C5 对 3V3 去耦", "center": [405, 421] },
+        { "text": "为 MCU 与 3V3 逻辑供电", "center": [405, 445] },
+        { "text": "5V→3V3；输出至主控", "center": [405, 469] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B3_title",
+      "lines": [{ "text": "ESP32-S3 主控", "center": [675, 195] }],
+      "color": "#000000",
+      "font_size_px_est": 14,
+      "align": "center"
+    },
+    {
+      "id": "T_B3a_title",
+      "lines": [{ "text": "U1 ESP32-S3-WROOM-1-N8", "center": [675, 236] }],
+      "color": "#000000",
+      "font_size_px_est": 11,
+      "align": "center"
+    },
+    {
+      "id": "T_B3a_body",
+      "lines": [
+        { "text": "3V3=2；EN=3；BOOT=IO0(27)", "center": [675, 260] },
+        { "text": "D−=IO19(13)；D+=IO20(14)", "center": [675, 283] },
+        { "text": "LED_DIN=IO4(4) → 电平转换", "center": [675, 306] },
+        { "text": "R1 10kΩ 上拉 EN；C8 1µF 对地", "center": [675, 329] },
+        { "text": "R2 10kΩ 上拉 BOOT", "center": [675, 352] },
+        { "text": "C6 10µF + C7 100nF 3V3 去耦", "center": [675, 375] },
+        { "text": "未用 IO 全部 NC；GND=1/40/41", "center": [675, 398] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B3b_title",
+      "lines": [{ "text": "按键：复位 / 下载", "center": [675, 482] }],
+      "color": "#000000",
+      "font_size_px_est": 11,
+      "align": "center"
+    },
+    {
+      "id": "T_B3b_body",
+      "lines": [
+        { "text": "SW2 RESET：3/4→EN，1/2→GND", "center": [675, 508] },
+        { "text": "SW1 BOOT：3/4→BOOT，1/2→GND", "center": [675, 532] },
+        { "text": "松开：R1/R2 10kΩ 上拉为高", "center": [675, 556] },
+        { "text": "按下：EN/BOOT 拉低触发", "center": [675, 580] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B4_title",
+      "lines": [{ "text": "3.3V→5V 电平转换", "center": [963, 306] }],
+      "color": "#000000",
+      "font_size_px_est": 13,
+      "align": "center"
+    },
+    {
+      "id": "T_B4_body",
+      "lines": [
+        { "text": "U3 74AHCT1G125 缓冲器", "center": [963, 334] },
+        { "text": "VCC=5V；OE# 接地使能", "center": [963, 358] },
+        { "text": "A=LED_DIN_3V3（3V3）", "center": [963, 382] },
+        { "text": "Y=LED_D5V（5V 逻辑）", "center": [963, 406] },
+        { "text": "R7 330Ω → LED_SIG0", "center": [963, 430] },
+        { "text": "C18 100nF：5V 去耦", "center": [963, 454] },
+        { "text": "同相缓冲：3V3 → 5V", "center": [963, 478] },
+        { "text": "5V 供电取自 5V 母线", "center": [963, 502] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B5_title",
+      "lines": [{ "text": "WS2812B ×8 LED 链", "center": [1200, 237] }],
+      "color": "#000000",
+      "font_size_px_est": 13,
+      "align": "center"
+    },
+    {
+      "id": "T_B5_sub",
+      "lines": [{ "text": "D1–D8 + C10–C17", "center": [1200, 262] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B5_body_above",
+      "lines": [
+        { "text": "D1–D8 串联：DOUT→DIN", "center": [1200, 292] },
+        { "text": "D1.DIN=LED_SIG0（5V 逻辑）", "center": [1200, 315] },
+        { "text": "D8.DOUT=悬空 NC", "center": [1200, 338] },
+        { "text": "每灯 VDD=5V / VSS=GND", "center": [1200, 361] },
+        { "text": "C10–C17 100nF 就近去耦", "center": [1200, 384] },
+        { "text": "5V 母线供电（LED 电流大）", "center": [1200, 407] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B5_caption",
+      "lines": [{ "text": "D1 → D2 → … → D8（8 灯串联）", "center": [1200, 480] }],
+      "color": "#000000",
+      "font_size_px_est": 9,
+      "align": "center"
+    },
+    {
+      "id": "T_B5_body_below",
+      "lines": [
+        { "text": "前级电平转换输出 5V 逻辑", "center": [1200, 508] },
+        { "text": "GND：每灯 VSS 就近接地", "center": [1200, 531] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_led_labels",
+      "lines": [
+        { "text": "D1", "center": [1126.5, 455] },
+        { "text": "D2", "center": [1147.5, 455] },
+        { "text": "D3", "center": [1168.5, 455] },
+        { "text": "D4", "center": [1189.5, 455] },
+        { "text": "D5", "center": [1210.5, 455] },
+        { "text": "D6", "center": [1231.5, 455] },
+        { "text": "D7", "center": [1252.5, 455] },
+        { "text": "D8", "center": [1273.5, 455] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 9,
+      "align": "center"
+    },
+    {
+      "id": "T_legend_title",
+      "lines": [{ "text": "图例", "center": [262, 715] }],
+      "color": "#000000",
+      "font_size_px_est": 12,
+      "align": "center"
+    },
+    {
+      "id": "T_legend_rows",
+      "lines": [
+        { "text": "供电 / 电源路径（红）", "center": [280, 748] },
+        { "text": "信号 / 控制 / GND（黑）", "center": [280, 780] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_legend_note",
+      "lines": [{ "text": "虚线框 = 系统边界；圆点 = 分支节点", "center": [262, 804] }],
+      "color": "#000000",
+      "font_size_px_est": 9,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_5v_bus",
+      "lines": [{ "text": "5V 母线", "center": [520, 122] }],
+      "color": "#CC0000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_5v_b1b2",
+      "lines": [{ "text": "5V", "center": [297, 305] }],
+      "color": "#CC0000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_3v3",
+      "lines": [{ "text": "3V3", "center": [512, 305] }],
+      "color": "#CC0000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_usb_dp",
+      "lines": [{ "text": "USB D+", "center": [420, 205] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_usb_dn",
+      "lines": [{ "text": "USB D−", "center": [420, 237] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_led_din",
+      "lines": [{ "text": "LED_DIN_3V3", "center": [850, 366] }],
+      "color": "#000000",
+      "font_size_px_est": 9,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_led_sig0",
+      "lines": [{ "text": "LED_SIG0", "center": [1075, 416] }],
+      "color": "#000000",
+      "font_size_px_est": 9,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_en",
+      "lines": [{ "text": "EN", "center": [606, 436] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_boot",
+      "lines": [{ "text": "BOOT", "center": [752, 436] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_5v_b4",
+      "lines": [{ "text": "5V", "center": [981, 264] }],
+      "color": "#CC0000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_5v_b5",
+      "lines": [{ "text": "5V", "center": [1218, 193] }],
+      "color": "#CC0000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_gnd",
+      "lines": [{ "text": "GND 公共", "center": [600, 684] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    }
+  ],
+  "notes": [
+    "模块划分对应 design.json 的 5 个功能块与 5 页原理图：B1 USB_IN（J1/U4/R3/R4/R5/R6/C1/C3/C9）→ 1_USB_IN；B2 LDO_3V3（U2/C2/C4/C5）→ 2_LDO_3V3；B3 MCU（U1/R1/R2/C6/C7/C8/SW1/SW2）→ 3_MCU；B4 LED_SHIFT（U3/R7/C18）→ 4_LED_SHIFT；B5 LED_CHAIN（D1–D8/C10–C17）→ 5_LED_CHAIN。",
+    "红色 #FF0000 线/箭头＝供电链：USB-C → 5V（B1）→ B2 LDO → 3V3 → B3 主控；5V 母线另从 B1 顶部绕行至 B4（U3 VCC）与 B5（LED 链供电）。",
+    "黑色线/箭头＝信号/控制：USB D+/D−（B1，经 U4 与 R3/R4 22Ω）→ B3 主控；B3 LED_DIN_3V3（IO4）→ B4 → LED_SIG0 → B5 D1.DIN；B3a 主控核心 ↔ B3b 按键（EN、BOOT 双箭头）；GND 公共母线贯穿 5 个模块（黑线，T 接点带圆点）。",
+    "本图是原理图页上的纯图形标注（RECT/POLY/CIRCLE/TEXT），不是电气网表；真实连接由 design.json 的 40 器件 / 21 网络实现。",
+    "B3 内嵌 B3a（主控核心）与 B3b（按键）两个子框，用于表达“MCU EN/BOOT ↔ 按键”；5 个功能模块仍为 B1–B5，B3a/B3b 为模块内子框，L01 为图例框。",
+    "B5 内 D1–D8 小方框（IC03）仅示意 8 灯串联顺序（D1→…→D8、D8.DOUT 悬空 NC），不表示器件封装或电气连接；具体引脚与去耦以 5_LED_CHAIN 页为准。",
+    "焊盘/引脚假设：按 design.json 的 U1 引脚（3V3=2、EN=3、LED_DIN=4、D−=13、D+=14、BOOT=27、GND=1/40/41）与 U2（1=GND、2/4=VOUT、3=VIN）、U3（OE#=1、A=2、GND=3、Y=4、VCC=5）、WS2812B-V5（1=VDD、2=DOUT、3=GND、4=DIN）标注；未在图中展开全部 NC/未用引脚。"
+  ]
+}

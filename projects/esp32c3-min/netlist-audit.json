@@ -1,0 +1,665 @@
+{
+  "schema": "eprj3-netlist-audit/1",
+  "project": {
+    "dir": "<source-case>\\schematic\\project",
+    "name": "esp32c3-min",
+    "designFile": "<source-case>\\schematic\\design-final.json"
+  },
+  "spec": {
+    "name": "esp32c3-min",
+    "powers": {
+      "5V": "up",
+      "3V3": "up",
+      "GND": "down"
+    },
+    "parts": [
+      {
+        "id": "U1",
+        "ref": "U1",
+        "symbol": "ESP32-C3-MINI-1-N4",
+        "value": "ESP32-C3-MINI-1-N4",
+        "pins": {
+          "1": "GND",
+          "2": "GND",
+          "3": "3V3",
+          "4": "NC",
+          "5": "NC",
+          "6": "NC",
+          "7": "NC",
+          "8": "EN",
+          "9": "NC",
+          "10": "NC",
+          "11": "GND",
+          "12": "NC",
+          "13": "NC",
+          "14": "GND",
+          "15": "NC",
+          "16": "NC",
+          "17": "NC",
+          "18": "NC",
+          "19": "NC",
+          "20": "NC",
+          "21": "NC",
+          "22": "NC",
+          "23": "BOOT",
+          "24": "NC",
+          "25": "NC",
+          "26": "NC",
+          "27": "NC",
+          "28": "NC",
+          "29": "NC",
+          "30": "UART_RX",
+          "31": "UART_TX",
+          "32": "NC",
+          "33": "NC",
+          "34": "NC",
+          "35": "NC",
+          "36": "GND",
+          "37": "GND",
+          "38": "GND",
+          "39": "GND",
+          "40": "GND",
+          "41": "GND",
+          "42": "GND",
+          "43": "GND",
+          "44": "GND",
+          "45": "GND",
+          "46": "GND",
+          "47": "GND",
+          "48": "GND",
+          "49": "GND",
+          "50": "GND",
+          "51": "GND",
+          "52": "GND",
+          "53": "GND"
+        }
+      },
+      {
+        "id": "U2",
+        "ref": "U2",
+        "symbol": "AMS1117-3.3",
+        "value": "AMS1117-3.3",
+        "pins": {
+          "1": "GND",
+          "2": "3V3",
+          "3": "5V",
+          "4": "3V3"
+        }
+      },
+      {
+        "id": "J1",
+        "ref": "J1",
+        "symbol": "TYPE-C-31-M-12",
+        "value": "TYPE-C-31-M-12",
+        "pins": {
+          "1": "GND",
+          "2": "GND",
+          "3": "GND",
+          "4": "GND",
+          "A1B12": "GND",
+          "A4B9": "5V",
+          "A5": "CC1",
+          "B5": "CC2",
+          "B4A9": "5V",
+          "B1A12": "GND",
+          "B8": "NC",
+          "B7": "NC",
+          "A6": "NC",
+          "A7": "NC",
+          "B6": "NC",
+          "A8": "NC"
+        }
+      },
+      {
+        "id": "SW1",
+        "ref": "SW1",
+        "symbol": "TS-1187A-B-E-B",
+        "value": "TS-1187A-B-E-B",
+        "pins": {
+          "1": "GND",
+          "2": "GND",
+          "3": "BOOT",
+          "4": "BOOT"
+        }
+      },
+      {
+        "id": "SW2",
+        "ref": "SW2",
+        "symbol": "TS-1187A-B-E-B",
+        "value": "TS-1187A-B-E-B",
+        "pins": {
+          "1": "GND",
+          "2": "GND",
+          "3": "EN",
+          "4": "EN"
+        }
+      },
+      {
+        "id": "J2",
+        "ref": "J2",
+        "symbol": "PZ254V-11-06P",
+        "value": "PZ254V-11-06P",
+        "pins": {
+          "1": "3V3",
+          "2": "GND",
+          "3": "UART_TX",
+          "4": "UART_RX",
+          "5": "EN",
+          "6": "BOOT"
+        }
+      },
+      {
+        "id": "D1",
+        "ref": "D1",
+        "symbol": "KT-0603R",
+        "value": "KT-0603R",
+        "pins": {
+          "1": "LED_A",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "R1",
+        "ref": "R1",
+        "symbol": "RES",
+        "value": "5.1k",
+        "pins": {
+          "1": "CC1",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "R2",
+        "ref": "R2",
+        "symbol": "RES",
+        "value": "5.1k",
+        "pins": {
+          "1": "CC2",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "R3",
+        "ref": "R3",
+        "symbol": "RES",
+        "value": "10k",
+        "pins": {
+          "1": "3V3",
+          "2": "EN"
+        }
+      },
+      {
+        "id": "R4",
+        "ref": "R4",
+        "symbol": "RES",
+        "value": "10k",
+        "pins": {
+          "1": "3V3",
+          "2": "BOOT"
+        }
+      },
+      {
+        "id": "R5",
+        "ref": "R5",
+        "symbol": "RES",
+        "value": "1k",
+        "pins": {
+          "1": "3V3",
+          "2": "LED_A"
+        }
+      },
+      {
+        "id": "C1",
+        "ref": "C1",
+        "symbol": "CAP",
+        "value": "10uF",
+        "pins": {
+          "1": "5V",
+          "2": "GND"
+        }
+      },
+      {
+        "id": "C2",
+        "ref": "C2",
+        "symbol": "CAP",
+        "value": "10uF",
+        "pins": {
+          "1": "GND",
+          "2": "3V3"
+        }
+      },
+      {
+        "id": "C3",
+        "ref": "C3",
+        "symbol": "CAP",
+        "value": "100nF",
+        "pins": {
+          "1": "GND",
+          "2": "3V3"
+        }
+      },
+      {
+        "id": "C4",
+        "ref": "C4",
+        "symbol": "CAP",
+        "value": "1uF",
+        "pins": {
+          "1": "GND",
+          "2": "EN"
+        }
+      }
+    ],
+    "expect": {
+      "decoupling": true
+    }
+  },
+  "built": {
+    "sheets": [
+      {
+        "schematic": "Schematic1",
+        "sheet": "SYSTEM",
+        "pins": 0,
+        "nets": 0,
+        "unconnected": 0
+      },
+      {
+        "schematic": "Schematic1",
+        "sheet": "1_ESP32C3_MIN",
+        "pins": 110,
+        "nets": 10,
+        "unconnected": 32
+      }
+    ],
+    "nets": [
+      {
+        "name": "3V3",
+        "pins": [
+          "C2.2",
+          "C3.2",
+          "J2.1",
+          "R3.1",
+          "R4.1",
+          "R5.1",
+          "U1.3",
+          "U2.2",
+          "U2.4"
+        ],
+        "flags": 1,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      },
+      {
+        "name": "5V",
+        "pins": [
+          "C1.1",
+          "J1.A4B9",
+          "J1.B4A9",
+          "U2.3"
+        ],
+        "flags": 1,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      },
+      {
+        "name": "BOOT",
+        "pins": [
+          "J2.6",
+          "R4.2",
+          "SW1.3",
+          "SW1.4",
+          "U1.23"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      },
+      {
+        "name": "CC1",
+        "pins": [
+          "J1.A5",
+          "R1.1"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      },
+      {
+        "name": "CC2",
+        "pins": [
+          "J1.B5",
+          "R2.1"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      },
+      {
+        "name": "EN",
+        "pins": [
+          "C4.2",
+          "J2.5",
+          "R3.2",
+          "SW2.3",
+          "SW2.4",
+          "U1.8"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      },
+      {
+        "name": "GND",
+        "pins": [
+          "C1.2",
+          "C2.1",
+          "C3.1",
+          "C4.1",
+          "D1.2",
+          "J1.1",
+          "J1.2",
+          "J1.3",
+          "J1.4",
+          "J1.A1B12",
+          "J1.B1A12",
+          "J2.2",
+          "R1.2",
+          "R2.2",
+          "SW1.1",
+          "SW1.2",
+          "SW2.1",
+          "SW2.2",
+          "U1.1",
+          "U1.11",
+          "U1.14",
+          "U1.2",
+          "U1.36",
+          "U1.37",
+          "U1.38",
+          "U1.39",
+          "U1.40",
+          "U1.41",
+          "U1.42",
+          "U1.43",
+          "U1.44",
+          "U1.45",
+          "U1.46",
+          "U1.47",
+          "U1.48",
+          "U1.49",
+          "U1.50",
+          "U1.51",
+          "U1.52",
+          "U1.53",
+          "U2.1"
+        ],
+        "flags": 1,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      },
+      {
+        "name": "LED_A",
+        "pins": [
+          "D1.1",
+          "R5.2"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      },
+      {
+        "name": "UART_RX",
+        "pins": [
+          "J2.4",
+          "U1.30"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      },
+      {
+        "name": "UART_TX",
+        "pins": [
+          "J2.3",
+          "U1.31"
+        ],
+        "flags": 0,
+        "sheets": [
+          "Schematic1/1_ESP32C3_MIN"
+        ]
+      }
+    ],
+    "unconnected": [
+      {
+        "pin": "J1.A6",
+        "name": "DP1",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "J1.A7",
+        "name": "DN1",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "J1.A8",
+        "name": "SBU1",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "J1.B6",
+        "name": "DP2",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "J1.B7",
+        "name": "DN2",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "J1.B8",
+        "name": "SBU2",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.10",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.12",
+        "name": "IO0",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.13",
+        "name": "IO1",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.15",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.16",
+        "name": "IO10",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.17",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.18",
+        "name": "IO4",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.19",
+        "name": "IO5",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.20",
+        "name": "IO6",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.21",
+        "name": "IO7",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.22",
+        "name": "IO8",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.24",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.25",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.26",
+        "name": "IO18",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.27",
+        "name": "IO19",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.28",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.29",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.32",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.33",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.34",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.35",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.4",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.5",
+        "name": "IO2",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.6",
+        "name": "IO3",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.7",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      },
+      {
+        "pin": "U1.9",
+        "name": "NC",
+        "where": "Schematic1/1_ESP32C3_MIN"
+      }
+    ],
+    "pcb": []
+  },
+  "mechanical": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 75,
+          "nets": 10,
+          "parts": 16
+        },
+        "pcb": [],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "rubric": [
+    "Recompute the expected net groups from spec.parts yourself (pin number -> net name). Do not trust mechanical.diff; use it only to check your own work.",
+    "For every net name on either side, the set of \"REF.pin\" must be identical. A net that exists on one side only, or a pin missing/extra on a shared net, is NET_DIFF (severity error).",
+    "A pin must sit on exactly one net. The same REF.pin on two built nets is BUILT_PIN_TWICE; two spec nets claiming one pin is PIN_TWICE. Both are errors.",
+    "A pin whose spec net is NC/DNC* must not appear on any other net in built, and a pin with a real net in spec must not land on an NC net — NC_VIOLATION.",
+    "Every net named in spec.powers must exist in built with flags >= 1 (a power flag was actually drawn) — POWER_FLAG_MISSING.",
+    "Every pin mapped in spec.parts must exist in built (nets or unconnected). A pin that vanished means the symbol lacks it — PIN_MISSING.",
+    "built.unconnected must be empty — a floating pin is an error even when no net references it.",
+    "mechanical.netcheck.match must be true and its issues list must be empty — PCB_MISMATCH otherwise.",
+    "Advisory only (severity warn): a net with a single pin and no power flag, an auto-named N$ net, a supply-looking name with no power flag, a part whose every mapped pin sits on one net, or a spec that expects more than the built netlist can show.",
+    "If the package contradicts itself (a net in spec absent from built while mechanical.ok is true, a count that does not add up), report TAMPERED_OR_BROKEN_PACKAGE as an error.",
+    "Report only what the package proves. Never invent parts, pads, nets or values that are not in it."
+  ],
+  "verdictSchema": {
+    "output": "one JSON object, no prose and no markdown fence",
+    "shape": {
+      "ok": "boolean — true only when no finding has severity \"error\"",
+      "summary": "one sentence: what you checked and what you found",
+      "findings": [
+        {
+          "severity": "error | warn",
+          "code": "NET_DIFF | PIN_TWICE | BUILT_PIN_TWICE | NC_VIOLATION | PIN_MISSING | POWER_FLAG_MISSING | PCB_MISMATCH | SINGLE_PIN_NET | AUTO_NET | SHORT | TAMPERED_OR_BROKEN_PACKAGE",
+          "net": "net name or null",
+          "pins": [
+            "R1.2"
+          ],
+          "msg": "what is wrong, with the evidence",
+          "fix": "the exact design.json change that fixes it"
+        }
+      ]
+    },
+    "rule": "ok = no finding has severity \"error\". Warnings never change ok."
+  }
+}

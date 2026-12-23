@@ -1,0 +1,382 @@
+{
+  "generatedAt": "2026-12-21T11:10:14.973Z",
+  "project": "esp32c3-min",
+  "sources": {
+    "clientNetlist": "schematic/client-netlist.json",
+    "designFinal": "schematic/design-final.json",
+    "netlistAudit": "schematic/netlist-audit.json",
+    "mergedProject": "schematic/project/esp32c3-min.eprj3",
+    "clientPageOrder": "schematic/logs/31-page-order-client.log",
+    "screenshotUnpack": "schematic/screenshots/unpack-report.json",
+    "mergedGates": "schematic/logs/21..35-*-merged.log"
+  },
+  "summary": {
+    "checks": 44,
+    "passed": 44,
+    "failed": 0,
+    "ok": true
+  },
+  "nets": {
+    "3V3": [
+      "C2.2",
+      "C3.2",
+      "J2.1",
+      "R3.1",
+      "R4.1",
+      "R5.1",
+      "U1.3",
+      "U2.2",
+      "U2.4"
+    ],
+    "5V": [
+      "C1.1",
+      "J1.A4B9",
+      "J1.B4A9",
+      "U2.3"
+    ],
+    "BOOT": [
+      "J2.6",
+      "R4.2",
+      "SW1.3",
+      "SW1.4",
+      "U1.23"
+    ],
+    "CC1": [
+      "J1.A5",
+      "R1.1"
+    ],
+    "CC2": [
+      "J1.B5",
+      "R2.1"
+    ],
+    "EN": [
+      "C4.2",
+      "J2.5",
+      "R3.2",
+      "SW2.3",
+      "SW2.4",
+      "U1.8"
+    ],
+    "GND": [
+      "C1.2",
+      "C2.1",
+      "C3.1",
+      "C4.1",
+      "D1.2",
+      "J1.1",
+      "J1.2",
+      "J1.3",
+      "J1.4",
+      "J1.A1B12",
+      "J1.B1A12",
+      "J2.2",
+      "R1.2",
+      "R2.2",
+      "SW1.1",
+      "SW1.2",
+      "SW2.1",
+      "SW2.2",
+      "U1.1",
+      "U1.11",
+      "U1.14",
+      "U1.2",
+      "U1.36",
+      "U1.37",
+      "U1.38",
+      "U1.39",
+      "U1.40",
+      "U1.41",
+      "U1.42",
+      "U1.43",
+      "U1.44",
+      "U1.45",
+      "U1.46",
+      "U1.47",
+      "U1.48",
+      "U1.49",
+      "U1.50",
+      "U1.51",
+      "U1.52",
+      "U1.53",
+      "U2.1"
+    ],
+    "LED_A": [
+      "D1.1",
+      "R5.2"
+    ],
+    "UART_RX": [
+      "J2.4",
+      "U1.30"
+    ],
+    "UART_TX": [
+      "J2.3",
+      "U1.31"
+    ]
+  },
+  "checks": [
+    {
+      "req": "R-7",
+      "name": "client netlist 16 parts / 107 pins / 10 nets",
+      "pass": true,
+      "detail": "{\"parts\":16,\"pins\":107,\"nets\":10}"
+    },
+    {
+      "req": "R-7",
+      "name": "design-final 16 parts / 75 assigned pins + 32 NC",
+      "pass": true,
+      "detail": "parts=16, NC=32, assigned=75"
+    },
+    {
+      "req": "R-8",
+      "name": "client netlist == design-final pins (107 pins)",
+      "pass": true,
+      "detail": "all 107 pins match (NC normalized)"
+    },
+    {
+      "req": "R-8",
+      "name": "client netlist == design-final nets (10 nets, pin sets)",
+      "pass": true,
+      "detail": "3V3, 5V, BOOT, CC1, CC2, EN, GND, LED_A, UART_RX, UART_TX"
+    },
+    {
+      "req": "R-1",
+      "name": "5V net = J1.A4B9, J1.B4A9, U2.3, C1.1",
+      "pass": true,
+      "detail": "C1.1, J1.A4B9, J1.B4A9, U2.3"
+    },
+    {
+      "req": "R-1",
+      "name": "CC1 = J1.A5 + R1.1",
+      "pass": true,
+      "detail": "J1.A5, R1.1"
+    },
+    {
+      "req": "R-1",
+      "name": "CC2 = J1.B5 + R2.1",
+      "pass": true,
+      "detail": "J1.B5, R2.1"
+    },
+    {
+      "req": "R-1",
+      "name": "R1.2, R2.2 on GND (CC 5.1k pull-downs)",
+      "pass": true,
+      "detail": "R1.2=GND, R2.2=GND"
+    },
+    {
+      "req": "R-1",
+      "name": "J1 EH shell pins 1-4 on GND",
+      "pass": true,
+      "detail": "J1.1=GND, J1.2=GND, J1.3=GND, J1.4=GND"
+    },
+    {
+      "req": "R-1",
+      "name": "C1 10uF between 5V and GND",
+      "pass": true,
+      "detail": "C1.1=5V, C1.2=GND, value=10uF"
+    },
+    {
+      "req": "R-1",
+      "name": "R1/R2 value 5.1k",
+      "pass": true,
+      "detail": "R1=5.1k, R2=5.1k"
+    },
+    {
+      "req": "R-2",
+      "name": "U2.3(VIN) on 5V; U2.2/U2.4(VOUT) on 3V3",
+      "pass": true,
+      "detail": "U2.3=5V, U2.2=3V3, U2.4=3V3"
+    },
+    {
+      "req": "R-2",
+      "name": "3V3 net = C2.2, C3.2, J2.1, R3.1, R4.1, R5.1, U1.3, U2.2, U2.4",
+      "pass": true,
+      "detail": "C2.2, C3.2, J2.1, R3.1, R4.1, R5.1, U1.3, U2.2, U2.4"
+    },
+    {
+      "req": "R-2",
+      "name": "C1=10uF, C2=10uF, C3=100nF with correct terminals",
+      "pass": true,
+      "detail": "C1=10uF, C2=10uF, C3=100nF"
+    },
+    {
+      "req": "R-3",
+      "name": "U1.3 on 3V3",
+      "pass": true,
+      "detail": "U1.3=3V3"
+    },
+    {
+      "req": "R-3",
+      "name": "EN net = C4.2, J2.5, R3.2, SW2.3, SW2.4, U1.8",
+      "pass": true,
+      "detail": "C4.2, J2.5, R3.2, SW2.3, SW2.4, U1.8"
+    },
+    {
+      "req": "R-3",
+      "name": "BOOT net = J2.6, R4.2, SW1.3, SW1.4, U1.23",
+      "pass": true,
+      "detail": "J2.6, R4.2, SW1.3, SW1.4, U1.23"
+    },
+    {
+      "req": "R-3",
+      "name": "EN pull-up R3 10k to 3V3; BOOT pull-up R4 10k to 3V3; C4 1uF EN-GND",
+      "pass": true,
+      "detail": "R3=10k, R4=10k, C4=1uF"
+    },
+    {
+      "req": "R-3",
+      "name": "all 22 U1 GND pins (1,2,11,14,36-53) on GND",
+      "pass": true,
+      "detail": "22/22 GND (GND net has 41 pins total)"
+    },
+    {
+      "req": "R-4",
+      "name": "SW1 1/2=GND, 3/4=BOOT; SW2 1/2=GND, 3/4=EN",
+      "pass": true,
+      "detail": "SW1=[GND,GND,BOOT,BOOT], SW2=[GND,GND,EN,EN]"
+    },
+    {
+      "req": "R-5",
+      "name": "3V3 -> R5(1k) -> LED_A -> D1.A; D1.K -> GND",
+      "pass": true,
+      "detail": "R5.1=3V3, R5.2=LED_A, D1.1=LED_A, D1.2=GND, LED_A=[D1.1,R5.2]"
+    },
+    {
+      "req": "R-5",
+      "name": "D1 = KT-0603R (red 0603 LED), R5 = 1k",
+      "pass": true,
+      "detail": "D1.device=KT-0603R, R5=1k"
+    },
+    {
+      "req": "M-7",
+      "name": "LED current (3.3-2.0)/1k = 1.3mA in [1.0, 2.0] mA",
+      "pass": true,
+      "detail": "1.30 mA (Vf=2.0V estimate, not measured)"
+    },
+    {
+      "req": "R-6",
+      "name": "J2.1=3V3, J2.2=GND, J2.3=UART_TX, J2.4=UART_RX, J2.5=EN, J2.6=BOOT",
+      "pass": true,
+      "detail": "J2.1=3V3, J2.2=GND, J2.3=UART_TX, J2.4=UART_RX, J2.5=EN, J2.6=BOOT"
+    },
+    {
+      "req": "R-6",
+      "name": "U1.31(TXD0)=UART_TX, U1.30(RXD0)=UART_RX; UART_TX = {J2.3,U1.31}, UART_RX = {J2.4,U1.30}",
+      "pass": true,
+      "detail": "UART_TX=[J2.3,U1.31], UART_RX=[J2.4,U1.30]"
+    },
+    {
+      "req": "R-6",
+      "name": "no cross-page ports used (single-sheet, ports=[])",
+      "pass": true,
+      "detail": "ports=0"
+    },
+    {
+      "req": "M-8",
+      "name": "16 parts, LDO 1A vs ~350mA peak -> >=2x headroom",
+      "pass": true,
+      "detail": "parts=16 (C1,C2,C3,C4,D1,J1,J2,R1,R2,R3,R4,R5,SW1,SW2,U1,U2); 1A/0.35A=2.86x (spec values from product.json, not re-measured)"
+    },
+    {
+      "req": "R-7",
+      "name": "required deliverable files exist",
+      "pass": true,
+      "detail": "21 files present (checked at run time)"
+    },
+    {
+      "req": "R-7",
+      "name": "schematic-only: no PCB board files (project/pcb empty; eprj3 pcbs={})",
+      "pass": true,
+      "detail": "project/pcb files=0, .epcb* files=0, eprj3 pcbs=0"
+    },
+    {
+      "req": "R-8",
+      "name": "netlist audit: spec matches built; netcheck OK; mechanical OK",
+      "pass": true,
+      "detail": "{\"ok\":true,\"netcheckMatch\":true,\"diffOk\":true,\"missingPins\":0,\"ncViolations\":0}"
+    },
+    {
+      "req": "R-7",
+      "name": "merged project: page 1 SYSTEM (zIndex 0.5), page 2 1_ESP32C3_MIN (zIndex 1)",
+      "pass": true,
+      "detail": "manifest: SYSTEM@zIndex=0.5 → 1_ESP32C3_MIN@zIndex=1; SYSTEM.esch2 SCH_PAGE META zIndex=0.5; page-2 esch2 untouched (649593 B)"
+    },
+    {
+      "req": "R-7",
+      "name": "merged project: SYSTEM page is the block-diagram only (0 parts, 0 nets)",
+      "pass": true,
+      "detail": "SYSTEM:0pins/0nets/0unconn | 1_ESP32C3_MIN:110pins/10nets/32unconn"
+    },
+    {
+      "req": "R-7",
+      "name": "EDA client page order = SYSTEM → 1_ESP32C3_MIN (pagesOf + getAllSchematicsInfo)",
+      "pass": true,
+      "detail": "pagesOf: 1:SYSTEM(0908dc330ae269d8) → 2:1_ESP32C3_MIN(d3849fe7e3d943e7); schematicsInfo: SYSTEM → 1_ESP32C3_MIN"
+    },
+    {
+      "req": "R-7",
+      "name": "title-block evidence: SYSTEM page has no title block (page 1/2); schematic page 2 has title block (页 2 共 2)",
+      "pass": true,
+      "detail": "SYSTEM: showTitleBlock=false, @Page No=1, @Page Count=2; 1_ESP32C3_MIN: showTitleBlock=true, @Page No=2, @Page Count=2"
+    },
+    {
+      "req": "R-7",
+      "name": "screenshot page order from ZIP entries: 1-SYSTEM, 2-1_ESP32C3_MIN; raw .png files are ZIPs",
+      "pass": true,
+      "detail": "raw ZIP entries: 1:SCH_Schematic1_1-SYSTEM_2026-12-21.png | 2:SCH_Schematic1_2-1_ESP32C3_MIN_2026-12-21.png"
+    },
+    {
+      "req": "R-7",
+      "name": "two page PNGs extracted: SYSTEM.png 1701x1191 + 1_ESP32C3_MIN.png 1511x1138",
+      "pass": true,
+      "detail": "SYSTEM.png 1701x1191; 1_ESP32C3_MIN.png 1511x1138"
+    },
+    {
+      "req": "R-8",
+      "name": "merged validate: 0 errors / 0 warnings",
+      "pass": true,
+      "detail": "{\"errors\":[],\"warnings\":[]}"
+    },
+    {
+      "req": "R-8",
+      "name": "merged ERC (design-final, --no-pcb): 0 errors / 0 warnings",
+      "pass": true,
+      "detail": "sheets=Schematic1/SYSTEM(comp=1,pins=0,nets=0,unconn=0) | Schematic1/1_ESP32C3_MIN(comp=20,pins=110,nets=10,unconn=32)"
+    },
+    {
+      "req": "R-8",
+      "name": "merged lint: 0 errors / 48 warnings = 42 L010 (schematic page) + 6 L005 (SYSTEM page, false positive)",
+      "pass": true,
+      "detail": "errors=0, warnings=48, byCode={\"L005\":6,\"L010\":42}, score=49/100; schematic score=16, SYSTEM score=82"
+    },
+    {
+      "req": "R-8",
+      "name": "merged audit: 2 sheets; schematic 48 labels / 3 flags / 10 nets; SYSTEM 0 nets; 0 error / 0 warning",
+      "pass": true,
+      "detail": "{\"ok\":true,\"stats\":{\"sheets\":2,\"errors\":0,\"warnings\":0,\"effectiveLabels\":48,\"ports\":0},\"sheets\":[\"1_ESP32C3_MIN:{\\\"ports\\\":0,\\\"flags\\\":3,\\\"nets\\\":10,\\\"effectiveLabels\\\":48,\\\"wireChains\\\":51}\",\"SYSTEM:{\\\"ports\\\":0,\\\"flags\\\":0,\\\"nets\\\":0,\\\"effectiveLabels\\\":0,\\\"wireChains\\\":0}\"]}"
+    },
+    {
+      "req": "R-8",
+      "name": "merged client sch-drc: 0 fatal / 0 error / 0 warn",
+      "pass": true,
+      "detail": "{\"fatalError\":0,\"error\":0,\"warn\":0}"
+    },
+    {
+      "req": "R-8",
+      "name": "merged client netlist: 16 parts / 107 pins / 10 nets",
+      "pass": true,
+      "detail": "{\"parts\":16,\"pins\":107,\"nets\":10}"
+    },
+    {
+      "req": "R-8",
+      "name": "merged pke check (design-level): 0 errors / 0 warnings",
+      "pass": true,
+      "detail": "ok=true, parts=16, blocks=1"
+    },
+    {
+      "req": "R-9",
+      "name": "Skill gap documented: SKILL.md requires 强制合并 but render-blockdiagram.js has no --merge/--into; local tools/merge-blockdiagram.cjs fills it",
+      "pass": true,
+      "detail": "SKILL.md 强制合并=true; render-blockdiagram.js merge/--into option=false; blockdiagram project remains a read-only render intermediate (sheets=SYSTEM)"
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "schema": "blockdiagram-spec/v1",
+  "meta": {
+    "project": "esp32c3-min",
+    "title": "ESP32-C3 最小系统框图",
+    "revision": "A",
+    "author": "product-eng (WP-02 / task-3)",
+    "generatedAt": "2026-12-21",
+    "updatedAt": "2026-12-21T18:28:00+08:00",
+    "confirmedAt": "2026-12-21T18:26:00+08:00",
+    "confirmedBy": "user",
+    "source": "product.json requirements R-1..R-6 / architecture.blocks B1..B5 + selection.json",
+    "note": "像素坐标（左上原点，y 向下），由 scripts/render-blockdiagram.js 映射到 A3 原理图页（1680×1170，默认 --scale 1.2，居中）。图形对象为 RECT/POLY/CIRCLE/TEXT，不是电气网表，无引脚/网络连接。2026-12-21 18:26 用户确认：J1 的 EH 外壳脚 1–4 接 GND；框图按现稿放行。"
+  },
+  "overview": {
+    "content_bbox": [40, 30, 1300, 800],
+    "content_size_px": [1260, 770],
+    "orientation": "landscape",
+    "note": "content_bbox 1260×770 px，scale 1.2 → 1512×924 图框单位；A3 页 1680×1170，左右各留 84、上下各留 123，居中。标题在虚线外框上方；虚线外框内为 5 个功能模块 + 图例。"
+  },
+  "style": {
+    "power_color": "#FF0000",
+    "signal_color": "#000000",
+    "block_border_px": 2,
+    "power_width_px": 3,
+    "signal_width_px": 2,
+    "arrow": "open_chevron",
+    "frame": "dashed"
+  },
+  "draw_order": ["frame", "blocks", "wires", "arrows", "icons", "texts"],
+  "frame": {
+    "id": "F01_outer_frame",
+    "type": "rect",
+    "rect": [55, 85, 1292, 790],
+    "stroke_color": "#000000",
+    "stroke_width_px": 2,
+    "fill": "none",
+    "line_style": "dashed",
+    "notes": ["黑色虚线外框＝系统边界；标题在框上方，图例在框内左下。"]
+  },
+  "blocks": [
+    {
+      "id": "B1_usb_c_5v",
+      "name": "USB-C 5V 输入",
+      "requirements": ["R-1"],
+      "parts": ["J1", "R1", "R2", "C1"],
+      "rect": [85, 250, 315, 445],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": ["USB-C 取电 + CC1/CC2 5.1kΩ 下拉 + C1 10µF 输入电容；EH 外壳脚 1–4 接 GND（已确认）；右侧 (315,300) 输出 5V 到 B2。"]
+    },
+    {
+      "id": "B2_ldo_3v3",
+      "name": "3.3V LDO 稳压",
+      "requirements": ["R-2"],
+      "parts": ["U2", "C2", "C3"],
+      "rect": [405, 245, 645, 445],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": ["AMS1117-3.3（SOT-223，1A）5V→3V3；左侧 (405,300) 进 5V，右侧 (645,280) 出 3V3。"]
+    },
+    {
+      "id": "B3_esp32_c3",
+      "name": "ESP32-C3 主控",
+      "requirements": ["R-3"],
+      "parts": ["U1", "R3", "R4", "C4"],
+      "rect": [715, 190, 1035, 475],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": ["U1 ESP32-C3-MINI-1-N4；左侧 (715,280) 进 3V3；底部 (780,475)/(840,475) 进 EN/BOOT；右侧 (1035,344)/(1035,366) 出 UART0 TX/RX。"]
+    },
+    {
+      "id": "B4_keys_led",
+      "name": "按键与电源指示",
+      "requirements": ["R-4", "R-5"],
+      "parts": ["SW1", "SW2", "D1", "R5"],
+      "rect": [730, 565, 1035, 745],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": ["SW2→EN、SW1→BOOT（1/2 脚 GND，3/4 脚信号）；D1 红灯 + R5 1kΩ 作 3V3 指示。左侧 (730,655) 进 3V3；顶部 (780,565)/(840,565) 出 EN/BOOT；右侧 (1035,610)/(1035,655) 出 EN/BOOT 到 J2。"]
+    },
+    {
+      "id": "B5_header",
+      "name": "排针扩展",
+      "requirements": ["R-6"],
+      "parts": ["J2"],
+      "rect": [1110, 190, 1280, 500],
+      "border": { "color": "#000000", "width_px": 2, "style": "solid" },
+      "fill": "none",
+      "notes": ["J2 PZ254V-11-06P 1×6 2.54mm：1=3V3、2=GND、3=UART0_TX、4=UART0_RX、5=EN、6=BOOT。顶部 (1195,190) 进 3V3；左侧 (1110,344)/(1110,366) 进 TX/RX；底部 (1150,500)/(1220,500) 进 EN/BOOT。"]
+    },
+    {
+      "id": "L01_legend",
+      "name": "图例",
+      "rect": [85, 575, 420, 750],
+      "border": { "color": "#000000", "width_px": 1.5, "style": "solid" },
+      "fill": "none",
+      "notes": ["图例框：红色＝供电路径，黑色＝信号/控制，虚线框＝系统边界；内含 2 条示意线（W11/W12）。"]
+    }
+  ],
+  "wires": [
+    {
+      "id": "W01_5v_vbus",
+      "net": "5V/VBUS",
+      "layer": "power",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[315, 300], [405, 300]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [405, 300], "wings": [[393, 292], [393, 308]], "stroke_width_px": 3.5 }
+      ],
+      "notes": ["B1 输出 5V/VBUS → B2 LDO VIN（U2.3）；箭头尖落在 B2 左边框。"]
+    },
+    {
+      "id": "W02_3v3_to_mcu",
+      "net": "3V3",
+      "layer": "power",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[645, 280], [715, 280]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [715, 280], "wings": [[703, 272], [703, 288]], "stroke_width_px": 3.5 }
+      ],
+      "notes": ["B2 输出 3V3 → B3 ESP32-C3 主控；箭头尖落在 B3 左边框；(675,280) 为 3V3 分支点（W03/W04 起点，带红点图标 IC01）。"]
+    },
+    {
+      "id": "W03_3v3_to_header",
+      "net": "3V3→J2.1",
+      "layer": "power",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[675, 280], [675, 140], [1195, 140], [1195, 190]],
+      "arrows": [
+        { "end": "end", "direction": "down", "style": "open_chevron", "tip": [1195, 190], "wings": [[1187, 178], [1203, 178]], "stroke_width_px": 3.5 }
+      ],
+      "notes": ["3V3 分支向上绕过 B3 顶部，再向下进入 B5 顶部（J2.1=3V3）；不穿过任何模块。"]
+    },
+    {
+      "id": "W04_3v3_to_led",
+      "net": "3V3→LED",
+      "layer": "power",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[675, 280], [675, 655], [730, 655]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [730, 655], "wings": [[718, 647], [718, 663]], "stroke_width_px": 3.5 }
+      ],
+      "notes": ["3V3 分支向下进入 B4 左侧（D1 + R5 电源指示）；竖直段位于 B2/B3 之间与图例右侧的空隙。"]
+    },
+    {
+      "id": "W05_en_to_mcu",
+      "net": "EN",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[780, 565], [780, 475]],
+      "arrows": [
+        { "end": "end", "direction": "up", "style": "open_chevron", "tip": [780, 475], "wings": [[772, 487], [788, 487]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["SW2（EN 按键）→ B3 EN（U1.8）；箭头尖落在 B3 下边框。"]
+    },
+    {
+      "id": "W06_boot_to_mcu",
+      "net": "BOOT",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[840, 565], [840, 475]],
+      "arrows": [
+        { "end": "end", "direction": "up", "style": "open_chevron", "tip": [840, 475], "wings": [[832, 487], [848, 487]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["SW1（BOOT 按键）→ B3 BOOT/IO9（U1.23）；箭头尖落在 B3 下边框。"]
+    },
+    {
+      "id": "W07_en_to_header",
+      "net": "EN→J2.5",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[1035, 610], [1150, 610], [1150, 500]],
+      "arrows": [
+        { "end": "end", "direction": "up", "style": "open_chevron", "tip": [1150, 500], "wings": [[1142, 512], [1158, 512]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B4 EN → B5 底部（J2.5=EN）；从 B4 右侧水平引出后向上。"]
+    },
+    {
+      "id": "W08_boot_to_header",
+      "net": "BOOT→J2.6",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[1035, 655], [1220, 655], [1220, 500]],
+      "arrows": [
+        { "end": "end", "direction": "up", "style": "open_chevron", "tip": [1220, 500], "wings": [[1212, 512], [1228, 512]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B4 BOOT → B5 底部（J2.6=BOOT）；与 W07 平行、无交叉。"]
+    },
+    {
+      "id": "W09_uart_tx",
+      "net": "UART0_TX",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[1035, 344], [1110, 344]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [1110, 344], "wings": [[1098, 336], [1098, 352]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B3 UART0 TX（U1.31/TXD0）→ B5 左侧（J2.3=UART0_TX）。"]
+    },
+    {
+      "id": "W10_uart_rx",
+      "net": "UART0_RX",
+      "layer": "signal",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[1035, 366], [1110, 366]],
+      "arrows": [
+        { "end": "end", "direction": "right", "style": "open_chevron", "tip": [1110, 366], "wings": [[1098, 358], [1098, 374]], "stroke_width_px": 2.5 }
+      ],
+      "notes": ["B3 UART0 RX（U1.30/RXD0）→ B5 左侧（J2.4=UART0_RX）。"]
+    },
+    {
+      "id": "W11_legend_power",
+      "net": "LEGEND_POWER",
+      "layer": "legend",
+      "color": "#FF0000",
+      "width_px": 3,
+      "line_style": "solid",
+      "points": [[105, 635], [165, 635]],
+      "arrows": [],
+      "notes": ["图例示意线：红色＝供电/电源路径。"]
+    },
+    {
+      "id": "W12_legend_signal",
+      "net": "LEGEND_SIGNAL",
+      "layer": "legend",
+      "color": "#000000",
+      "width_px": 2,
+      "line_style": "solid",
+      "points": [[105, 672], [165, 672]],
+      "arrows": [],
+      "notes": ["图例示意线：黑色＝信号/控制。"]
+    }
+  ],
+  "icons": [
+    {
+      "id": "IC01_3v3_junction",
+      "name": "3V3 分支点（红色圆点）",
+      "primitives": [
+        { "type": "circle", "center": [675, 280], "radius": 3.2, "fill": "#FF0000", "stroke": "#FF0000", "stroke_width_px": 0.6 }
+      ],
+      "notes": ["(675,280) 处 3V3 主线（W02）分出 W03/W04；不是电气连接点，仅示意分支。"]
+    }
+  ],
+  "texts": [
+    {
+      "id": "T_title",
+      "lines": [{ "text": "ESP32-C3 最小系统框图", "center": [670, 45] }],
+      "color": "#000000",
+      "font_size_px_est": 18,
+      "align": "center"
+    },
+    {
+      "id": "T_subtitle",
+      "lines": [{ "text": "单页原理图 · Rev A · USB-C 5V → AMS1117-3.3 → 3V3 → ESP32-C3", "center": [670, 68] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B1_title",
+      "lines": [{ "text": "USB-C 5V 输入", "center": [200, 276] }],
+      "color": "#000000",
+      "font_size_px_est": 13,
+      "align": "center"
+    },
+    {
+      "id": "T_B1_body",
+      "lines": [
+        { "text": "J1 TYPE-C-31-M-12（16P 母座）", "center": [200, 306] },
+        { "text": "VBUS（A4B9/B4A9）→ 5V", "center": [200, 330] },
+        { "text": "CC1/CC2→R1/R2 5.1kΩ→GND", "center": [200, 354] },
+        { "text": "C1 10µF 输入滤波（5V 对地）", "center": [200, 378] },
+        { "text": "仅取电：DP/DN/SBU 不接", "center": [200, 402] },
+        { "text": "EH 外壳脚 1–4：接 GND（已确认）", "center": [200, 426] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B2_title",
+      "lines": [{ "text": "3.3V LDO 稳压", "center": [525, 273] }],
+      "color": "#000000",
+      "font_size_px_est": 13,
+      "align": "center"
+    },
+    {
+      "id": "T_B2_body",
+      "lines": [
+        { "text": "U2 AMS1117-3.3（SOT-223，1A）", "center": [525, 303] },
+        { "text": "1=ADJ(GND)；2/4=VOUT；3=VIN", "center": [525, 327] },
+        { "text": "C2 10µF（输出）+ C3 100nF（去耦）", "center": [525, 351] },
+        { "text": "LDO 1A vs ESP32-C3 峰值 ≈350mA", "center": [525, 375] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B3_title",
+      "lines": [{ "text": "ESP32-C3 主控", "center": [875, 218] }],
+      "color": "#000000",
+      "font_size_px_est": 14,
+      "align": "center"
+    },
+    {
+      "id": "T_B3_body",
+      "lines": [
+        { "text": "U1 ESP32-C3-MINI-1-N4（4MB Flash）", "center": [875, 250] },
+        { "text": "53 脚模块，板载 PCB 天线", "center": [875, 274] },
+        { "text": "3V3=3；EN=8；IO9=23", "center": [875, 298] },
+        { "text": "TXD0=31；RXD0=30（UART0）", "center": [875, 322] },
+        { "text": "R3 10kΩ 上拉 EN；C4 1µF 对地", "center": [875, 346] },
+        { "text": "R4 10kΩ 上拉 BOOT（IO9）", "center": [875, 370] },
+        { "text": "GND：1/2/11/14/36-53（22 脚）", "center": [875, 394] },
+        { "text": "UART0：TXD0(31)、RXD0(30) 由右侧引出", "center": [875, 418] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B3_nc",
+      "lines": [{ "text": "NC 14 脚：4/7/9/10/15/17/24/25/28/29/32-35 + 未用 IO 按 NC", "center": [875, 442] }],
+      "color": "#000000",
+      "font_size_px_est": 9,
+      "align": "center"
+    },
+    {
+      "id": "T_B4_title",
+      "lines": [{ "text": "按键与电源指示", "center": [882, 592] }],
+      "color": "#000000",
+      "font_size_px_est": 13,
+      "align": "center"
+    },
+    {
+      "id": "T_B4_body",
+      "lines": [
+        { "text": "SW2 EN 复位：3/4→EN，1/2→GND", "center": [882, 622] },
+        { "text": "SW1 BOOT 下载：3/4→BOOT，1/2→GND", "center": [882, 646] },
+        { "text": "D1 红灯 + R5 1kΩ：3V3 电源指示", "center": [882, 670] },
+        { "text": "I ≈ (3.3−2.0)/1k = 1.3mA（Vf≈2.0V）", "center": [882, 694] },
+        { "text": "D1 极性：A=1（R5 侧）、K=2（GND）", "center": [882, 718] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B5_title",
+      "lines": [{ "text": "排针扩展", "center": [1195, 220] }],
+      "color": "#000000",
+      "font_size_px_est": 13,
+      "align": "center"
+    },
+    {
+      "id": "T_B5_body",
+      "lines": [
+        { "text": "J2 PZ254V-11-06P", "center": [1195, 248] },
+        { "text": "1×6 2.54mm 直插排针", "center": [1195, 270] },
+        { "text": "1：3V3", "center": [1195, 300] },
+        { "text": "2：GND", "center": [1195, 322] },
+        { "text": "3：UART0_TX", "center": [1195, 344] },
+        { "text": "4：UART0_RX", "center": [1195, 366] },
+        { "text": "5：EN", "center": [1195, 388] },
+        { "text": "6：BOOT", "center": [1195, 410] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_B5_note",
+      "lines": [{ "text": "对应 R-6 顺序", "center": [1195, 438] }],
+      "color": "#000000",
+      "font_size_px_est": 9,
+      "align": "center"
+    },
+    {
+      "id": "T_legend_title",
+      "lines": [{ "text": "图例", "center": [252, 600] }],
+      "color": "#000000",
+      "font_size_px_est": 12,
+      "align": "center"
+    },
+    {
+      "id": "T_legend_rows",
+      "lines": [
+        { "text": "供电 / 电源路径（红）", "center": [282, 635] },
+        { "text": "信号 / 控制（黑）", "center": [282, 672] }
+      ],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_legend_note",
+      "lines": [{ "text": "虚线框 = 系统边界；箭头 = 供电路径 / 信号去向", "center": [252, 710] }],
+      "color": "#000000",
+      "font_size_px_est": 9,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_5v",
+      "lines": [{ "text": "5V / VBUS", "center": [360, 282] }],
+      "color": "#CC0000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_3v3",
+      "lines": [{ "text": "3V3", "center": [695, 300] }],
+      "color": "#CC0000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_3v3_j2",
+      "lines": [{ "text": "3V3 → J2.1", "center": [950, 122] }],
+      "color": "#CC0000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_3v3_led",
+      "lines": [{ "text": "3V3", "center": [655, 505] }],
+      "color": "#CC0000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_en_b3",
+      "lines": [{ "text": "EN", "center": [752, 520] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_boot_b3",
+      "lines": [{ "text": "BOOT", "center": [868, 520] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_en_b5",
+      "lines": [{ "text": "EN", "center": [1090, 592] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_boot_b5",
+      "lines": [{ "text": "BOOT", "center": [1110, 637] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_tx",
+      "lines": [{ "text": "TX", "center": [1072, 324] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    },
+    {
+      "id": "T_lbl_rx",
+      "lines": [{ "text": "RX", "center": [1072, 386] }],
+      "color": "#000000",
+      "font_size_px_est": 10,
+      "align": "center"
+    }
+  ],
+  "notes": [
+    "模块划分严格对应 product.json architecture.blocks：B1 USB-C 5V 输入（J1/R1/R2/C1）、B2 3.3V LDO 稳压（U2/C2/C3）、B3 ESP32-C3 主控（U1/R3/R4/C4）、B4 按键与电源指示（SW1/SW2/D1/R5）、B5 排针扩展（J2）；另加 L01 图例框与标题。",
+    "红色 #FF0000 线/箭头＝供电链：B1→5V/VBUS→B2（U2.3 VIN）→3V3→B3（U1.3 3V3），并从 3V3 分支到 B5（J2.1）与 B4（D1/R5 指示）。",
+    "黑色线/箭头＝信号/控制：SW2→EN→B3（U1.8）与 J2.5；SW1→BOOT→B3（U1.23）与 J2.6；UART0 TX/RX（U1.31/30）→J2.3/J2.4。",
+    "本图是原理图页上的纯图形标注（RECT/POLY/TEXT），不是电气网表；真实连接由 schematic-eng 的 design.json/wiring.json 实现。",
+    "EH 已确认接 GND（用户 2026-12-21 18:26 确认）：J1 的 EH 外壳脚 1–4 接 GND；B1 内文字已更新为“EH 外壳脚 1–4：接 GND（已确认）”，原“待确认”提示已移除。",
+    "NC 文案：U1 系统库纯 NC 脚为 14 个（4/7/9/10/15/17/24/25/28/29/32-35）；未用 IO（IO0–IO8/IO10/IO18/IO19 等）按 NC 处理，正式原理图按 32 个 NC 标记（以 schematic-eng 的 design/verification 为准）。"
+  ]
+}
