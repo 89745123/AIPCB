@@ -74,7 +74,12 @@ AIPCB/
 ├── .gitignore
 ├── docs/
 │   ├── acceptance.md
-│   └── case-esp32s3-led/      # 整板案例：框图 + 原理图 + PCB 同工程
+│   └── case-esp32s3-led/      # 整板案例文档/截图/验证（工程在 projects/）
+├── projects/                  # 可打开的 EDA 工程（放在最外层，便于直接打开/验证）
+│   ├── esp32s3-led/           # 最终 ESP32-S3 板：SYSTEM + 5 页原理图 + PCB 同工程
+│   ├── esp32s3-led-block/     # ESP32-S3 系统框图（中间产物）
+│   ├── esp32c3-min/           # ESP32-C3 最小系统：SYSTEM + 原理图（旧规则历史案例）
+│   └── esp32c3-min-block/     # ESP32-C3 系统框图（中间产物）
 └── skills/
     ├── jlc-product-engineer/      # 完整产品工程 + 干净走线/标签引擎
     ├── jlc-pcb-route/             # 两点 PCB 布线（chamfered/45° 扇出/waypoint/via）
@@ -152,8 +157,10 @@ node scripts/pke.js audit --project examples/clean-mcu/project
 
 ### 整板案例：框图 + 原理图 + PCB 同一工程
 
-- 交付工程与验证：[`docs/case-esp32s3-led/`](docs/case-esp32s3-led/README.md) — `clean-led/` 同一 `.eprj3` 内含第 1 页 `SYSTEM` 框图、5 页新画法干净原理图（55 标签 0 重叠）、最终 PCB（95 tracks / 37 vias、三块搭接 GND 铺铜）；`pke audit` OK、`netcheck` OK（127 pins ↔ 170 pads）、`build --force` 保留 SYSTEM 页；客户端 DRC 余 16 条封装类 Safe Spacing（No Connection/Netlist/Via Size/Physical=0）。
+- 工程文件（最外层）：[`projects/esp32s3-led/clean-led.eprj3`](projects/esp32s3-led/clean-led.eprj3) — 同一 `.eprj3` 内含第 1 页 `SYSTEM` 框图、5 页新画法干净原理图（55 标签 0 重叠）、最终 PCB（95 tracks / 37 vias、三块搭接 GND 铺铜）；同目录另有 `design.json`/`design-final.json`/`diagram.json`（网表比对/框图规格），截图与验证在 `docs/case-esp32s3-led/`。
+- 案例文档与验证：[`docs/case-esp32s3-led/`](docs/case-esp32s3-led/README.md) — `pke audit` OK、`netcheck` OK（127 pins ↔ 170 pads）、`build --force` 保留 SYSTEM 页；客户端 DRC 余 16 条封装类 Safe Spacing（No Connection/Netlist/Via Size/Physical=0）。
 - 布线过程与制造文件：[`skills/jlc-pcb-route/examples/esp32s3-led-board/`](skills/jlc-pcb-route/examples/esp32s3-led-board/README.md) — 29 路信号（90°×2、45°×75、135°×1）、5V/3V3 干线、GND 铺铜脚本、Gerber 15 文件/BOM/CPL/2D-3D 截图/`drc.json`。客户端实拍见案例 `screenshots/`。
+- 另一 AI 历史案例：[`projects/esp32c3-min/`](projects/esp32c3-min/README.md) — ESP32-C3 最小系统 2 页同工程（`SYSTEM` 框图 → `1_ESP32C3_MIN` 原理图）。**旧规则历史案例，不作为当前验证通过案例**：工程文件原样保留（未重跑 clean），当前规则 audit 有 10 条纯标签 `L-OVERLAP`，详见其 README；框图中间工程在 `projects/esp32c3-min-block/`；工程总表见 [`projects/README.md`](projects/README.md)。
 
 ### 轻量原理图示例：端到端 LDO（需要 EasyEDA 环境）
 
