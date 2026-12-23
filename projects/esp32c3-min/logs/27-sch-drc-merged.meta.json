@@ -1,0 +1,14 @@
+{
+  "id": "27-sch-drc-merged",
+  "description": "EDA client sch-drc on the merged project",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js sch-drc --dir <source-case>\\schematic\\project",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T11:05:19.523Z",
+  "finishedAt": "2026-12-21T11:05:34.855Z",
+  "durationMs": 15332,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 172,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/27-sch-drc-merged.log"
+}

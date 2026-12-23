@@ -1,0 +1,7 @@
+{
+  "node": "v24.21.0",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "eprj3Skill": "<home>/.dsh\\skills\\easyeda-eprj3",
+  "easyedaCli": "<lceda-pro>",
+  "localSkill": "<repo>\\skills\\jlc-product-engineer\\scripts"
+}

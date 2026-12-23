@@ -1,0 +1,195 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "parts": 16,
+    "blocks": 1,
+    "frames": 1,
+    "wireLength": 1805,
+    "markers": [
+      {
+        "sheet": 1,
+        "net": "5V",
+        "flags": 1,
+        "ports": 0,
+        "labeledWires": 3,
+        "visible": 4
+      },
+      {
+        "sheet": 1,
+        "net": "3V3",
+        "flags": 1,
+        "ports": 0,
+        "labeledWires": 8,
+        "visible": 9
+      },
+      {
+        "sheet": 1,
+        "net": "GND",
+        "flags": 1,
+        "ports": 0,
+        "labeledWires": 19,
+        "visible": 20
+      },
+      {
+        "sheet": 1,
+        "net": "CC1",
+        "flags": 0,
+        "ports": 0,
+        "labeledWires": 1,
+        "visible": 1
+      },
+      {
+        "sheet": 1,
+        "net": "CC2",
+        "flags": 0,
+        "ports": 0,
+        "labeledWires": 1,
+        "visible": 1
+      },
+      {
+        "sheet": 1,
+        "net": "LED_A",
+        "flags": 0,
+        "ports": 0,
+        "labeledWires": 1,
+        "visible": 1
+      },
+      {
+        "sheet": 1,
+        "net": "EN",
+        "flags": 0,
+        "ports": 0,
+        "labeledWires": 6,
+        "visible": 6
+      },
+      {
+        "sheet": 1,
+        "net": "UART_TX",
+        "flags": 0,
+        "ports": 0,
+        "labeledWires": 2,
+        "visible": 2
+      },
+      {
+        "sheet": 1,
+        "net": "BOOT",
+        "flags": 0,
+        "ports": 0,
+        "labeledWires": 5,
+        "visible": 5
+      },
+      {
+        "sheet": 1,
+        "net": "UART_RX",
+        "flags": 0,
+        "ports": 0,
+        "labeledWires": 2,
+        "visible": 2
+      }
+    ],
+    "wiresByNet": [
+      {
+        "sheet": 1,
+        "net": "GND",
+        "terminals": 42,
+        "wireChains": 20,
+        "wireLength": 695,
+        "manhattanTree": 2800,
+        "detour": -2105,
+        "bends": 0
+      },
+      {
+        "sheet": 1,
+        "net": "3V3",
+        "terminals": 10,
+        "wireChains": 9,
+        "wireLength": 245,
+        "manhattanTree": 1745,
+        "detour": -1500,
+        "bends": 0
+      },
+      {
+        "sheet": 1,
+        "net": "EN",
+        "terminals": 6,
+        "wireChains": 6,
+        "wireLength": 170,
+        "manhattanTree": 1300,
+        "detour": -1130,
+        "bends": 0
+      },
+      {
+        "sheet": 1,
+        "net": "BOOT",
+        "terminals": 5,
+        "wireChains": 5,
+        "wireLength": 145,
+        "manhattanTree": 835,
+        "detour": -690,
+        "bends": 0
+      },
+      {
+        "sheet": 1,
+        "net": "UART_RX",
+        "terminals": 2,
+        "wireChains": 2,
+        "wireLength": 70,
+        "manhattanTree": 280,
+        "detour": -210,
+        "bends": 0
+      },
+      {
+        "sheet": 1,
+        "net": "UART_TX",
+        "terminals": 2,
+        "wireChains": 2,
+        "wireLength": 70,
+        "manhattanTree": 280,
+        "detour": -210,
+        "bends": 0
+      },
+      {
+        "sheet": 1,
+        "net": "5V",
+        "terminals": 5,
+        "wireChains": 4,
+        "wireLength": 140,
+        "manhattanTree": 400,
+        "detour": -260,
+        "bends": 0
+      },
+      {
+        "sheet": 1,
+        "net": "CC1",
+        "terminals": 2,
+        "wireChains": 1,
+        "wireLength": 70,
+        "manhattanTree": 70,
+        "detour": 0,
+        "bends": 1
+      },
+      {
+        "sheet": 1,
+        "net": "CC2",
+        "terminals": 2,
+        "wireChains": 1,
+        "wireLength": 160,
+        "manhattanTree": 160,
+        "detour": 0,
+        "bends": 1
+      },
+      {
+        "sheet": 1,
+        "net": "LED_A",
+        "terminals": 2,
+        "wireChains": 1,
+        "wireLength": 40,
+        "manhattanTree": 40,
+        "detour": 0,
+        "bends": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+﻿--- supplementary standalone `pke check --json` attempt 1 (exit 1, 4.8s, 2026-12-21 18:49 local): EDA client had exited after the earlier commands
+eprj3 geometry failed (exit 1): Error: resolving system-library device(s) needs the LCEDA/EasyEDA Pro CLI (V4.1.94+): the EDA client is not running — start LCEDA Pro / EasyEDA Pro, then retry.
+
+--- recovery: & '<lceda-pro>' open --headless true ; lceda-pro doctor -> connected=true
+--- attempt 2: see 19-check.log (success, exit 0)

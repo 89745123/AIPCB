@@ -1,0 +1,14 @@
+{
+  "id": "36-crosscheck",
+  "description": "supplementary: R-1..R-6 / M-7 / M-8 + merged-project page-order/screenshot cross-check",
+  "command": "\"node\" <source-case>\\schematic\\tools\\crosscheck.mjs",
+  "cwd": "<source-case>\\schematic",
+  "startedAt": "2026-12-21T11:10:14.890Z",
+  "finishedAt": "2026-12-21T11:10:14.983Z",
+  "durationMs": 93,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 35,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/36-crosscheck.log"
+}

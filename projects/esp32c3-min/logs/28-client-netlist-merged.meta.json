@@ -1,0 +1,14 @@
+{
+  "id": "28-client-netlist-merged",
+  "description": "EDA client netlist export from the merged project",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js netlist --dir <source-case>\\schematic\\project --out <source-case>\\schematic\\client-netlist.json",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T11:05:34.863Z",
+  "finishedAt": "2026-12-21T11:05:51.733Z",
+  "durationMs": 16870,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 169,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/28-client-netlist-merged.log"
+}

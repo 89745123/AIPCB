@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "target": "<source-case>\\schematic\\project",
+  "block": "<source-case>\\blockdiagram\\esp32c3-min-block",
+  "page": "<source-case>\\schematic\\project\\sch\\Schematic1\\SYSTEM.esch2",
+  "sheetUuid": "0908dc330ae269d8",
+  "targetSchematic": "e4fb4a53addb41c6",
+  "pages": [
+    {
+      "title": "SYSTEM",
+      "zIndex": 0.5
+    },
+    {
+      "title": "1_ESP32C3_MIN",
+      "zIndex": 1
+    }
+  ],
+  "patchedOwner": true,
+  "patchedClient": true,
+  "patchedSchematicRefs": 1,
+  "replacedGroups": 2
+}

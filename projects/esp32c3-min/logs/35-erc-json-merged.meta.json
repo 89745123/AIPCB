@@ -1,0 +1,14 @@
+{
+  "id": "35-erc-json-merged",
+  "description": "supplementary: ERC --json on the merged project",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\erc.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --no-pcb --json",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T11:06:32.379Z",
+  "finishedAt": "2026-12-21T11:06:32.503Z",
+  "durationMs": 124,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 390,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/35-erc-json-merged.log"
+}

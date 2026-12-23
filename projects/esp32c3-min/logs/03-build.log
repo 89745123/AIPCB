@@ -1,0 +1,78 @@
+labels: 0 change(s)
+frames: 1 block(s) enclosed
+  block 1 = [25, 287.5, 1430, 957]
+parts=16 blocks=1 frames=1 wireLength=1805
+  marker 1/5V: visible=4 (flags=1, ports=0, labeledWires=3)
+  marker 1/3V3: visible=9 (flags=1, ports=0, labeledWires=8)
+  marker 1/GND: visible=20 (flags=1, ports=0, labeledWires=19)
+  marker 1/CC1: visible=1 (flags=0, ports=0, labeledWires=1)
+  marker 1/CC2: visible=1 (flags=0, ports=0, labeledWires=1)
+  marker 1/LED_A: visible=1 (flags=0, ports=0, labeledWires=1)
+  marker 1/EN: visible=6 (flags=0, ports=0, labeledWires=6)
+  marker 1/UART_TX: visible=2 (flags=0, ports=0, labeledWires=2)
+  marker 1/BOOT: visible=5 (flags=0, ports=0, labeledWires=5)
+  marker 1/UART_RX: visible=2 (flags=0, ports=0, labeledWires=2)
+  wire 1/GND: length=695 tree=2800 detour=-2105 terminals=42 chains=20 bends=0
+  wire 1/3V3: length=245 tree=1745 detour=-1500 terminals=10 chains=9 bends=0
+  wire 1/EN: length=170 tree=1300 detour=-1130 terminals=6 chains=6 bends=0
+  wire 1/BOOT: length=145 tree=835 detour=-690 terminals=5 chains=5 bends=0
+  wire 1/UART_RX: length=70 tree=280 detour=-210 terminals=2 chains=2 bends=0
+  wire 1/UART_TX: length=70 tree=280 detour=-210 terminals=2 chains=2 bends=0
+  wire 1/5V: length=140 tree=400 detour=-260 terminals=5 chains=4 bends=0
+  wire 1/CC1: length=70 tree=70 detour=0 terminals=2 chains=1 bends=1
+  wire 1/CC2: length=160 tree=160 detour=0 terminals=2 chains=1 bends=1
+  wire 1/LED_A: length=40 tree=40 detour=0 terminals=2 chains=1 bends=0
+check: OK
+created esp32c3-min at <source-case>\schematic\project
+schematic: 16 parts in 1 blocks across 1 sheet(s), 71 wire segments, 3 power flags, 0 net ports
+library: placing 7 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: placed 3 power flag(s) through the source API
+  client: drew 51 wire chain(s) through the source API
+  client: placed 32/32 designator/name row(s) via updateAttribute
+  client: marked 32 NC pin(s) no-connect
+validate: 0 errors, 0 warnings
+  lint L010: wire endpoint 140,875 touches nothing
+  lint L010: wire endpoint 140,865 touches nothing
+  lint L010: wire endpoint 65,830 touches nothing
+  lint L010: wire endpoint 390,855 touches nothing
+  lint L010: wire endpoint 775,820 touches nothing
+  lint L010: wire endpoint 865,820 touches nothing
+  lint L010: wire endpoint 435,810 touches nothing
+  lint L010: wire endpoint 435,800 touches nothing
+  lint L010: wire endpoint 595,800 touches nothing
+  lint L010: wire endpoint 980,800 touches nothing
+  lint L010: wire endpoint 435,790 touches nothing
+  lint L010: wire endpoint 140,775 touches nothing
+  lint L010: wire endpoint 140,765 touches nothing
+  lint L010: wire endpoint 760,785 touches nothing
+  lint L010: wire endpoint 980,750 touches nothing
+  lint L010: wire endpoint 155,720 touches nothing
+  lint L010: wire endpoint 540,745 touches nothing
+  lint L010: wire endpoint 760,695 touches nothing
+  lint L010: wire endpoint 980,720 touches nothing
+  lint L010: wire endpoint 980,690 touches nothing
+  lint L010: wire endpoint 540,655 touches nothing
+  lint L010: wire endpoint 1315,645 touches nothing
+  lint L010: wire endpoint 1315,635 touches nothing
+  lint L010: wire endpoint 1315,625 touches nothing
+  lint L010: wire endpoint 775,620 touches nothing
+  lint L010: wire endpoint 865,620 touches nothing
+  lint L010: wire endpoint 1315,615 touches nothing
+  lint L010: wire endpoint 1120,610 touches nothing
+  lint L010: wire endpoint 1315,605 touches nothing
+  lint L010: wire endpoint 980,600 touches nothing
+  lint L010: wire endpoint 1120,600 touches nothing
+  lint L010: wire endpoint 1315,595 touches nothing
+  lint L010: wire endpoint 715,460 touches nothing
+  lint L010: wire endpoint 805,460 touches nothing
+  lint L010: wire endpoint 875,460 touches nothing
+  lint L010: wire endpoint 965,460 touches nothing
+  lint L010: wire endpoint 715,430 touches nothing
+  lint L010: wire endpoint 805,430 touches nothing
+  lint L010: wire endpoint 875,430 touches nothing
+  lint L010: wire endpoint 965,430 touches nothing
+  lint L010: wire endpoint 645,340 touches nothing
+  lint L010: wire endpoint 815,340 touches nothing
+lint score 16/100 (0 error(s), 42 warning(s))
+sch drc (client): 0 fatal / 0 error / 0 warn
+esp32c3-min.eprj3 at <source-case>\schematic\project — 16 components, 71 wire segments, lint 16/100.

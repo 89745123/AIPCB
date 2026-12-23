@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "value": {
+    "dir": "<source-case>\\schematic\\screenshots",
+    "files": [
+      {
+        "file": "<source-case>\\schematic\\screenshots\\1_ESP32C3_MIN.png",
+        "size": 275333
+      }
+    ]
+  }
+}

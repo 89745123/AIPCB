@@ -1,0 +1,316 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "sheets": 1,
+    "errors": 0,
+    "warnings": 0,
+    "effectiveLabels": 48,
+    "ports": 0
+  },
+  "sheets": [
+    {
+      "sheet": "1_ESP32C3_MIN",
+      "file": "<source-case>\\schematic\\project\\sch\\Schematic1\\1_ESP32C3_MIN.esch2",
+      "stats": {
+        "ports": 0,
+        "flags": 3,
+        "nets": 10,
+        "effectiveLabels": 48,
+        "wireChains": 51
+      },
+      "effectiveLabels": [
+        {
+          "net": "CC1",
+          "x": 130,
+          "y": 855,
+          "valueVisible": true
+        },
+        {
+          "net": "CC2",
+          "x": 80,
+          "y": 785,
+          "valueVisible": true
+        },
+        {
+          "net": "LED_A",
+          "x": 730,
+          "y": 340,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 130,
+          "y": 875,
+          "valueVisible": true
+        },
+        {
+          "net": "5V",
+          "x": 130,
+          "y": 865,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 55,
+          "y": 830,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 390,
+          "y": 865,
+          "valueVisible": true
+        },
+        {
+          "net": "3V3",
+          "x": 765,
+          "y": 820,
+          "valueVisible": true
+        },
+        {
+          "net": "EN",
+          "x": 875,
+          "y": 820,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 447.5,
+          "y": 810,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 993,
+          "y": 830,
+          "valueVisible": true
+        },
+        {
+          "net": "3V3",
+          "x": 447.5,
+          "y": 800,
+          "valueVisible": true
+        },
+        {
+          "net": "3V3",
+          "x": 605,
+          "y": 800,
+          "valueVisible": true
+        },
+        {
+          "net": "3V3",
+          "x": 970,
+          "y": 800,
+          "valueVisible": true
+        },
+        {
+          "net": "5V",
+          "x": 425,
+          "y": 790,
+          "valueVisible": true
+        },
+        {
+          "net": "5V",
+          "x": 130,
+          "y": 775,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 130,
+          "y": 765,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 267,
+          "y": 775,
+          "valueVisible": true
+        },
+        {
+          "net": "EN",
+          "x": 760,
+          "y": 795,
+          "valueVisible": true
+        },
+        {
+          "net": "EN",
+          "x": 970,
+          "y": 750,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 165,
+          "y": 720,
+          "valueVisible": true
+        },
+        {
+          "net": "3V3",
+          "x": 540,
+          "y": 755,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 760,
+          "y": 685,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 970,
+          "y": 720,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 970,
+          "y": 690,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 540,
+          "y": 645,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 1095,
+          "y": 850,
+          "valueVisible": true
+        },
+        {
+          "net": "3V3",
+          "x": 1305,
+          "y": 645,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 1305,
+          "y": 635,
+          "valueVisible": true
+        },
+        {
+          "net": "UART_TX",
+          "x": 1305,
+          "y": 625,
+          "valueVisible": true
+        },
+        {
+          "net": "3V3",
+          "x": 765,
+          "y": 620,
+          "valueVisible": true
+        },
+        {
+          "net": "BOOT",
+          "x": 875,
+          "y": 620,
+          "valueVisible": true
+        },
+        {
+          "net": "UART_RX",
+          "x": 1305,
+          "y": 615,
+          "valueVisible": true
+        },
+        {
+          "net": "UART_TX",
+          "x": 1130,
+          "y": 610,
+          "valueVisible": true
+        },
+        {
+          "net": "EN",
+          "x": 1305,
+          "y": 605,
+          "valueVisible": true
+        },
+        {
+          "net": "BOOT",
+          "x": 970,
+          "y": 600,
+          "valueVisible": true
+        },
+        {
+          "net": "UART_RX",
+          "x": 1130,
+          "y": 600,
+          "valueVisible": true
+        },
+        {
+          "net": "BOOT",
+          "x": 1305,
+          "y": 595,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 705,
+          "y": 460,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 815,
+          "y": 460,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 865,
+          "y": 460,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 975,
+          "y": 460,
+          "valueVisible": true
+        },
+        {
+          "net": "BOOT",
+          "x": 705,
+          "y": 430,
+          "valueVisible": true
+        },
+        {
+          "net": "BOOT",
+          "x": 815,
+          "y": 430,
+          "valueVisible": true
+        },
+        {
+          "net": "EN",
+          "x": 865,
+          "y": 430,
+          "valueVisible": true
+        },
+        {
+          "net": "EN",
+          "x": 975,
+          "y": 430,
+          "valueVisible": true
+        },
+        {
+          "net": "GND",
+          "x": 635,
+          "y": 340,
+          "valueVisible": true
+        },
+        {
+          "net": "3V3",
+          "x": 825,
+          "y": 340,
+          "valueVisible": true
+        }
+      ],
+      "ports": []
+    }
+  ]
+}

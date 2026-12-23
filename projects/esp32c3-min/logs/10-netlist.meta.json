@@ -1,0 +1,14 @@
+{
+  "id": "10-netlist",
+  "description": "easyeda-eprj3 netlist audit: built netlist vs design-final.json",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\netlist.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --audit <source-case>\\schematic\\netlist-audit.json",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T10:45:09.100Z",
+  "finishedAt": "2026-12-21T10:45:09.222Z",
+  "durationMs": 122,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 190,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/10-netlist.log"
+}

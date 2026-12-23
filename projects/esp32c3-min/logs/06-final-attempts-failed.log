@@ -1,0 +1,8 @@
+﻿--- attempt 1 (exit 1, 22.2s): EDA client was shutting down after the build session
+eprj3 geometry failed (exit 1): Error: resolving system-library device(s) needs the LCEDA/EasyEDA Pro CLI (V4.1.94+): invoke failed: {"code":"SERVER_SHUTTING_DOWN","message":"server is shutting down"}
+
+--- attempt 2 (exit 1, 4.9s): doctor showed connected=false; client not running
+eprj3 geometry failed (exit 1): Error: resolving system-library device(s) needs the LCEDA/EasyEDA Pro CLI (V4.1.94+): the EDA client is not running — start LCEDA Pro / EasyEDA Pro, then retry.
+
+--- recovery: lceda-pro open --headless true ; lceda-pro doctor -> connected=true, bridgeVersion=4.1.128.eafc08c8
+--- attempt 3: see 06-final.log (success)

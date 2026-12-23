@@ -1,0 +1,14 @@
+{
+  "id": "18-crosscheck",
+  "description": "supplementary: R-1..R-6 / M-7 / M-8 netlist cross-check against client netlist",
+  "command": "\"node\" <source-case>\\schematic\\tools\\crosscheck.mjs",
+  "cwd": "<source-case>\\schematic",
+  "startedAt": "2026-12-21T10:52:50.230Z",
+  "finishedAt": "2026-12-21T10:52:50.303Z",
+  "durationMs": 73,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 35,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/18-crosscheck.log"
+}

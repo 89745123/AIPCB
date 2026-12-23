@@ -1,0 +1,14 @@
+{
+  "id": "20-merge-blockdiagram",
+  "description": "merge SYSTEM block-diagram page from blockdiagram/esp32c3-min-block into project as page 1 (zIndex 0.5); local helper copied from lead/merge-blockdiagram.cjs",
+  "command": "\"node\" <source-case>\\schematic\\tools\\merge-blockdiagram.cjs --project <source-case>\\schematic\\project --block <source-case>\\blockdiagram\\esp32c3-min-block --zindex 0.5",
+  "cwd": "<source-case>\\schematic",
+  "startedAt": "2026-12-21T11:04:47.332Z",
+  "finishedAt": "2026-12-21T11:04:47.432Z",
+  "durationMs": 100,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 595,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/20-merge-blockdiagram.log"
+}

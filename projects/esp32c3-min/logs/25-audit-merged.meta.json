@@ -1,0 +1,14 @@
+{
+  "id": "25-audit-merged",
+  "description": "pke audit on the merged project (SYSTEM page nets=0; schematic page 48 labels / 3 flags)",
+  "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js audit --project <source-case>\\schematic\\project",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T11:05:01.062Z",
+  "finishedAt": "2026-12-21T11:05:01.181Z",
+  "durationMs": 119,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 203,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/25-audit-merged.log"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "24-netlist-merged",
+  "description": "netlist.js --design design-final.json --audit netlist-audit.json on the merged project",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\netlist.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --audit <source-case>\\schematic\\netlist-audit.json",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T11:05:00.942Z",
+  "finishedAt": "2026-12-21T11:05:01.060Z",
+  "durationMs": 118,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 190,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/24-netlist-merged.log"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "26-check-merged",
+  "description": "pke check --json on design.json (design-level; design.json still describes the 1 schematic sheet; project merge is verified by audit/validate/ERC/netlist/DRC)",
+  "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js check --design <source-case>\\schematic\\design.json --json",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T11:05:01.183Z",
+  "finishedAt": "2026-12-21T11:05:19.522Z",
+  "durationMs": 18339,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 3756,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/26-check-merged.log"
+}

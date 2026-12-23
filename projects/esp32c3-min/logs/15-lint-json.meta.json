@@ -1,0 +1,14 @@
+{
+  "id": "15-lint-json",
+  "description": "supplementary: lint-layout --json (structured warning breakdown, L009/L010 counts)",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\lint-layout.js --dir <source-case>\\schematic\\project --json",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T10:48:13.132Z",
+  "finishedAt": "2026-12-21T10:48:13.247Z",
+  "durationMs": 115,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 12665,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/15-lint-json.log"
+}

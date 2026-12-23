@@ -1,0 +1,14 @@
+{
+  "id": "29-screenshot-merged",
+  "description": "EDA client screenshot of the merged 2-page project -> screenshots/raw (each .png is a ZIP with both pages)",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\eda.js screenshot --dir <source-case>\\schematic\\project --out <source-case>\\schematic\\screenshots\\raw",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T11:05:51.736Z",
+  "finishedAt": "2026-12-21T11:06:17.590Z",
+  "durationMs": 25854,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 422,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/29-screenshot-merged.log"
+}

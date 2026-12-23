@@ -1,0 +1,14 @@
+{
+  "id": "09-lint",
+  "description": "easyeda-eprj3 lint-layout: layout warnings (L010 counted; L009 must be 0)",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\lint-layout.js --dir <source-case>\\schematic\\project",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T10:45:08.985Z",
+  "finishedAt": "2026-12-21T10:45:09.098Z",
+  "durationMs": 113,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 2178,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/09-lint.log"
+}

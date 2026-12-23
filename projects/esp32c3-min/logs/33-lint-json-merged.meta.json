@@ -1,0 +1,14 @@
+{
+  "id": "33-lint-json-merged",
+  "description": "supplementary: lint-layout --json on the merged project (L010/L005 breakdown)",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\lint-layout.js --dir <source-case>\\schematic\\project --json",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T11:06:32.131Z",
+  "finishedAt": "2026-12-21T11:06:32.259Z",
+  "durationMs": 128,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 15533,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/33-lint-json-merged.log"
+}

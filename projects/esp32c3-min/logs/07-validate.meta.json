@@ -1,0 +1,14 @@
+{
+  "id": "07-validate",
+  "description": "easyeda-eprj3 validate: project structure / records",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\validate.js --dir <source-case>\\schematic\\project",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T10:45:08.763Z",
+  "finishedAt": "2026-12-21T10:45:08.870Z",
+  "durationMs": 107,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 28,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/07-validate.log"
+}

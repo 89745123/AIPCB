@@ -1,0 +1,14 @@
+{
+  "id": "04-clean",
+  "description": "pke clean: post-build label placement / port orientation from real geometry",
+  "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js clean --project <source-case>\\schematic\\project --spec <source-case>\\schematic\\label-anchors.json",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T10:44:54.159Z",
+  "finishedAt": "2026-12-21T10:44:54.476Z",
+  "durationMs": 317,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 5572,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/04-clean.log"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "06-final",
+  "description": "pke final: design-final.json with explicit NC pins for ERC/netlist audit",
+  "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js final --design <source-case>\\schematic\\design.json --out <source-case>\\schematic\\design-final.json",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T10:44:54.626Z",
+  "finishedAt": "2026-12-21T10:45:08.761Z",
+  "durationMs": 14135,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 137,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/06-final.log"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "00-reset",
+  "description": "reset design.json from design-source.json (pre-wire input)",
+  "internal": true,
+  "startedAt": "2026-12-21T10:43:18.940Z",
+  "finishedAt": "2026-12-21T10:43:18.943Z",
+  "exitCode": 0,
+  "note": "design-source.json copied to design.json"
+}

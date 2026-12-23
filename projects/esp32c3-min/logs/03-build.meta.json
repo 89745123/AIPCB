@@ -1,0 +1,14 @@
+{
+  "id": "03-build",
+  "description": "pke build: polish + check + easyeda-eprj3 schematic build (schematic only, force)",
+  "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js build --design <source-case>\\schematic\\design.json --dir <source-case>\\schematic\\project --schematic-only --force",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T10:43:44.123Z",
+  "finishedAt": "2026-12-21T10:44:54.156Z",
+  "durationMs": 70033,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 4418,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/03-build.log"
+}

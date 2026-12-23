@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "value": {
+    "out": "<source-case>\\schematic\\client-netlist.json",
+    "parts": 16,
+    "pins": 107,
+    "nets": 10
+  }
+}

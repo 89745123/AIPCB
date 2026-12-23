@@ -1,0 +1,14 @@
+{
+  "id": "30-unpack-screenshots",
+  "description": "unpack the 2-page screenshot ZIPs -> screenshots/SYSTEM.png (page 1) + screenshots/1_ESP32C3_MIN.png (page 2); write unpack-report.json",
+  "command": "<home>/.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe <source-case>\\schematic\\tools\\unpack-screenshots.py",
+  "cwd": "<source-case>\\schematic",
+  "startedAt": "2026-12-21T11:06:17.598Z",
+  "finishedAt": "2026-12-21T11:06:17.743Z",
+  "durationMs": 145,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 414,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/30-unpack-screenshots.log"
+}

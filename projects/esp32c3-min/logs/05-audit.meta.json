@@ -1,0 +1,14 @@
+{
+  "id": "05-audit",
+  "description": "pke audit: finished-sheet label audit (stack/overlap/on-part/text/port)",
+  "command": "\"node\" <repo>\\skills\\jlc-product-engineer\\scripts\\pke.js audit --project <source-case>\\schematic\\project",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T10:44:54.480Z",
+  "finishedAt": "2026-12-21T10:44:54.624Z",
+  "durationMs": 144,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 141,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/05-audit.log"
+}

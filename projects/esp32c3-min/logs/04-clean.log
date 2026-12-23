@@ -1,0 +1,264 @@
+{
+  "projectDir": "<source-case>\\schematic\\project",
+  "sheets": [
+    {
+      "sheet": "1_ESP32C3_MIN",
+      "file": "<source-case>\\schematic\\project\\sch\\Schematic1\\1_ESP32C3_MIN.esch2",
+      "anchors": {
+        "202c242446e3f00e": {
+          "x": 1095,
+          "y": 850,
+          "rotation": 0
+        },
+        "f75848fad2c38452": {
+          "x": 80,
+          "y": 785,
+          "rotation": 0
+        },
+        "3605355a7a83051f": {
+          "x": 130,
+          "y": 855,
+          "rotation": 0
+        },
+        "a2dd0a30bdd0ba43": {
+          "x": 1305,
+          "y": 645,
+          "rotation": 0
+        },
+        "3d09a6d76b68a79e": {
+          "x": 130,
+          "y": 865,
+          "rotation": 0
+        },
+        "8f06edee9df82096": {
+          "x": 130,
+          "y": 775,
+          "rotation": 0
+        },
+        "040697545f5f0bc1": {
+          "x": 1305,
+          "y": 595,
+          "rotation": 0
+        },
+        "7878e709673286f7": {
+          "x": 1305,
+          "y": 605,
+          "rotation": 0
+        },
+        "82817f462b45bec4": {
+          "x": 130,
+          "y": 875,
+          "rotation": 0
+        },
+        "163c50104ee0abe3": {
+          "x": 130,
+          "y": 765,
+          "rotation": 0
+        },
+        "f917c678b00a45d5": {
+          "x": 1305,
+          "y": 635,
+          "rotation": 0
+        },
+        "34bb22b32f842ad5": {
+          "x": 1305,
+          "y": 615,
+          "rotation": 0
+        },
+        "059edc822924da3c": {
+          "x": 1305,
+          "y": 625,
+          "rotation": 0
+        },
+        "839d517942d0ed91": {
+          "x": 730,
+          "y": 340,
+          "rotation": 0
+        },
+        "202219708a6961e9": {
+          "x": 267,
+          "y": 775,
+          "rotation": 0
+        },
+        "9eea7d26d4077767": {
+          "x": 765,
+          "y": 820,
+          "rotation": 0
+        },
+        "e0902c13d2fd3cc1": {
+          "x": 447.5,
+          "y": 800,
+          "rotation": 0
+        },
+        "e275a25a39770080": {
+          "x": 605,
+          "y": 800,
+          "rotation": 0
+        },
+        "5e8e5d72d770347f": {
+          "x": 970,
+          "y": 800,
+          "rotation": 0
+        },
+        "9d3616fcb558f89c": {
+          "x": 540,
+          "y": 755,
+          "rotation": 0
+        },
+        "663c1dcec8438b85": {
+          "x": 765,
+          "y": 620,
+          "rotation": 0
+        },
+        "362d2dfd2057a543": {
+          "x": 825,
+          "y": 340,
+          "rotation": 0
+        },
+        "eac1a64f2a0021bb": {
+          "x": 425,
+          "y": 790,
+          "rotation": 0
+        },
+        "8df34f2f6273100a": {
+          "x": 875,
+          "y": 620,
+          "rotation": 0
+        },
+        "74c1f9977088ce11": {
+          "x": 970,
+          "y": 600,
+          "rotation": 0
+        },
+        "3f66890c8247e9a0": {
+          "x": 705,
+          "y": 430,
+          "rotation": 0
+        },
+        "14f28194653f8510": {
+          "x": 815,
+          "y": 430,
+          "rotation": 0
+        },
+        "b0d33869d6a228ab": {
+          "x": 875,
+          "y": 820,
+          "rotation": 0
+        },
+        "52bdb3abe93e506e": {
+          "x": 760,
+          "y": 795,
+          "rotation": 0
+        },
+        "ddfe955d2a070223": {
+          "x": 970,
+          "y": 750,
+          "rotation": 0
+        },
+        "1518336b813b4df4": {
+          "x": 865,
+          "y": 430,
+          "rotation": 0
+        },
+        "92eeb95ef83028c2": {
+          "x": 975,
+          "y": 430,
+          "rotation": 0
+        },
+        "651dda3f02286911": {
+          "x": 55,
+          "y": 830,
+          "rotation": 0
+        },
+        "8617bbe31630fefe": {
+          "x": 390,
+          "y": 865,
+          "rotation": 0
+        },
+        "2e3ce4db47bbc90e": {
+          "x": 447.5,
+          "y": 810,
+          "rotation": 0
+        },
+        "531ac6196a8d7776": {
+          "x": 165,
+          "y": 720,
+          "rotation": 0
+        },
+        "a4d54bd617fbb555": {
+          "x": 760,
+          "y": 685,
+          "rotation": 0
+        },
+        "71003587a498624e": {
+          "x": 970,
+          "y": 720,
+          "rotation": 0
+        },
+        "84df1759e7ec0b8e": {
+          "x": 970,
+          "y": 690,
+          "rotation": 0
+        },
+        "c1fa7810548474ad": {
+          "x": 540,
+          "y": 645,
+          "rotation": 0
+        },
+        "b713f4ecad26b31d": {
+          "x": 705,
+          "y": 460,
+          "rotation": 0
+        },
+        "f88a8129654bf354": {
+          "x": 815,
+          "y": 460,
+          "rotation": 0
+        },
+        "3a954fbd8f9b762a": {
+          "x": 865,
+          "y": 460,
+          "rotation": 0
+        },
+        "39ccf270462ed391": {
+          "x": 975,
+          "y": 460,
+          "rotation": 0
+        },
+        "55831262ad82a94e": {
+          "x": 635,
+          "y": 340,
+          "rotation": 0
+        },
+        "aef2a778c9a9f8ef": {
+          "x": 1130,
+          "y": 600,
+          "rotation": 0
+        },
+        "b3237a101e9342c0": {
+          "x": 1130,
+          "y": 610,
+          "rotation": 0
+        },
+        "4d764028e3b89671": {
+          "x": 993,
+          "y": 830,
+          "rotation": 0
+        }
+      },
+      "portFix": {
+        "fixed": 0,
+        "ports": []
+      },
+      "labels": {
+        "moved": 48,
+        "hidden": 3,
+        "total": 51
+      },
+      "componentLabels": {
+        "changed": 9,
+        "missing": []
+      }
+    }
+  ]
+}

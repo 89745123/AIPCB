@@ -1,0 +1,14 @@
+{
+  "id": "08-erc",
+  "description": "easyeda-eprj3 ERC against design-final.json (no PCB view)",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\erc.js --dir <source-case>\\schematic\\project --design <source-case>\\schematic\\design-final.json --no-pcb",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T10:45:08.871Z",
+  "finishedAt": "2026-12-21T10:45:08.983Z",
+  "durationMs": 112,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 32,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/08-erc.log"
+}

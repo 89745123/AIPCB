@@ -1,0 +1,14 @@
+{
+  "id": "23-lint-merged",
+  "description": "lint-layout.js on the merged project (expect 42 L010 on schematic page + 6 L005 on SYSTEM page)",
+  "command": "\"node\" <home>/.dsh\\skills\\easyeda-eprj3\\scripts\\lint-layout.js --dir <source-case>\\schematic\\project",
+  "cwd": "<repo>\\skills\\jlc-product-engineer",
+  "startedAt": "2026-12-21T11:05:00.839Z",
+  "finishedAt": "2026-12-21T11:05:00.941Z",
+  "durationMs": 102,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 3006,
+  "stderrBytes": 0,
+  "logFile": "schematic/logs/23-lint-merged.log"
+}

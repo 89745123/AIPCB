@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/1_ESP32C3_MIN",
+        "components": 20,
+        "pins": 110,
+        "nets": 10,
+        "unconnected": 32
+      }
+    ],
+    "pcbs": []
+  }
+}

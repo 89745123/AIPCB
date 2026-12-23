@@ -1,0 +1,79 @@
+sheet 1_ESP32C3_MIN: 51 wire chain(s), 45 label anchor(s)
+  net CC1: direct, points=3
+  net CC2: direct, points=3
+  net LED_A: direct, points=2
+  net 5V: flag-stub, points=2
+  net 3V3: flag-stub, points=2
+  net GND: flag-stub, points=2
+  net GND: label-stub, points=2
+  net 5V: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-stub, points=2
+  net 3V3: label-stub, points=2
+  net EN: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-tie, points=2
+  net 3V3: label-stub, points=2
+  net 3V3: label-stub, points=2
+  net 3V3: label-stub, points=2
+  net 5V: label-stub, points=2
+  net 5V: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-tie, points=4
+  net EN: label-stub, points=2
+  net EN: label-stub, points=2
+  net GND: label-stub, points=2
+  net 3V3: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-tie, points=18
+  net 3V3: label-stub, points=2
+  net GND: label-stub, points=2
+  net UART_TX: label-stub, points=2
+  net 3V3: label-stub, points=2
+  net BOOT: label-stub, points=2
+  net UART_RX: label-stub, points=2
+  net UART_TX: label-stub, points=2
+  net EN: label-stub, points=2
+  net BOOT: label-stub, points=2
+  net UART_RX: label-stub, points=2
+  net BOOT: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-stub, points=2
+  net GND: label-stub, points=2
+  net BOOT: label-stub, points=2
+  net BOOT: label-stub, points=2
+  net EN: label-stub, points=2
+  net EN: label-stub, points=2
+  net GND: label-stub, points=2
+  net 3V3: label-stub, points=2
+wrote <source-case>\schematic\design.json
+wrote <source-case>\schematic\label-anchors.json
+labels: 0 change(s)
+frames: 1 block(s) enclosed
+  block 1 = [25, 287.5, 1430, 957]
+parts=16 blocks=1 frames=1 wireLength=1805
+  marker 1/5V: visible=4 (flags=1, ports=0, labeledWires=3)
+  marker 1/3V3: visible=9 (flags=1, ports=0, labeledWires=8)
+  marker 1/GND: visible=20 (flags=1, ports=0, labeledWires=19)
+  marker 1/CC1: visible=1 (flags=0, ports=0, labeledWires=1)
+  marker 1/CC2: visible=1 (flags=0, ports=0, labeledWires=1)
+  marker 1/LED_A: visible=1 (flags=0, ports=0, labeledWires=1)
+  marker 1/EN: visible=6 (flags=0, ports=0, labeledWires=6)
+  marker 1/UART_TX: visible=2 (flags=0, ports=0, labeledWires=2)
+  marker 1/BOOT: visible=5 (flags=0, ports=0, labeledWires=5)
+  marker 1/UART_RX: visible=2 (flags=0, ports=0, labeledWires=2)
+  wire 1/GND: length=695 tree=2800 detour=-2105 terminals=42 chains=20 bends=0
+  wire 1/3V3: length=245 tree=1745 detour=-1500 terminals=10 chains=9 bends=0
+  wire 1/EN: length=170 tree=1300 detour=-1130 terminals=6 chains=6 bends=0
+  wire 1/BOOT: length=145 tree=835 detour=-690 terminals=5 chains=5 bends=0
+  wire 1/UART_RX: length=70 tree=280 detour=-210 terminals=2 chains=2 bends=0
+  wire 1/UART_TX: length=70 tree=280 detour=-210 terminals=2 chains=2 bends=0
+  wire 1/5V: length=140 tree=400 detour=-260 terminals=5 chains=4 bends=0
+  wire 1/CC1: length=70 tree=70 detour=0 terminals=2 chains=1 bends=1
+  wire 1/CC2: length=160 tree=160 detour=0 terminals=2 chains=1 bends=1
+  wire 1/LED_A: length=40 tree=40 detour=0 terminals=2 chains=1 bends=0
+check: OK

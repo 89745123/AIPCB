@@ -1,0 +1,2 @@
+sheet 1_ESP32C3_MIN: nets=10 chains=51 printedLabels=48 ports=0 flags=3
+audit: OK (48 printed label(s), 0 port(s), 0 error(s), 0 warning(s))

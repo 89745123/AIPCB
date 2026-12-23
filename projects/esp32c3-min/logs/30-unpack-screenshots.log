@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "rawFiles": [
+    "raw/1_ESP32C3_MIN.png",
+    "raw/SYSTEM.png"
+  ],
+  "pageOrder": [
+    "1:SYSTEM<SCH_Schematic1_1-SYSTEM_2026-12-21.png>",
+    "2:1_ESP32C3_MIN<SCH_Schematic1_2-1_ESP32C3_MIN_2026-12-21.png>"
+  ],
+  "extracted": [
+    "screenshots/SYSTEM.png [1701, 1191] 347419B fc0e6aaab0280c7e",
+    "screenshots/1_ESP32C3_MIN.png [1511, 1138] 275390B 06b1b156d271b295"
+  ]
+}
