@@ -54,6 +54,8 @@
 |---|---|---|
 | 完整产品工程工作流与阶段门禁 | 已实现为 Skill 流程 | `skills/jlc-product-engineer/SKILL.md`：需求确认、团队协作确认、选型、系统框图、详细工程、验证与增量改版 |
 | 需求 / 选型 / 协作账本与模板 | 已实现 | `skills/jlc-product-engineer/schemas/`、`templates/`、`references/team-collaboration.md` |
+| 普通阻容选型策略 | 已实现为选型规则 | 选型前先问用户普通 R/C 默认封装，普通阻容统一复用各自封装并按需改值；采样/分流电阻、功率/安规等关键件按原设计/关键参数确认；见 `skills/jlc-product-engineer/references/passive-selection.md` |
+| 官方 CLI 教程与坐标参考 | 已收录 | `docs/official/easyeda-cli/`：官方 CLI for AI 原文 + 中文精简版；引脚/焊盘坐标用真实几何 API（如 `getGeometry()`），以本机 `--help` / `doc` 为准 |
 | 干净走线 + 短桩/标签 + 成品标签审计 | 已实现 | `scripts/pke.js` 的 `wire / clean / audit`；保守标签框 + 硬性不重叠，纯标签在 10 单位引脚间距也不叠字；`examples/clean-mcu/`、`examples/esp32s3-led-clean/` |
 | 系统框图渲染与原生合并 | 已实现 | `scripts/render-blockdiagram.js`：A3 可编辑图形；`--merge --into`、`pke merge-block`、`pke build --merge-block` 把框图页作为第 1 页并入原理图/PCB 工程；`pke build --force` 保留额外页 |
 | PCB 两点布线（chamfered / 45° 扇出 / waypoint / via） | 已实现 | `skills/jlc-pcb-route/`：`route.js relation/run/pair/verify` + `report.json` + `routed.json` + 审核/EDA 渲染；327 项离线测试；整板 29 路信号案例 |
@@ -74,7 +76,9 @@ AIPCB/
 ├── .gitignore
 ├── docs/
 │   ├── acceptance.md
-│   └── case-esp32s3-led/      # 整板案例文档/截图/验证（工程在 projects/）
+│   ├── case-esp32s3-led/      # 整板案例文档/截图/验证（工程在 projects/）
+│   └── official/
+│       └── easyeda-cli/       # 官方 CLI 教程（坐标/Source API，AI/工程师参考）
 ├── projects/                  # 可打开的 EDA 工程（放在最外层，便于直接打开/验证）
 │   ├── esp32s3-led/           # 最终 ESP32-S3 板：SYSTEM + 5 页原理图 + PCB 同工程
 │   ├── esp32s3-led-block/     # ESP32-S3 系统框图（中间产物）
@@ -90,6 +94,7 @@ AIPCB/
 
 - Node.js 18 或更高版本（已验证环境为 Node.js v24.21.0）；
 - 已有 `easyeda-eprj3`（默认 `~/.dsh/skills/easyeda-eprj3`，也可用 `--eprj3 <dir>` 或环境变量 `JLC_EPRJ3_SKILL` 指定）；
+- 官方 CLI 教程与坐标 API 参考：[`docs/official/easyeda-cli/README.md`](docs/official/easyeda-cli/README.md)（CLI 由嘉立创EDA专业版客户端内置，本仓库只收录教程，不分发可执行文件）；
 - 完整产品工程的 20 项自动测试使用内置 RES 示意设计与本地工程副本；轻量 `jlc-schematic` 的 8 项测试与 PCB 布线的 327 项测试同样离线（渲染可选 Python + Pillow）；
 - 运行示例工程（含系统库 `ic` 器件）的 `wire` / `check` / `build` / `fix-nc`，或进行真实工程构建、客户端复核、网表检查、截图时，需要启动嘉立创 EDA 专业版（CLI 4.1.94+；已验证 4.1.128）；
 - 离线测试不需要 `npm install`；
@@ -111,8 +116,19 @@ AIPCB/
    ```
 
 3. 离线测试不需要安装 npm 依赖，也不需要编译。
-4. 端到端运行前，按 `easyeda-eprj3` 的说明安装该技能，并启动嘉立创 EDA 专业版；若未在默认位置，可在运行时通过 `--eprj3 <目录>` 指定。
+4. 端到端运行前，按 `easyeda-eprj3` 的说明安装该技能，并启动嘉立创 EDA 专业版；如需直接使用官方 CLI/Source API，可按[官方 CLI 教程](docs/official/easyeda-cli/README.md)及官方 `easyeda-cli` Skill 安装；若未在默认位置，可在运行时通过 `--eprj3 <目录>` 指定。
 5. 把需要的 Skill 目录配置到 Agent 的 Skill 路径即可使用；完整工程建议从 `skills/jlc-product-engineer/` 进入，只需明确电路的标准原理图时使用 `skills/jlc-schematic/`。
+
+## 官方 CLI 与坐标参考
+
+嘉立创EDA专业版桌面客户端内置官方 CLI。本仓库收录了官方教程与中文精简版，方便 AI 与工程师查询真实引脚/焊盘几何、Source API、等待屏障和导出流程：
+
+- [官方教程原文（英文）](docs/official/easyeda-cli/cli-for-ai.md)
+- [中文精简版](docs/official/easyeda-cli/cli-for-ai.zh-CN.md)
+- [阅读说明与坐标要点](docs/official/easyeda-cli/README.md)
+- 官方 `easyeda-cli` Skill 仓库：<https://github.com/easyeda/easyeda-cli-skill>（Apache-2.0）
+
+关键坐标口径：原理图单位为 10 mil、原点在左下、Y 向上、A4 为 1170 × 825；PCB 单位为 mil、`layerId 1` 为顶层、`11` 为板框层；引脚坐标必须用 `SCH_SourcePin.getGeometry()` 等真实几何 API 读取，不要手算。官方文档可能滞后，实际以本机 `--help`、`doc api`、`doc format` 为准；CLI 本体随桌面客户端安装，本仓库不分发可执行文件。
 
 ## 运行命令与复现说明
 
@@ -241,11 +257,13 @@ lint：100/100（0 错误 / 0 警告）
 | 立项目标 | 当前验收结果 | 证据 |
 |---|---|---|
 | 完整产品工程工作流与阶段门禁 | 已实现为 Skill 流程；真实构建/PCB/制造依赖外部工具链 | `jlc-product-engineer/SKILL.md` |
+| 普通阻容默认封装策略 | 已实现为选型规则；采样/分流电阻等关键件不套用默认封装 | `skills/jlc-product-engineer/references/passive-selection.md` |
 | 干净走线、标签审计与系统框图原生合并 | 已实现 | 20 项测试、`examples/clean-mcu/`、`examples/esp32s3-led-clean/`、`scripts/lib/blockdiagram-merge.js` |
 | PCB 两点布线（chamfered/45°/waypoint/via）与整板案例 | 已实现 | `skills/jlc-pcb-route/`（327 项测试）、`docs/case-esp32s3-led/` |
 | 通用标准原理图（轻量技能） | 已实现 | 8 项离线测试、LDO 示例 |
 | 至少 3 个可运行测试案例 | 满足：完整工程 20 项；轻量原理图 8 项；PCB 布线 327 项 | 各 `run.js` 与上文预期结果 |
 | PCB 布局布线、BOM、制造文件 | PCB 布线/GND 铺铜/规则已有 Skill 与脚本；BOM/Gerber/STEP 导出与客户端 DRC 仍复用外部 EDA 工具链，另提供整板案例导出文件 | `jlc-pcb-route/`、`docs/case-esp32s3-led/` |
+| 官方 CLI 教程与坐标参考 | 已收录官方教程与中文精简版；CLI 本体由客户端提供 | `docs/official/easyeda-cli/` |
 
 ## 当前限制
 
@@ -258,23 +276,6 @@ lint：100/100（0 错误 / 0 警告）
 - 本地检查不能替代客户端 DRC、铺铜、叠层/阻抗、SI/PI、3D 装配与生产公差验证；未执行的检查必须如实说明。
 - AI 生成的器件、引脚连接和网络命名需要工程师复核；本工具不能替代电气安全与可制造性评审。
 - 当前离线测试在 Windows 环境验证，其他操作系统尚未验证。
-
-## 路线图
-
-- [x] 通用标准原理图（`jlc-schematic`）
-- [x] 完整产品工程工作流与阶段门禁
-- [x] 需求 / 选型 / 协作账本与模板
-- [x] 系统框图渲染
-- [x] 系统框图原生合并（框图页第 1 页，`build --force` 保留页面）
-- [x] PCB 两点布线（chamfered / 45° 扇出 / waypoints / via）与整板案例
-- [x] “短桩 + 标签”干净走线、标签审计与已知警告说明
-- [x] 旧 SHORT 接口映射与遮挡调整（兼容）
-- [x] 保留锁定约束的增量改版流程
-- [~] PCB 布局布线已本地实现（`jlc-pcb-route`）；BOM/Gerber/STEP 制造文件导出仍复用外部工具链
-- [ ] 自动化的跨阶段 AI 纠错闭环
-- [ ] 多 Agent 自动调度与执行（当前协作分工为 Skill 流程与模板）
-
-路线图中的未勾选项是后续目标，不代表当前已经实现。
 
 ## 开发记录
 
@@ -292,7 +293,7 @@ lint：100/100（0 错误 / 0 警告）
 
 ## 许可证
 
-本项目采用 [MIT License](LICENSE)。
+本项目采用 [MIT License](LICENSE)。`docs/official/easyeda-cli/` 收录的 EasyEDA/嘉立创EDA 官方教程版权归其原作者所有；官方 `easyeda-cli` Skill 为 Apache-2.0，使用时遵循其各自许可。
 
 ## 参赛话题
 
