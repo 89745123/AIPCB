@@ -47,6 +47,8 @@ description: >-
 
 单位：**mil**（EasyEDA Pro PCB 数据），坐标 **x 向右、y 向上**；`layer: 1` = 顶层，`layer: 2` = 底层（2 层板）。mm 转 mil 用 ×39.3701。字段、公式、代价与边界见 [`references/routing-method.md`](references/routing-method.md)。
 
+> 官方 CLI 的坐标/单位、Source API 与设计格式参考见仓库 [`docs/official/easyeda-cli/README.md`](../../docs/official/easyeda-cli/README.md)，也可参考环境中已安装的官方 `easyeda-cli` 技能；实际 CLI/API 行为以本机客户端 `--help` / `doc` 输出为准。
+
 ## 强制工作流
 
 ### 1. 收集输入：真实焊盘、规则、网络分类

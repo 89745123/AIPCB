@@ -9,6 +9,8 @@ description: 面向嘉立创EDA专业版（EasyEDA Pro）的完整硬件产品�
 
 当用户说「许愿一块…」时，视为发起完整产品工程请求：从阶段 0 的需求澄清开始，不跳过阶段门禁。
 
+> 官方 CLI / Source API 与坐标参考见仓库 [`docs/official/easyeda-cli/README.md`](../../docs/official/easyeda-cli/README.md)（官方教程原文 + 中文精简版）；直接驱动 EDA CLI 时也参考环境中已安装的官方 `easyeda-cli` 技能。读取真实引脚/焊盘几何或查询设计格式前先读它；引脚坐标以 `SCH_SourcePin.getGeometry()` 等真实几何 API 为准，不手算，实际行为以本机客户端 `--help` / `doc` 输出为准。
+
 原理图默认使用 **“短桩 + 标签”**：
 
 - 端口紧贴引脚外侧，用直线短桩连接，导线不再重复命名；
@@ -56,10 +58,12 @@ description: 面向嘉立创EDA专业版（EasyEDA Pro）的完整硬件产品�
 
 需求确认后，再选择关键器件与接口方案。选型必须基于真实库数据或器件资料，不得凭记忆编造引脚：
 
+**普通阻容封装先问用户（强制）**：如果用户尚未给出普通电阻/电容的封装，选型前必须先问用户希望统一使用的封装（默认推荐 R/C 共用一个，也可由用户明确分别指定 R/C，例如 0603 / 0402 / 0805）；**用户只给一个封装时，普通电阻和普通电容都使用该封装**；确认后普通阻容只按电路需要改数值/精度/耐压等，不得逐颗自由换封装。**采样/分流电阻（current-sense）、功率电阻、安规/高压电容、精度/温漂/ESR 敏感等关键件不套用该默认封装**，仍按原设计或关键参数要求选型并注明原因；若指定封装无法满足耐压/功率/精度，先向用户报告，不得静默换封装。将用户确认结果写入 `product.json` 的 `passivePackagePolicy`，完整规则与示例见 [`references/passive-selection.md`](references/passive-selection.md)。
+
 - 用已安装的 `easyeda-eprj3` 工具链查询系统库：`node scripts/eda.js search --q "<型号>"`、`--lcsc <Cxxxx>`、`node scripts/eda.js pins --lcsc <Cxxxx>` 核对引脚/封装；系统库器件在 `design.json` 中用 `"ic"`（可选 `"lcsc"`）引用，严禁手写真实芯片引脚冒充官方符号。
 - 给每个功能块选定主器件，记录 LCSC 编号、封装、关键参数、成本、替代料及未选原因，写入 `product.json` 的 `selection` 数组；同时写清选型依据与对应需求编号。
 - 选型时同时确认电源树、接口电平和外设地址/总线冲突，必要时用本地计算或规格书证据补充指标（`metrics` 中的计算检查）。
-- 阶段门禁：**关键选型经用户确认后才进入阶段 2。** 若用户改变选型，返回源头同步需求与框图，不要只改一个型号。
+- 阶段门禁：**普通阻容封装策略和关键选型经用户确认后才进入阶段 2。** 若用户改变选型，返回源头同步需求与框图，不要只改一个型号。
 
 ### 阶段 2：仿照参考图画系统框图（架构先行）
 
@@ -124,6 +128,7 @@ node scripts/pke.js build --design design.json --dir <工程目录> --force \
 
 - 先在 `product.json` 中记录变更与受影响需求/指标/约束；需要结构化变更单时按 `schemas/change.schema.json` 写 `changes/CR-xxx.json`。
 - 列出已锁定约束（板框、连接器位置、关键器件、网络、不可改焊盘等），保留未授权变更的器件、板框、布线和铜箔；能在原工程上做记录级局部编辑就不要重建整板。
+- 普通阻容封装策略只适用于未锁定的普通阻容；采样/分流电阻、功率电阻、安规/高压电容等关键件沿用原设计/原封装，未获用户明确确认不得因为“统一封装”而替换。
 - 受影响模块重新选型/重画框图，未受影响模块保持不动；改完重新跑本阶段全部相关检查（电气规则、可制造性、受影响指标），并对照基线确认锁定项没有变化。
 - 团队协作模式下，先更新 `product.json` 的 `collaboration.workPackages/roles`（新增/关闭受影响的包、调整 owner/依赖/写入范围），再让用户确认受影响分工；成员变化或关闭团队时同步更新并结清未完成/未验证内容。
 - 只有用户明确批准后，才把新版本或新内容写入指定发布位置或用户指定的其他目录；默认先在普通工作目录产出供审阅的版本。
@@ -153,6 +158,7 @@ references/clean-wiring-and-labels.md # 新设计默认规则：短桩+标签、
 references/assets/             # 参考图（好/坏对照）
 references/interface-map-and-occlusion.md # 短接标识与压字调整规则
 references/team-collaboration.md # 阶段 0.5：团队协作询问、分工、执行纪律
+references/passive-selection.md # 阶段 1：普通阻容默认封装询问、复用与关键件例外
 schemas/product.schema.json    # 需求/指标/约束/选型账本
 schemas/change.schema.json     # 增量变更单
 templates/interface-map.example.json # 与具体项目无关的接口表模板
@@ -220,4 +226,4 @@ node test/run.js
 node test/run.js
 ```
 
-完整测试包含 18 项，使用内置 RES 示意设计，不调用 EDA 客户端；逐项打印 `ok - <案例名>`，最后一行应为 `18 test(s) passed`。示例工程中的系统库器件、`wire` / `build`、客户端 DRC 和网表检查仍需要嘉立创 EDA 专业版环境；不能因为离线测试通过就把未执行的客户端检查写成已通过。
+完整测试包含 20 项，使用内置 RES 示意设计，不调用 EDA 客户端；逐项打印 `ok - <案例名>`，最后一行应为 `20 test(s) passed`。示例工程中的系统库器件、`wire` / `build`、客户端 DRC 和网表检查仍需要嘉立创 EDA 专业版环境；不能因为离线测试通过就把未执行的客户端检查写成已通过。

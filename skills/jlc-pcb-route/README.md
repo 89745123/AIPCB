@@ -140,6 +140,7 @@ jlc-pcb-route/
 
 - `examples/esp32s3-led-board/`：本 skill 的**整板布线案例**（95 tracks / 37 vias、29 路信号、GND 铺铜规则、Gerber/BOM/CPL 与 DRC 记录）。
 - [`docs/case-esp32s3-led/`](../../docs/case-esp32s3-led/README.md)：最终**同一工程**（SYSTEM 框图 + 5 页新画法原理图 + PCB）与客户端实拍/验证。
+- [`docs/official/easyeda-cli/`](../../docs/official/easyeda-cli/README.md)：官方 EasyEDA Pro CLI 教程与坐标/Source API 参考（引脚/焊盘几何、PCB 单位与层号约定）。
 
 在本目录验证：
 

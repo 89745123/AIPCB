@@ -62,6 +62,14 @@
     "blocks": [],
     "decisions": []
   },
+  "passivePackagePolicy": {
+    "asked": false,
+    "confirmedBy": "",
+    "resistorFootprint": "",
+    "capacitorFootprint": "",
+    "notes": "选型前必须先询问用户普通电阻/电容默认封装；确认后普通阻容统一复用各自封装并按需改值；采样/分流电阻、功率电阻、安规/高压电容等关键件不套用默认封装，仍按原设计/需求确认。",
+    "exceptions": []
+  },
   "selection": [],
   "risks": [],
   "changes": []

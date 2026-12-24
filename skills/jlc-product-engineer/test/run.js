@@ -254,11 +254,13 @@ test('interface-map CLI accepts a generic map template', () => {
   assert.ok(frag.ports.some((p) => p.net === 'MCU_IO9'));
 });
 
-test('team-collaboration gate assets and workflow step are present', () => {
+test('collaboration and passive-selection workflow assets are present', () => {
   const schema = readJson(path.join(root, 'schemas', 'product.schema.json'));
   assert.ok(schema.properties.collaboration, 'product schema has collaboration');
+  assert.ok(schema.properties.passivePackagePolicy, 'product schema has passivePackagePolicy');
   const product = readJson(path.join(root, 'templates', 'product.example.json'));
   assert.equal(product.collaboration.enabled, false);
+  assert.equal(product.passivePackagePolicy.asked, false);
   const plan = readJson(path.join(root, 'templates', 'collaboration.example.json'));
   assert.equal(plan.enabled, true);
   assert.equal(plan.mode, 'agent-team');
@@ -269,9 +271,17 @@ test('team-collaboration gate assets and workflow step are present', () => {
   const skill = fs.readFileSync(path.join(root, 'SKILL.md'), 'utf8');
   assert.match(skill, /阶段 0\.5/);
   assert.match(skill, /是否开启团队协作/);
+  assert.match(skill, /passivePackagePolicy/);
+  assert.match(skill, /普通阻容封装先问用户/);
+  assert.match(skill, /采样\/分流电阻/);
+  assert.match(skill, /docs\/official\/easyeda-cli/);
   const ref = fs.readFileSync(path.join(root, 'references', 'team-collaboration.md'), 'utf8');
   assert.match(ref, /是否开启团队协作/);
   assert.match(ref, /单一写入者/);
+  const passiveRef = fs.readFileSync(path.join(root, 'references', 'passive-selection.md'), 'utf8');
+  assert.match(passiveRef, /普通阻容/);
+  assert.match(passiveRef, /current-sense/);
+  assert.match(passiveRef, /不套用/);
 });
 
 // ---------------------------------------------------------------- clean wiring

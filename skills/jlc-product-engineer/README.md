@@ -52,12 +52,18 @@
 | --- | --- | --- |
 | 0 | 问清产品功能、供电/接口、机械约束、成本、工艺、交付范围和不可改动项，写入 `product.json` | 需求经用户确认 |
 | 0.5 | 询问是否开启团队协作；需要时确认角色、工作包、写入范围、依赖和验收 | 团队模式与分工经用户确认 |
-| 1 | 基于真实库或器件资料完成器件选型，记录 LCSC、封装、参数、成本和替代料 | 关键选型经用户确认 |
+| 1 | 先问用户普通电阻/电容默认封装；再基于真实库或器件资料完成选型和关键件确认，记录 LCSC、封装、参数、成本和替代料 | 普通阻容封装策略与关键选型经用户确认 |
 | 2 | 用 `render-blockdiagram.js` 仿照参考图生成 A3 系统框图；**原生合并**：`--merge --into <工程>` 把框图页作为第 1 页并入已有原理图/PCB 工程（或 `pke build --merge-block <框图工程>` 构建后合并）。**框图、原理图、PCB 必须在同一个 `.eprj3` 工程** | 框图经用户确认 |
 | 3 | 写 `design.json` + `wiring.json`，走 `wire → build → fix-nc（如需）→ clean → audit → final`，再做 validate / ERC / lint / 网表 / 客户端复核；`pke build --force` 会**保留**已合并的额外页（如 SYSTEM） | 用户确认且验证通过 |
 | 4 | 追加或变更需求时保留锁定约束，重新检查受影响项 | 变更与受影响分工经用户确认 |
 
 任何阶段都不允许跳步或伪造检查结果。完整的输入输出、工具和边界见 [`SKILL.md`](SKILL.md)。
+
+### 普通阻容封装策略（阶段 1）
+
+- 选型前先问用户普通电阻、普通电容统一使用什么封装（可统一，也可分别指定 R/C）；用户确认后，普通阻容复用各自封装，只改数值/参数，不逐颗换封装。
+- **采样/分流电阻（current-sense）、功率电阻、安规/高压电容、精度/温漂/ESR 敏感等关键件**不套用默认封装，仍按原设计/关键参数要求选型，并在账本中注明。
+- 用户确认结果写入 `product.json` 的 `passivePackagePolicy`；完整规则、示例和门禁见 [`references/passive-selection.md`](references/passive-selection.md)。
 
 ## 当前提供的工具
 
@@ -77,6 +83,7 @@
 
 - Node.js 18 或更高版本；
 - 已安装的 `easyeda-eprj3`（默认 `~/.dsh/skills/easyeda-eprj3`，也可用 `--eprj3 <dir>` 或环境变量 `JLC_EPRJ3_SKILL` 指定）；
+- 官方 CLI 教程与坐标 API 参考：[`docs/official/easyeda-cli/README.md`](../../docs/official/easyeda-cli/README.md)（官方教程原文 + 中文精简版；CLI 由嘉立创EDA专业版桌面客户端内置，实际以本机 `--help` / `doc` 为准）；
 - 运行示例工程（含系统库 `ic` 器件）的 `wire` / `check` / `build` / `fix-nc`，或需要真实工程构建、客户端复核、网表检查、截图时，需要本机运行嘉立创 EDA 专业版桌面客户端（CLI 4.1.94+；已验证 4.1.128）；如使用无头模式，可在客户端安装位置执行 `lceda-pro open --headless true`（具体参数以本机版本为准）；
 - `node test/run.js` 的 20 项测试覆盖规则、框图合并/快照恢复、纯标签不重叠审计与干净走线；构建相关项使用内置 RES 示意设计；
 - 本 skill 不要求 `npm install`。
@@ -94,7 +101,7 @@ node scripts/pke.js doctor
 
 # 1. 需求确认后填写 product.json（参考 templates/product.example.json）
 # 2. 阶段 0.5：把是否开启团队协作及分工写进 product.json 的 collaboration
-# 3. 选型后把结果写进 product.json 的 selection
+# 3. 选型前先问用户普通阻容封装；选型结果写进 product.json 的 passivePackagePolicy 与 selection
 
 # 4. 系统框图（独立渲染确认；确认后原生合并进工程第 1 页）
 node scripts/render-blockdiagram.js --spec examples/esp32s3-audio-block/diagram.json \
@@ -184,6 +191,7 @@ node test/run.js
 - `scripts/lib/interface-map.js`、`scripts/interface-map.js`、`scripts/lib/project-postprocess.js`、`scripts/net-tie-preload.cjs`：旧 `SHORT` 接口映射与遮挡后处理（兼容保留）。
 - `references/clean-wiring-and-labels.md`：新画法主规则、客户端实测行为、`wiring.json` 字段与工具链。
 - `references/interface-map-and-occlusion.md`、`references/team-collaboration.md`：兼容规则与团队协作阶段参考。
+- `references/passive-selection.md`：阶段 1 普通阻容默认封装询问、统一复用与采样电阻等关键件例外。
 - `schemas/`、`templates/`：需求/选型/变更账本结构与模板。
 - `examples/`：干净走线完整板、单页对照、系统框图和旧接口映射示例。
 - `test/run.js`：本 skill 的 20 项测试。

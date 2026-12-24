@@ -168,6 +168,32 @@
         }
       }
     },
+    "passivePackagePolicy": {
+      "type": "object",
+      "required": ["asked"],
+      "properties": {
+        "asked": { "type": "boolean" },
+        "confirmedBy": { "type": "string" },
+        "resistorFootprint": { "type": "string" },
+        "capacitorFootprint": { "type": "string" },
+        "notes": { "type": "string" },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ref", "role", "footprint", "rationale"],
+            "properties": {
+              "ref": { "type": "string" },
+              "role": { "type": "string" },
+              "footprint": { "type": "string" },
+              "part": { "type": "string" },
+              "lcsc": { "type": "string" },
+              "rationale": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
     "selection": {
       "type": "array",
       "items": {
